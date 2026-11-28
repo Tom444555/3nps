@@ -1718,7 +1718,7 @@ html.dev-min #msFoldCard { display: none !important; }
 .looper-card > .card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
 .looper-card > .card-head > h2 { grid-area: 1 / 1; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .looper-card > .card-head > #loopInfo { grid-area: 1 / 3; justify-self: end; max-width: 100%; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.looper-card > .card-head > .ueben-btn { grid-area: 1 / 2; width: 7rem; height: 44px; min-height: 44px; margin: -13px 0; padding: 0 8px; position: relative;
+.looper-card > .card-head > .ueben-btn { grid-area: 1 / 2; width: 8.75rem; height: 46px; min-height: 46px; margin: -14px 0; padding: 0 8px; position: relative; font-size: 1.05em;
   font-variant-numeric: tabular-nums; white-space: nowrap; border-radius: 14px; }
 .looper-card > .card-head > .ueben-btn[aria-pressed="true"], .uz-btn[aria-pressed="true"] { background: #30d158; border: 2px solid #b4f5c6; color: #06210f; font-weight: 700; }
 .uz-btn { position: relative; }
@@ -1741,6 +1741,16 @@ html.dev-min .looper-card > .card-head > .ueben-btn[aria-pressed="true"], html.d
 
 .uz-lz { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }   /* v160: Looper-Zeit mitzählen */
 .uz-lz .toggle-btn { min-height: 44px; }
+
+/* v168: Meldung am Knopf „Üben“ (fest positioniert, verschiebt nichts) */
+.uz-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 9999; max-width: min(90vw, 360px); padding: 10px 14px; border-radius: 12px;
+  background: rgba(18,20,22,.96); color: #fff; border: 1px solid rgba(48,209,88,.75); font-weight: 600; font-size: 15px; line-height: 1.3; text-align: center;
+  box-shadow: 0 6px 24px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.uz-toast.at { bottom: auto; }
+.uz-toast.show { opacity: 1; }
+.uz-toast.bad { border-color: #ff9f0a; }
+html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: none; }
+.looper-card > .card-head > .ueben-btn.uz-long { padding: 0 4px; }   /* v168: Knopf breiter (Toms Wunsch), Schrift bleibt gleich groß */
 /* v113 Anleitung */
 #panel-hilfe .hl-search { display: flex; gap: 8px; margin-top: 8px; }
 #panel-hilfe .hl-search input { flex: 1; font-size: 1rem; padding: 10px 12px; }
@@ -3775,7 +3785,7 @@ html.dev-min .looper-card > .card-head > .ueben-btn[aria-pressed="true"], html.d
 <header class="control-bar">
   <div class="cb-inner">
     <div class="brand-col">
-      <div class="brand">Looper <span>3nps · v167</span> <button type="button" class="lang-btn" id="langBtn" title="Sprache · Language">EN</button></div>
+      <div class="brand">Looper <span>3nps · v168</span> <button type="button" class="lang-btn" id="langBtn" title="Sprache · Language">EN</button></div>
       <div class="hdr-btns">
         <button class="optik-btn" id="optikBtn" aria-expanded="false" aria-controls="optikPop">App-Optik ▾</button>
         <button class="optik-btn" id="perfBtn" aria-expanded="false" aria-controls="perfPop">Leistung ▾</button>
@@ -7362,6 +7372,8 @@ return [b, dur, 0, d0.th || '', (d0.nt || '').trim()];
 const p2 = n => String(n).padStart(2, '0');
 const fmtHM = sec => { const m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? h + ' h ' + p2(m % 60) + ' min' : m + ' min'; };
 const clock = ms => { const m = Math.floor(ms / 60000); return Math.floor(m / 60) + ':' + p2(m % 60); };
+const clockS = ms => { const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return h ? h + ':' + p2(m) + ':' + p2(t % 60) : m + ':' + p2(t % 60); };
+const devMin = () => document.documentElement.classList.contains('dev-min');
 const hhmm = t => { const d = new Date(t); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
 const loc = () => (window.__lang === 'en' ? 'en-GB' : 'de-DE');
 const dday = t => new Date(t).toLocaleDateString(loc(), { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -7376,7 +7388,9 @@ function on() {
 const d = load(); if (d.run) return true;
 const now = Date.now(); lpClose(d, now); const lu = lpEnd(d);   // v160: Looper-Einheit endet jetzt, ab hier zählt nur der Schalter
 d.run = { s: now };
-const ok = store(d); lpSched(d); if (lu) changed(); else paintAll(); return ok;
+const ok = store(d); lpSched(d); if (lu) changed(); else paintAll();
+hdrSay(ok ? TT('Üben läuft – zählt ab jetzt (gespeichert wird ab 1 min).') : TT('Konnte nicht starten – Speicher voll?'), !ok);
+return ok;
 }
 function off(opt) {
 opt = opt || {};
@@ -7390,7 +7404,8 @@ d.run = null; d.nt = '';
 if (lzOn(d) && looping()) d.lp = { s: now, a: 0, r: now, l: now };   // v160: läuft der Looper, beginnt ab jetzt eine Looper-Einheit
 if (!store(d)) return null;
 lpSched(d);
-say(u ? TT('Gespeichert:') + ' ' + fmtHM(u[1]) + (u[3] ? ' · ' + tname(u[3]) : '') : opt.drop ? TT('Verworfen.') : TT('Unter 1 Minute – nicht gespeichert.'));
+const msg = u ? TT('Gespeichert:') + ' ' + fmtHM(u[1]) + (u[3] ? ' · ' + tname(u[3]) : '') : opt.drop ? TT('Verworfen.') : TT('Unter 1 Minute – nicht gespeichert.');
+say(msg); hdrSay(msg, !u && !opt.drop);   // v168: Meldung auch direkt am Knopf (vorher nur auf der Seite „Übezeit“ sichtbar)
 changed(); return u;
 }
 const toggle = () => (load().run ? off() : on());
@@ -7457,8 +7472,10 @@ $('uzLzTx').textContent = !on ? TT('Looper-Spielen wird nicht gezählt.')
 
 function paintHdr(d) {
 const b = $('uebenBtn'); if (!b) return;
-const run = d.run, txt = run ? '● ' + clock(Date.now() - run.s) : TT('Üben');
+const run = d.run; hdrRun = run ? run.s : null;
+const txt = run ? '● ' + (devMin() ? clock(Date.now() - run.s) : clockS(Date.now() - run.s)) : TT('Üben');
 if (b.textContent !== txt) b.textContent = txt;
+b.classList.toggle('uz-long', txt.length > 7);   // v168: ab 1 h (h:mm:ss) etwas kleinere Schrift, Knopf bleibt gleich breit
 b.setAttribute('aria-pressed', run ? 'true' : 'false');
 b.title = run ? TT('Üben läuft seit') + ' ' + hhmm(run.s) + ' – ' + TT('antippen zum Ausschalten') : TT('Üben: An / Aus – zählt deine Übezeit');
 }
@@ -7467,6 +7484,23 @@ const d = load();
 paintHdr(d); if (built) { paintRun(d); paintLz(d); }
 clearTimeout(tick); tick = null;
 if (d.run && !document.hidden) tick = setTimeout(paintAll, 60000 - (Date.now() - d.run.s) % 60000 + 50);
+hdrTick();
+}
+let hdrRun = null, htick = null, toastT = null;
+function hdrTick() {
+clearTimeout(htick); htick = null;
+const b = $('uebenBtn'); if (!b || hdrRun == null || document.hidden || devMin()) return;
+const txt = '● ' + clockS(Date.now() - hdrRun); if (b.textContent !== txt) { b.textContent = txt; b.classList.toggle('uz-long', txt.length > 7); }
+htick = setTimeout(hdrTick, 1000 - (Date.now() - hdrRun) % 1000 + 20);
+}
+function hdrSay(txt, bad) {
+let t = $('uzToast');
+if (!t) { t = document.createElement('div'); t.id = 'uzToast'; t.className = 'uz-toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
+const b = $('uebenBtn'), r = b && b.getBoundingClientRect();
+if (r && r.width && r.bottom > 0 && r.top < innerHeight) { t.style.left = Math.round(r.left + r.width / 2) + 'px'; t.style.top = Math.round(r.bottom + 10) + 'px'; t.classList.add('at'); }
+else { t.style.left = ''; t.style.top = ''; t.classList.remove('at'); }
+t.textContent = txt; t.classList.toggle('bad', !!bad); t.classList.add('show');
+clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 4500);
 }
 
 /* ---------- Import (ZIP/CSV aus Numbers) ---------- */
