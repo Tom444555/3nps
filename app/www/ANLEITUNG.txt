@@ -1826,3 +1826,10 @@ Gut zu wissen
      sie zurecht, „Neu verteilen“ fängt neu an. Grenzen: Betonung nach der Schreibung geschätzt (erste Stammsilbe, Vor-/Nachsilben und kurze
      Füllwörter unbetont; Fremdwörter und Englisch ungenau), 4/4-Takt angenommen.
    - Nichts davon zählt Übezeit. Die Bereiche laden ihren Code erst beim ersten Öffnen (danach offline).
+
+151. Knopf „Üben“: laufende Zeit und Meldung am Knopf (v168)
+   - Läuft „Üben“, zeigt der Knopf in der Looper-Karte die Zeit sekundengenau (● 0:42, ab 1 h ● 1:15:04). Der Knopf ist dafür etwas breiter.
+     Im Gerät „Minimal“ bleibt es bei Stunden:Minuten und einem Minutentakt (keine bewegte Anzeige).
+   - Beim Einschalten erscheint kurz unter dem Knopf „Üben läuft – zählt ab jetzt (gespeichert wird ab 1 min)“, beim Ausschalten
+     „Gespeichert: 25 min · Thema“ bzw. „Unter 1 Minute – nicht gespeichert.“ Vorher stand diese Meldung nur auf der Seite „Übezeit“.
+   - Die Zählung selbst ist unverändert (Speicher, Rundung auf Minuten, Looper-Zeit, „Zeit aufteilen“).

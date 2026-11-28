@@ -51,6 +51,9 @@ window.Uebezeit = (() => {
   const p2 = n => String(n).padStart(2, '0');
   const fmtHM = sec => { const m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? h + ' h ' + p2(m % 60) + ' min' : m + ' min'; };
   const clock = ms => { const m = Math.floor(ms / 60000); return Math.floor(m / 60) + ':' + p2(m % 60); };
+  // v168: Kopfknopf zeigt laufende Sekunden (m:ss, ab 1 h h:mm:ss); Profil „Minimal“ bleibt bei h:mm und Minutentakt
+  const clockS = ms => { const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return h ? h + ':' + p2(m) + ':' + p2(t % 60) : m + ':' + p2(t % 60); };
+  const devMin = () => document.documentElement.classList.contains('dev-min');
   const hhmm = t => { const d = new Date(t); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
   const loc = () => (window.__lang === 'en' ? 'en-GB' : 'de-DE');
   const dday = t => new Date(t).toLocaleDateString(loc(), { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -65,7 +68,9 @@ window.Uebezeit = (() => {
     const d = load(); if (d.run) return true;
     const now = Date.now(); lpClose(d, now); const lu = lpEnd(d);   // v160: Looper-Einheit endet jetzt, ab hier zählt nur der Schalter
     d.run = { s: now };
-    const ok = store(d); lpSched(d); if (lu) changed(); else paintAll(); return ok;
+    const ok = store(d); lpSched(d); if (lu) changed(); else paintAll();
+    hdrSay(ok ? TT('Üben läuft – zählt ab jetzt (gespeichert wird ab 1 min).') : TT('Konnte nicht starten – Speicher voll?'), !ok);
+    return ok;
   }
   // Ausschalten: Einheit schreiben und Laufzustand löschen – in einem Schreibvorgang. opt.end/opt.dur korrigieren (Nachfrage > 8 h).
   function off(opt) {
@@ -80,7 +85,8 @@ window.Uebezeit = (() => {
     if (lzOn(d) && looping()) d.lp = { s: now, a: 0, r: now, l: now };   // v160: läuft der Looper, beginnt ab jetzt eine Looper-Einheit
     if (!store(d)) return null;
     lpSched(d);
-    say(u ? TT('Gespeichert:') + ' ' + fmtHM(u[1]) + (u[3] ? ' · ' + tname(u[3]) : '') : opt.drop ? TT('Verworfen.') : TT('Unter 1 Minute – nicht gespeichert.'));
+    const msg = u ? TT('Gespeichert:') + ' ' + fmtHM(u[1]) + (u[3] ? ' · ' + tname(u[3]) : '') : opt.drop ? TT('Verworfen.') : TT('Unter 1 Minute – nicht gespeichert.');
+    say(msg); hdrSay(msg, !u && !opt.drop);   // v168: Meldung auch direkt am Knopf (vorher nur auf der Seite „Übezeit“ sichtbar)
     changed(); return u;
   }
   const toggle = () => (load().run ? off() : on());
@@ -149,8 +155,10 @@ window.Uebezeit = (() => {
   // Kopfknopf + Anzeige; Auffrischen höchstens 1×/min und nur bei sichtbarer Seite
   function paintHdr(d) {
     const b = $('uebenBtn'); if (!b) return;
-    const run = d.run, txt = run ? '● ' + clock(Date.now() - run.s) : TT('Üben');
+    const run = d.run; hdrRun = run ? run.s : null;
+    const txt = run ? '● ' + (devMin() ? clock(Date.now() - run.s) : clockS(Date.now() - run.s)) : TT('Üben');
     if (b.textContent !== txt) b.textContent = txt;
+    b.classList.toggle('uz-long', txt.length > 7);   // v168: ab 1 h (h:mm:ss) etwas kleinere Schrift, Knopf bleibt gleich breit
     b.setAttribute('aria-pressed', run ? 'true' : 'false');
     b.title = run ? TT('Üben läuft seit') + ' ' + hhmm(run.s) + ' – ' + TT('antippen zum Ausschalten') : TT('Üben: An / Aus – zählt deine Übezeit');
   }
@@ -159,6 +167,25 @@ window.Uebezeit = (() => {
     paintHdr(d); if (built) { paintRun(d); paintLz(d); }
     clearTimeout(tick); tick = null;
     if (d.run && !document.hidden) tick = setTimeout(paintAll, 60000 - (Date.now() - d.run.s) % 60000 + 50);
+    hdrTick();
+  }
+  // v168: Sekundentakt nur für den Text des Kopfknopfs (kein Speicherzugriff, kein Neuzeichnen der Seite); aus bei verdeckter Seite und im Profil „Minimal“
+  let hdrRun = null, htick = null, toastT = null;
+  function hdrTick() {
+    clearTimeout(htick); htick = null;
+    const b = $('uebenBtn'); if (!b || hdrRun == null || document.hidden || devMin()) return;
+    const txt = '● ' + clockS(Date.now() - hdrRun); if (b.textContent !== txt) { b.textContent = txt; b.classList.toggle('uz-long', txt.length > 7); }
+    htick = setTimeout(hdrTick, 1000 - (Date.now() - hdrRun) % 1000 + 20);
+  }
+  // v168: kurze Meldung am Knopf (fest positioniert → verschiebt nichts); ist der Knopf nicht sichtbar, unten mittig
+  function hdrSay(txt, bad) {
+    let t = $('uzToast');
+    if (!t) { t = document.createElement('div'); t.id = 'uzToast'; t.className = 'uz-toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
+    const b = $('uebenBtn'), r = b && b.getBoundingClientRect();
+    if (r && r.width && r.bottom > 0 && r.top < innerHeight) { t.style.left = Math.round(r.left + r.width / 2) + 'px'; t.style.top = Math.round(r.bottom + 10) + 'px'; t.classList.add('at'); }
+    else { t.style.left = ''; t.style.top = ''; t.classList.remove('at'); }
+    t.textContent = txt; t.classList.toggle('bad', !!bad); t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 4500);
   }
 
   /* ---------- Import (ZIP/CSV aus Numbers) ---------- */

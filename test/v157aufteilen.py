@@ -44,7 +44,7 @@ async def main():
                           (round(a['btn']['l'] + a['btn']['w'] / 2 - cm, 1), a['btn']['w'], a['btn']['h']))
                     check(f'{tag} Aus → An: Karte und Kopf gleich hoch, Knopf an derselben Stelle (kein Sprung)',
                           abs(a['card']['h'] - n['card']['h']) < .5 and abs(a['head']['h'] - n['head']['h']) < .5 and a['head']['h'] <= a['h2']['h'] + .5
-                          and all(abs(a['btn'][k] - n['btn'][k]) < .5 for k in 'ltwh') and n['txt'] == '● 12:34',
+                          and all(abs(a['btn'][k] - n['btn'][k]) < .5 for k in 'ltwh') and (n['txt'].startswith('● 12:34:') or n['txt'] == '● 12:34'),
                           (a['card']['h'], n['card']['h'], a['head']['h'], n['head']['h'], n['txt']))
                     check(f'{tag} langer Status bleibt rechts (kein Überlappen), Titel einzeilig',
                           n['info']['l'] >= n['btn']['r'] + 4 and n['info']['r'] <= n['card']['r'] and n['h2']['r'] <= n['btn']['l'] - 4 and n['h2']['h'] <= a['h2']['h'] + .5,

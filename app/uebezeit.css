@@ -4,7 +4,7 @@
 .looper-card > .card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
 .looper-card > .card-head > h2 { grid-area: 1 / 1; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .looper-card > .card-head > #loopInfo { grid-area: 1 / 3; justify-self: end; max-width: 100%; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.looper-card > .card-head > .ueben-btn { grid-area: 1 / 2; width: 7rem; height: 44px; min-height: 44px; margin: -13px 0; padding: 0 8px; position: relative;
+.looper-card > .card-head > .ueben-btn { grid-area: 1 / 2; width: 8.75rem; height: 46px; min-height: 46px; margin: -14px 0; padding: 0 8px; position: relative; font-size: 1.05em;
   font-variant-numeric: tabular-nums; white-space: nowrap; border-radius: 14px; }
 .looper-card > .card-head > .ueben-btn[aria-pressed="true"], .uz-btn[aria-pressed="true"] { background: #30d158; border: 2px solid #b4f5c6; color: #06210f; font-weight: 700; }
 .uz-btn { position: relative; }
@@ -27,3 +27,13 @@ html.dev-min .looper-card > .card-head > .ueben-btn[aria-pressed="true"], html.d
 
 .uz-lz { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }   /* v160: Looper-Zeit mitzählen */
 .uz-lz .toggle-btn { min-height: 44px; }
+
+/* v168: Meldung am Knopf „Üben“ (fest positioniert, verschiebt nichts) */
+.uz-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 9999; max-width: min(90vw, 360px); padding: 10px 14px; border-radius: 12px;
+  background: rgba(18,20,22,.96); color: #fff; border: 1px solid rgba(48,209,88,.75); font-weight: 600; font-size: 15px; line-height: 1.3; text-align: center;
+  box-shadow: 0 6px 24px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.uz-toast.at { bottom: auto; }
+.uz-toast.show { opacity: 1; }
+.uz-toast.bad { border-color: #ff9f0a; }
+html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: none; }
+.looper-card > .card-head > .ueben-btn.uz-long { padding: 0 4px; }   /* v168: Knopf breiter (Toms Wunsch), Schrift bleibt gleich groß */

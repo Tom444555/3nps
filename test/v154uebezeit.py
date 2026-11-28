@@ -42,7 +42,7 @@ async def main():
         check('Einschalten speichert sofort den Startzeitpunkt', d and d['run'] and abs(d['run']['s'] - await pg.evaluate('Date.now()')) < 5000 and await pg.get_attribute('#uebenBtn', 'aria-pressed') == 'true', d)
         # vorbelegter Start vor 25 min → Neuladen läuft weiter
         await pg.evaluate(setrun(25)); await pg.reload(); await pg.wait_for_timeout(900)
-        check('Weiterlaufen über Neuladen: Knopf zeigt „● 0:25“', (await pg.inner_text('#uebenBtn')).strip() == '● 0:25', await pg.inner_text('#uebenBtn'))
+        check('Weiterlaufen über Neuladen: Knopf zeigt „● 25:0x“ (v168: m:ss)', (await pg.inner_text('#uebenBtn')).strip() in ('● 25:00','● 25:01','● 25:02'), await pg.inner_text('#uebenBtn'))
         await open_tab(pg, 'uebezeit'); await pg.wait_for_timeout(200)
         check('Seite gebaut beim Öffnen, „läuft seit HH:MM“, Schalter „Üben: An“',
               await pg.evaluate("Uebezeit.built()") and 'läuft seit' in await pg.inner_text('#uzSince') and await pg.inner_text('#uzBtn') == 'Üben: An' and await pg.inner_text('#uzTime') == '0:25',
