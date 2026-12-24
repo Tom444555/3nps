@@ -1840,3 +1840,6 @@ Gut zu wissen
    - „Leistung ▾“ › „Zeichnen“: „Fein“ (Vorgabe) zeigt Kreise und Wellen in voller Auflösung, „Schnell“ etwas weicher und dafür flüssiger.
    - Die Pegel neben den Kreisen brauchen weniger Rechenzeit. Knöpfe außerhalb des Loopers sind mindestens 44 Punkte hoch, die Knöpfe in
      „Improvisation“ stehen nebeneinander. Am Telefon sind die Taktkreise größer und die Pegelregler laufen über die volle Spurbreite.
+
+153. Taktkreise nach dem Start (v170)
+   - Behoben: Manchmal blieben Taktkreise und Wellenformen nach dem Öffnen leer, bis man etwas angetippt hat.
