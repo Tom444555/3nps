@@ -438,7 +438,7 @@
       L.on = true; L.msg = ''; L.cur = null;
     } else {
       L.on = false; L.cur = null;
-      if (typeof Looper !== 'undefined' && Looper.releaseAnalyser) Looper.releaseAnalyser();
+      if (typeof Looper !== 'undefined' && Looper.releaseInput) Looper.releaseInput();
     }
     b.classList.toggle('active', L.on); b.setAttribute('aria-pressed', L.on ? 'true' : 'false');
     $('sfLive').hidden = !L.on; showLive(); listenRun();

@@ -71,6 +71,15 @@
     measure(4000, false);
   }
   document.querySelectorAll('.dev-b').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); set(b.dataset.dev); }));
+  // v169: „Zeichnen: Fein (Vorgabe) · Schnell“ – begrenzt nur die Auflösung der Looper-Leinwände (DPR in looper.js), 3nps-zeichnen
+  const zs = $('zsSeg');
+  function setZs(v, first) {
+    window.__zs = v === 'schnell';
+    if (!first) { put('3nps-zeichnen', window.__zs ? 'schnell' : 'fein'); document.dispatchEvent(new CustomEvent('zeichnen')); }
+    if (zs) zs.querySelectorAll('button').forEach(b => { const on = (b.dataset.z === 'schnell') === window.__zs; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+  }
+  setZs(get('3nps-zeichnen'), true);
+  if (zs) zs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { e.stopPropagation(); setZs(b.dataset.z); } });
   window.Geraet = { get: eff, sel: () => sel, set, detected: () => ({ dev: det, why }), name: v => NAME[v] };
   apply();
   if (document.readyState === 'complete') detect(); else window.addEventListener('load', detect, { once: true });

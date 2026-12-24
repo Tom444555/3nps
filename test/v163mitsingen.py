@@ -234,6 +234,7 @@ async def main():
         for _ in range(600):
             await pg.wait_for_timeout(500)
             if await pg.is_visible('#mslVox'): break
+        await pg.wait_for_timeout(2500)   # Meldung kommt kurz nach den Knöpfen
         check('nach dem Trennen: „laut · leise · aus“', await pg.is_visible('#mslVox') and 'Gesang getrennt' in await pg.inner_text('#mslMsg'), (await pg.inner_text('#mslMsg'), await pg.inner_text('#loopStatus'), await pg.evaluate("[Sep.busy(), !document.getElementById('sepDlg').hidden]")))
         await pg.click('#mslVox [data-v="0"]'); await pg.click('#mslPlay'); await pg.wait_for_timeout(1500)
         s = await st(pg)

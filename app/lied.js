@@ -409,12 +409,12 @@
     const b = $(which === 'lo' ? 'ldMeasLo' : 'ldMeasHi');
     if (typeof Looper === 'undefined' || !Looper.openInput || typeof Pitch === 'undefined') return;
     if (!(await Looper.openInput())) { status('Kein Zugriff auf den Eingang.'); return; }
-    const an = Looper.inputAnalyser(); if (!an) return;
+    const an = Looper.inputAnalyser(); if (!an) { Looper.releaseInput(); return; }
     const buf = new Float32Array(an.fftSize), got = []; b.disabled = true;
     status(which === 'lo' ? 'Sing jetzt deinen tiefsten bequemen Ton und halte ihn … (3 s)' : 'Sing jetzt deinen höchsten bequemen Ton und halte ihn … (3 s)');
     const t0 = performance.now();
     await new Promise(res => { const iv = setInterval(() => { an.getFloatTimeDomainData(buf); const r = Pitch.detect(buf, audioCtx.sampleRate, { gate: 0.006, fmin: 60, fmax: 1200 }); if (r && r.conf > 0.85) got.push(r.midi); if (performance.now() - t0 > 3000) { clearInterval(iv); res(); } }, 60); });
-    if (Looper.releaseAnalyser) Looper.releaseAnalyser();
+    Looper.releaseInput();
     b.disabled = false;
     if (got.length < 6) { status('Kein klarer Ton erkannt – etwas lauter oder näher ans Mikrofon und nochmal.'); return; }
     got.sort((a, c) => a - c); const m = got[Math.floor(got.length / 2)];
@@ -610,7 +610,7 @@
   let ui = null;
   document.addEventListener('tabchange', e => {
     clearInterval(ui); ui = null;
-    if (e.detail === 'lied') { db = load(); if (P) P.v = P.v; render(); ui = setInterval(paintPos, 120); swLoad(); }
+    if (e.detail === 'lied') { db = load(); render(); ui = setInterval(paintPos, 120); swLoad(); }
   });
   render();
   // Schnittstelle (Improvisation, Quintenzirkel, Tests)

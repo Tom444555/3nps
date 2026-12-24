@@ -221,7 +221,8 @@ window.MitsingenLernen = (() => {
     if (typeof Looper === 'undefined' || !Looper.openInput) return;
     say(TT('Kopfhörer auf – sonst nimmt das Mikrofon das Lied mit.'));
     let ok = false; try { ok = await Looper.openInput(); } catch (e) { ok = false; }
-    const an = ok && Looper.inputAnalyser(); if (!an) { say(TT('Kein Zugriff aufs Mikrofon – in den Einstellungen erlauben.'), true); return; }
+    const an = ok && Looper.inputAnalyser(); if (an && R0) { Looper.releaseInput(); return; }
+    if (!an) { if (ok) Looper.releaseInput(); say(TT('Kein Zugriff aufs Mikrofon – in den Einstellungen erlauben.'), true); return; }
     const ctx = audioCtx, sp = ctx.createScriptProcessor(4096, 1, 1), z = ctx.createGain(); z.gain.value = 0;
     an.connect(sp); sp.connect(z); z.connect(ctx.destination);
     R0 = { sp, z, an, ch: [], n: 0, t0: null, max: ctx.sampleRate * 120, sr: ctx.sampleRate, P: P ? { buf: P.buf, t0: P.t0, tot: P.tot } : null };
@@ -235,7 +236,7 @@ window.MitsingenLernen = (() => {
   function recStop(drop) {
     const R = R0; if (!R) return; R0 = null;
     try { R.sp.onaudioprocess = null; R.an.disconnect(R.sp); R.sp.disconnect(); R.z.disconnect(); } catch (e) {}
-    try { Looper.releaseAnalyser(); } catch (e) {}
+    try { Looper.releaseInput(); } catch (e) {}
     if (!drop && R.n > R.sr * 0.5) {
       const l = new Float32Array(R.n); let o = 0; R.ch.forEach(c => { l.set(c, o); o += c.length; });
       take = { l, sr: R.sr, t0: R.t0, P: R.P, at: Date.now() };

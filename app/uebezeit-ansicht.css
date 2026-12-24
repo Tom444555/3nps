@@ -27,7 +27,7 @@
 .uz-erow { display: flex; gap: 8px; align-items: center; }
 .uz-erow input { flex: 1 1 auto; min-width: 0; min-height: 44px; }
 .uz-erow.off input { opacity: .5; }
-.uz-note input { min-height: 44px; }
+.uz-note input { min-height: 44px; box-sizing: border-box; width: 100%; padding: 6px 12px; border-radius: var(--r-s, 8px); border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: 500 1rem var(--f-body); }
 .uz-msg { min-height: 1.3em; margin: 0; }
 .uz-msg.bad { color: var(--warn, #e05a3a); }
 .uz-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }

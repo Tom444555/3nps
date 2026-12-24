@@ -224,14 +224,14 @@ const Singen = (() => {
     if (typeof Looper === 'undefined' || !Looper.openInput) return;
     $('sbMicInfo').textContent = T('Eingang wird geöffnet …');
     const ok = await Looper.openInput(); const an = ok && Looper.inputAnalyser();
-    if (!an) { $('sbMicInfo').textContent = T('Kein Zugriff auf den Eingang.'); return; }
+    if (!an || mic) { if (ok) Looper.releaseInput(); if (mic) return; $('sbMicInfo').textContent = T('Kein Zugriff auf den Eingang.'); return; }
     mic = { an, buf: new Float32Array(an.fftSize), nf: 0.004, above: false, belowSince: 0 };
     $('sbMic').classList.add('active'); $('sbMicInfo').textContent = T('Sing mit – jedes Wort bekommt grün (genau), blau (zu früh) oder orange (zu spät).');
     res = {}; scored = {}; lineSig = '';
   }
   function stopMic() {
     if (!mic) return; mic = null;
-    try { Looper.releaseAnalyser(); } catch (e) {}
+    try { Looper.releaseInput(); } catch (e) {}
     $('sbMic').classList.remove('active'); $('sbMicInfo').textContent = T('Mit Kopfhörern singen – sonst hört das Mikrofon die Musik mit.');
   }
   function micFrame(src, nb, f) {

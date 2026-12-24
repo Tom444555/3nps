@@ -604,7 +604,6 @@ Object.assign(window.__EN, { ' Wörter stehen zeitlich nicht in der Reihenfolge 
   "Tempo an neue Länge anpassen": "Adapt tempo to new length",
   "Zieh die orangen Griffe auf Anfang und Ende, dann „Zuschneiden“. Ist ein Stück zu viel drin (z. B. eine halbe Sekunde zwischen zwei Takten): Raster auf „Frei“ oder „Anschlag“, das Stück markieren, „Auswahl entfernen (kürzer)“. Mit „Tempo an neue Länge anpassen“ stellt die App danach das Tempo so ein, dass der Loop wieder ganze Takte ergibt. Jeder Schritt lässt sich mit ↶ zurücknehmen.": "Drag the orange handles to start and end, then “Trim”. If there is a bit too much (e.g. half a second between two bars): set the grid to “Free” or “Onset”, mark that bit, “Remove selection (shorter)”. With “Adapt tempo to new length” the app then sets the tempo so the loop is whole bars again. Every step can be undone with ↶.",
   "Alle Spuren starten oder stoppen (wie unten)": "Start or stop all tracks (same as below)",
-  "Schlagzeug-Klang: Synthese oder echtes Kit (Aufnahmen, einmalig ca. 5 MB je Kit)": "Drum sound: synth or real kit (recordings, one-time download of about 5 MB per kit)",
 // ---- v102 Ablagen ----
   "Speichern als": "Save as",
   "Ablage": "Folder",
@@ -952,7 +951,7 @@ Object.assign(window.__EN, { 'Welche Tonleiter passt?': 'Which scale fits?', 'Er
 // v143 Looper-Bedienung
 Object.assign(window.__EN, { 'Tonart des Griffbrett-Trainers (Lernen › Technik) – die Spuren zeigen ihre eigene Tonart': 'Key of the fretboard trainer (Learn › Technique) – the tracks show their own key' });
 // v144 Feinschliff Design
-Object.assign(window.__EN, { 'Noch kein Text zum Mitsingen': 'No lyrics to sing along yet', 'Gesangstext anlegen': 'Add lyrics', 'Taktkreise': 'Beat rings', 'Groß': 'Large', 'Klein': 'Small' });
+Object.assign(window.__EN, { 'Noch kein Text zum Mitsingen': 'No lyrics to sing along yet', 'Gesangstext anlegen': 'Add lyrics', 'Taktkreise': 'Beat rings', 'Zeichnen': 'Drawing', 'Fein': 'Fine', 'Schnell': 'Fast', 'Kreise und Wellen etwas weicher, dafür flüssiger': 'Slightly softer rings and waves, but smoother motion', 'Groß': 'Large', 'Klein': 'Small' });
 // v146 Reiter „Rig“ (Haupt-Beschriftungen)
 Object.assign(window.__EN, { 'Rig': 'Rig', 'Gitarren': 'Guitars', 'Gitarre': 'Guitar', 'Ziel-Gerät': 'Target device', 'Sound-Bibliothek': 'Sound library', 'An der Gitarre': 'On the guitar',
   'Signalkette': 'Signal chain', 'antippen zum Einstellen': 'tap to adjust', 'Prompt kopieren': 'Copy prompt', 'Als eigenen Sound sichern': 'Save as my sound', 'Eigenen Sound löschen': 'Delete my sound',

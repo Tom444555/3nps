@@ -17,3 +17,7 @@ Nur Chromium mit Software-Rendering, kein iPad. Werkzeuge: `test/mess/mess.py`, 
 - Looper: Leuchten von „Tonart“ links abgeschnitten. Übezeit: Feld „Notiz“ ohne App-Stil. Improvisation: Knöpfe rechts oben gestapelt, links Leerraum.
 - Telefon 390: Taktkreise winzig, „Pegel“-Regler ohne Bahn und ineinander.
 - Knöpfe unter 36 px Höhe: Jammen 31, CAGED 19, Technik 17, Training 17, Improvisation 16, Mitsingen 13.
+
+## Umgesetzt in v169 (Bilder/s, 4× gedrosselt, doppelte Auflösung, je 3 × 10 s, derselbe Lauf je Zeile)
+- Vor den neuen Pegeln: Fein 25, Schnell 27. Mit neuen Pegeln: Fein 34, Schnell 50, Altes iPad 59. Bilder > 50 ms: Fein 12,9 → 5,6 %, Schnell 11,8 → 1,4 %.
+- Die Werte schwanken zwischen den Läufen (v168 am selben Tag früher 30); auf dem iPad ungeprüft.

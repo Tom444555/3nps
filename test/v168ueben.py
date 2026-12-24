@@ -19,7 +19,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         ctx, pg = await page(b, 'new', errs)
-        check('Version v168', 'v168' in await pg.inner_text('.brand'))
+        check('Version ab v168', int((await pg.inner_text('.brand')).split('· v')[1].split()[0]) >= 168)
         h0 = await pg.evaluate("document.querySelector('.looper-card').getBoundingClientRect().height")
         await pg.click('#uebenBtn'); await pg.wait_for_timeout(300)
         t = await toast(pg)

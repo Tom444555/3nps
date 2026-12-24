@@ -164,7 +164,7 @@ window.SW = (() => {
     if (typeof Looper === 'undefined' || !Looper.openInput) { say(u('humMic')); return; }
     say(u('humHp'));
     let ok = false; try { ok = await Looper.openInput(); } catch (e) { ok = false; }
-    const an = ok && Looper.inputAnalyser(); if (!an) { say(u('humMic')); return; }
+    const an = ok && Looper.inputAnalyser(); if (!an || R) { if (ok) Looper.releaseInput(); if (!an) say(u('humMic')); return; }
     const ctx = audioCtx, sp = ctx.createScriptProcessor(4096, 1, 1), z = ctx.createGain(); z.gain.value = 0;
     an.connect(sp); sp.connect(z); z.connect(ctx.destination);
     R = { sid: s.id, pid, sp, z, an, ch: [], n: 0, sr: ctx.sampleRate, max: ctx.sampleRate * MAXS };
@@ -180,7 +180,7 @@ window.SW = (() => {
   async function recStop(drop, max) {
     const r = R; if (!r) return; R = null; clearInterval(rT); rT = 0;
     try { r.sp.onaudioprocess = null; r.an.disconnect(r.sp); r.sp.disconnect(); r.z.disconnect(); } catch (e) {}
-    try { Looper.releaseAnalyser(); } catch (e) {}
+    try { Looper.releaseInput(); } catch (e) {}
     if (drop) { hums(); return; }
     if (r.n < r.sr * 0.5) { say(u('humShort')); hums(); return; }
     const l = new Float32Array(Math.min(r.n, r.max)); let o = 0; for (const c of r.ch) { if (o >= l.length) break; l.set(c.subarray(0, l.length - o), o); o += c.length; }

@@ -543,7 +543,7 @@ const Looper = (() => {
     const hide = !t.L || !!(rec && rec.t === t); if (b.hidden !== hide) b.hidden = hide;
     const k = karaValid(t), on = k && t.kara.on, txt = k ? (on ? T('Karaoke ✓') : T('Karaoke')) : T('Gesang trennen');
     if (b.textContent !== txt) b.textContent = txt;
-    b.classList.toggle('active', !!on); b.setAttribute('aria-pressed', String(!!on));
+    b.classList.toggle('active', !!on); if (b.getAttribute('aria-pressed') !== String(!!on)) b.setAttribute('aria-pressed', String(!!on));
     const tt = k ? (on ? T('Spielt die Begleitung ohne Gesang – antippen für das Original') : T('Antippen: Begleitung ohne Gesang spielen')) : T('Gesang und Begleitung trennen (lädt beim ersten Mal einmalig ca. 79 MB)');
     if (b.title !== tt) b.title = tt;
   }
@@ -764,8 +764,9 @@ const Looper = (() => {
     micLost('vom Nutzer');
   }
   // Öffnen läuft höchstens einmal gleichzeitig (Doppeltippen, REC während des Öffnens)
-  let micOpening = null;
-  function ensureMic() {
+  let micOpening = null, extN = 0, extOwn = false;
+  function ensureMic() { extOwn = false; return openMic(); }   // der Looper selbst will den Eingang: bleibt offen, bis der Nutzer ihn schließt
+  function openMic() {
     if (micReady) { ensureAudio(); sr = audioCtx.sampleRate; return Promise.resolve(true); }
     if (micOpening) return micOpening;
     micOpening = ensureMicInner().finally(() => { micOpening = null; if (!micReady) { monBtn.textContent = 'Eingang öffnen'; monBtn.disabled = false; } });
@@ -912,7 +913,7 @@ const Looper = (() => {
     // Sperre nur gegen Geräte-Flackern (automatisch, ≥ 3× in 30 s) – nicht beim Zurückkehren oder nach einem Tippen
     if (!byUser && reopenLog.length >= 3) { setStatus('Das Audio-Gerät verbindet sich immer wieder neu. Prüfe Adapter/Kabel, dann „Eingang öffnen“.'); return; }
     if (!byUser) reopenLog.push(now);
-    try { if (await ensureMic()) { setStatus('Eingang wieder offen – das Audio-Gerät wurde neu verbunden.'); return; } } catch (e) {}
+    try { if (await openMic()) { setStatus('Eingang wieder offen – das Audio-Gerät wurde neu verbunden.'); return; } } catch (e) {}
     if (lastMicError !== 'Timeout') setStatus('Eingang geschlossen. Tippe auf „Eingang öffnen“ oder REC, um weiterzumachen.');
   }
   // USB-Audio-Gerät oder Ladegerät an-/abgesteckt: Mikrofon neu verbinden, Ton fortsetzen
@@ -1974,7 +1975,7 @@ const Looper = (() => {
   }
   // v142: Geräte-Profil – „Altes iPad“/„Minimal“ zeichnen Leinwände in einfacher Auflösung (1 Punkt je CSS-Pixel)
   const devOld = () => window.__dev === 'old' || window.__dev === 'min', devMin = () => window.__dev === 'min';
-  const DPR = () => devOld() ? 1 : (window.devicePixelRatio || 1);
+  const DPR = () => devOld() ? 1 : Math.min(window.__zs ? 1.5 : 9, window.devicePixelRatio || 1);   // v169: „Zeichnen: Schnell“
   // v141: Maße aus dem ResizeObserver (_w/_h) statt Layout-Lesen in jedem Bild
   function fit(cv) {
     const dpr = DPR(), w = cv._w != null ? cv._w : cv.clientWidth, h = cv._h != null ? cv._h : cv.clientHeight;
@@ -2019,7 +2020,7 @@ const Looper = (() => {
   function drawRing(t, C) {
     const f = fit(t.ring); if (!f) return;
     const { ctx, w, h } = f;
-    const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 18, lw = Math.max(7, R * 0.13);
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - Math.min(18, Math.min(w, h) * 0.08), lw = Math.max(7, R * 0.13);
     const now = audioCtx ? playFrame() : 0, tc = NEON.t[t.i];
 
     // S Segmente, prog = wie viele Segmente gefüllt sind (mit Bruchteil für flüssiges Füllen)
@@ -4194,12 +4195,12 @@ return true;}}registerProcessor('loadmeter',LoadMeter);`;
     kick();
   }
   document.addEventListener('devchange', devApply);
+  document.addEventListener('zeichnen', () => { drawGen++; kick(); });
   if (window.__dev === 'min') setTimeout(devApply, 0);
 
   return {
     getMix, loadSamples, update, position, getSession, sessionMix, sessionSecs, sessionMixEq, loadSession, setTrackEq: (i, v) => setTrackEq(tracks[i], v, false), getTrackEq: i => EQ7.norm(tracks[i].eqVals), setTrackFx: (i, v) => setTrackFx(tracks[i], v, false), changes: () => changeN, setSrcName: n => tracks.forEach(t => { if (t.L) t.srcName = n || ''; }), srcNames: () => tracks.map(t => t.L ? t.srcName || '' : null), getTrackFx: i => Object.assign({}, tracks[i].fx), fxBus: () => Object.assign({}, fxBusV), getDroneState, setDroneState,
     isEmpty: () => !anyContent(),
-    busy: () => !!rec || tracks.some(t => t.state === 'playing'),   // v149: Aufnahme oder Wiedergabe läuft (Leerlauf-Arbeit wartet)
     foot: i => foot(tracks[i]),
     exportLogic: () => exportLogic(),
     _micKill: () => { if (stream) stream.getTracks().forEach(tr => tr.stop()); },
@@ -4267,7 +4268,14 @@ return true;}}registerProcessor('loadmeter',LoadMeter);`;
     stretchAudioHQ: (x, n, loop) => stretchHQ(x, n, loop),
     latencyMs: () => parseFloat(latEl.value) || 0,
     // Eingang für „Mithören“: öffnet ihn bei Bedarf (gleicher Zugriff wie der Looper), liefert einen Analyser
-    openInput: () => ensureMic(),
+    // v169: extN zählt die Nutzer außerhalb des Loopers; releaseInput() schließt den Eingang nur, wenn ihn keiner mehr braucht und er dafür geöffnet wurde
+    openInput: async () => { const own = !micReady && !micOpening, ok = await openMic(); if (ok) { if (own) extOwn = true; extN++; } return ok; },
+    releaseInput: () => {
+      extN = Math.max(0, extN - 1); if (extN) return;
+      Looper.releaseAnalyser();
+      if (extOwn && !rec && !amp.on) Looper.closeInput();
+      extOwn = false;
+    },
     inputAnalyser: () => {
       if (!micReady || !micSource) return null;
       if (!extAnalyser) { extAnalyser = audioCtx.createAnalyser(); extAnalyser.fftSize = 4096; extAnalyser.smoothingTimeConstant = 0; micSource.connect(extAnalyser); extAnalyser.connect(sinkNode); }
@@ -4316,7 +4324,7 @@ return true;}}registerProcessor('loadmeter',LoadMeter);`;
     busy: () => !!rec || tracks.some(t => !!t.src),     // spielt oder nimmt gerade etwas auf (für den Jam)
     pauseToggle: () => pauseToggle(), running: () => anyRunning(), looping: () => anyRunning() || !!rec, paused: () => !!pausedAt && !anyRunning(), hasLoop: () => anyContent(),
     stopAll: () => { const b = $('loopAll'); if (b && tracks.some(t => !!t.src) && !rec) b.click(); },
-    closeInput: () => { try { micWanted = false; if (micReady) closeMic(); else if (stream) stream.getTracks().forEach(tr => tr.stop()); } catch (e) {} },
+    closeInput: () => { extN = 0; extOwn = false; try { micWanted = false; if (micReady) closeMic(); else if (stream) stream.getTracks().forEach(tr => tr.stop()); } catch (e) {} },
     seek: (i, f) => { const t = tracks[i]; if (t && t.L && !rec) seekTo(t, f); },
     nowChord: () => {
       for (const t of tracks) {

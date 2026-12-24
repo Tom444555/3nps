@@ -89,3 +89,25 @@
     .tracks .track-head { min-height: 100px; align-content: flex-start; }
     .tracks .track-head .th-name { flex-wrap: wrap; row-gap: 4px; overflow: visible; }
   }
+
+  /* v169: Spurkopf bis an den Spurrand, damit das Leuchten der Tonart links nicht abgeschnitten wird (overflow bleibt: nichts läuft über) */
+  .tracks .track-head { margin-inline: -10px; padding-inline: 10px; }
+  @media (max-width: 560px) { .tracks .track-head { margin-inline: -4px; padding-inline: 4px; } }
+  /* v169: Tippflächen ≥ 44 px auch außerhalb des Loopers (die dichte Wort-Leiste .sg-focus bleibt) */
+  :is(#panel-jam, #panel-caged, #panel-griffbrett, #panel-ueben, #panel-solo, #panel-singen, #panel-lied, #panel-quinten, #panel-hoer, #panel-lernen, #panel-spick) :is(.toggle-btn, .pill, select):not(.sg-focus *) { min-height: var(--hit); }
+  :is(#panel-jam, #panel-caged, #panel-griffbrett, #panel-ueben, #panel-solo, #panel-singen, #panel-lied, #panel-quinten, #panel-hoer, #panel-lernen) .toggle-btn:not(.sg-focus *) { min-width: var(--hit); }
+  :where(#panel-jam, #panel-solo, #panel-caged, #panel-quinten) input[type="checkbox"] { width: 22px; height: 22px; flex: none; }
+  /* v169: Improvisation – Knöpfe in einer Zeile neben der Tonart statt gestapelt am rechten Rand */
+  .sf-top .sf-ctrl { flex: 1 1 420px; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+  @media (max-width: 860px) { .sf-top .sf-ctrl { justify-content: flex-start; margin-left: 0; } }
+  /* v169: Telefon – Kreis nutzt die Spurbreite, Pegelregler über die volle Breite (Beschriftung und Wert darüber) */
+  @media (max-width: 560px) {
+    .tracks .ring-row { grid-template-columns: minmax(0, 1fr) 14px; gap: 3px; }
+    .tracks .tm-ch::before { content: none; }
+    .tracks .fader { flex-wrap: wrap; gap: 0 4px; justify-content: space-between; }
+    .tracks .fader span, .tracks .fader .fv { min-width: 0; }
+    .tracks .fader .fv { order: 1; }
+    .tracks .fader input { order: 2; flex: 1 1 100%; width: 100%; min-width: 0; }
+  }
+  #panel-solo .sf-ch.col { min-height: var(--hit); }
+  @media (max-width: 560px) { .sf-empty { padding: 8px 12px; font-size: .82rem; line-height: 1.35; } }
