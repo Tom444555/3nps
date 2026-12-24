@@ -544,6 +544,10 @@
   .tm-ch.l .tm-fill, .tm-ch.l .tm-pk { left: 3px; right: 1px; }
   .tm-ch.r .tm-fill, .tm-ch.r .tm-pk { left: 1px; right: 3px; }
   .tm-ch.r::after { content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 1px; background: rgba(0,0,0,.85); z-index: 3; }
+  /* v169: Pegel ohne Neuzeichnen – der volle Balken steht, eine dunkle Blende und der Spitzenstrich werden nur verschoben (transform) */
+  .tm-ch .tm-fill { top: 3px; height: auto; }
+  .tm-cov { position: absolute; inset: 0; background: #070708; will-change: transform; transform: translateY(calc(-1 * var(--lv))); }
+  .tm-ch .tm-pk { top: 0; bottom: 0; height: auto; background: none; box-shadow: none; border-bottom: 3px solid #f4fff9; will-change: transform; transform: translateY(calc(3px - var(--pk, 0%))); }
   .tm-ch::before { position: absolute; top: 3px; left: 0; right: 0; text-align: center; font: 700 7px/1 var(--f-mono, monospace); color: rgba(200,230,255,.55); z-index: 3; pointer-events: none; }
   .tm-ch.l::before { content: "L"; }
   .tm-ch.r::before { content: "R"; }
@@ -3565,6 +3569,28 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     .tracks .track-head .th-name { flex-wrap: wrap; row-gap: 4px; overflow: visible; }
   }
 
+  /* v169: Spurkopf bis an den Spurrand, damit das Leuchten der Tonart links nicht abgeschnitten wird (overflow bleibt: nichts läuft über) */
+  .tracks .track-head { margin-inline: -10px; padding-inline: 10px; }
+  @media (max-width: 560px) { .tracks .track-head { margin-inline: -4px; padding-inline: 4px; } }
+  /* v169: Tippflächen ≥ 44 px auch außerhalb des Loopers (die dichte Wort-Leiste .sg-focus bleibt) */
+  :is(#panel-jam, #panel-caged, #panel-griffbrett, #panel-ueben, #panel-solo, #panel-singen, #panel-lied, #panel-quinten, #panel-hoer, #panel-lernen, #panel-spick) :is(.toggle-btn, .pill, select):not(.sg-focus *) { min-height: var(--hit); }
+  :is(#panel-jam, #panel-caged, #panel-griffbrett, #panel-ueben, #panel-solo, #panel-singen, #panel-lied, #panel-quinten, #panel-hoer, #panel-lernen) .toggle-btn:not(.sg-focus *) { min-width: var(--hit); }
+  :where(#panel-jam, #panel-solo, #panel-caged, #panel-quinten) input[type="checkbox"] { width: 22px; height: 22px; flex: none; }
+  /* v169: Improvisation – Knöpfe in einer Zeile neben der Tonart statt gestapelt am rechten Rand */
+  .sf-top .sf-ctrl { flex: 1 1 420px; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+  @media (max-width: 860px) { .sf-top .sf-ctrl { justify-content: flex-start; margin-left: 0; } }
+  /* v169: Telefon – Kreis nutzt die Spurbreite, Pegelregler über die volle Breite (Beschriftung und Wert darüber) */
+  @media (max-width: 560px) {
+    .tracks .ring-row { grid-template-columns: minmax(0, 1fr) 14px; gap: 3px; }
+    .tracks .tm-ch::before { content: none; }
+    .tracks .fader { flex-wrap: wrap; gap: 0 4px; justify-content: space-between; }
+    .tracks .fader span, .tracks .fader .fv { min-width: 0; }
+    .tracks .fader .fv { order: 1; }
+    .tracks .fader input { order: 2; flex: 1 1 100%; width: 100%; min-width: 0; }
+  }
+  #panel-solo .sf-ch.col { min-height: var(--hit); }
+  @media (max-width: 560px) { .sf-empty { padding: 8px 12px; font-size: .82rem; line-height: 1.35; } }
+
   /* ===== v144: Feinschliff Design =====
      Feste Stufen für Schrift und Radius (looper.css/passt.css nutzen nur noch diese Variablen), klarere Kartentitel,
      ein Aktiv-Stil für alle drei Navigationsebenen, Sonderknöpfe in „Präzision Nacht“/„iOS“, Platzhalter-Kontrast,
@@ -3785,7 +3811,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
 <header class="control-bar">
   <div class="cb-inner">
     <div class="brand-col">
-      <div class="brand">Looper <span>3nps · v168</span> <button type="button" class="lang-btn" id="langBtn" title="Sprache · Language">EN</button></div>
+      <div class="brand">Looper <span>3nps · v169</span> <button type="button" class="lang-btn" id="langBtn" title="Sprache · Language">EN</button></div>
       <div class="hdr-btns">
         <button class="optik-btn" id="optikBtn" aria-expanded="false" aria-controls="optikPop">App-Optik ▾</button>
         <button class="optik-btn" id="perfBtn" aria-expanded="false" aria-controls="perfPop">Leistung ▾</button>
@@ -3817,6 +3843,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
         <div class="pf-sec">Gerät</div>
         <div class="dev-seg" role="group" aria-label="Gerät"><button class="pf-hbtn dev-b" id="devAuto" data-dev="auto" aria-pressed="true">Automatisch</button><button class="pf-hbtn dev-b" id="devNew" data-dev="new" aria-pressed="false">Neues iPad</button><button class="pf-hbtn dev-b" id="devOld" data-dev="old" aria-pressed="false">Altes iPad</button><button class="pf-hbtn dev-b" id="devMin" data-dev="min" aria-pressed="false">Minimal</button></div>
         <p class="pf-note dev-info" id="devInfo"></p>
+        <div class="ring-opt zs-opt" title="Kreise und Wellen etwas weicher, dafür flüssiger"><span class="ring-opt-l">Zeichnen</span><div class="seg" id="zsSeg" role="group" aria-label="Zeichnen"><button class="toggle-btn" data-z="fein" aria-pressed="true">Fein</button><button class="toggle-btn" data-z="schnell" aria-pressed="false">Schnell</button></div></div>
         <div class="pf-sec">Rechenlast</div>
         <div class="pf-row"><span>Bedienung</span><span class="pf-bar"><i id="pfCpuBar"></i></span><b id="pfCpu">–</b></div>
         <div class="pf-row pf-more"><span>Bildrate</span><span></span><b id="pfFps">–</b></div>
@@ -4081,7 +4108,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
           <div class="track-head"><div class="th-left"><div class="th-name"><span class="chip"></span><span class="tname">Spur 1</span><span class="chb" id="chb0" hidden></span></div><button class="keybadge" id="key0" hidden></button></div><div class="th-chords" id="thc0" hidden><span class="chdbadge" id="chd0" title="Klingender Akkord"><small>Akkord</small><b></b></span><span class="chdbadge next" id="chn0" title="Nächster Akkord"><small>Danach</small><b></b></span></div></div>
           <div class="ring-row">
             <canvas class="ring" id="ring0" aria-label="Taktkreis Spur 1"></canvas>
-            <div class="tmeter" id="tmeter0" aria-hidden="true"><div class="tm-ch l"><div class="tm-fill"></div><div class="tm-pk"></div></div><div class="tm-ch r"><div class="tm-fill"></div><div class="tm-pk"></div></div><div class="tm-th"></div></div>
+            <div class="tmeter" id="tmeter0" aria-hidden="true"><div class="tm-ch l"><div class="tm-fill"></div><div class="tm-cov"></div><div class="tm-pk"></div></div><div class="tm-ch r"><div class="tm-fill"></div><div class="tm-cov"></div><div class="tm-pk"></div></div><div class="tm-th"></div></div>
           </div>
           <canvas class="wave" id="wave0" aria-label="Wellenform Spur 1"></canvas>
           <button class="foot" id="foot0" data-state="empty"><span class="led"></span><span class="lbl">REC</span></button>
@@ -4101,7 +4128,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
           <div class="track-head"><div class="th-left"><div class="th-name"><span class="chip"></span><span class="tname">Spur 2</span><span class="chb" id="chb1" hidden></span></div><button class="keybadge" id="key1" hidden></button></div><div class="th-chords" id="thc1" hidden><span class="chdbadge" id="chd1" title="Klingender Akkord"><small>Akkord</small><b></b></span><span class="chdbadge next" id="chn1" title="Nächster Akkord"><small>Danach</small><b></b></span></div></div>
           <div class="ring-row">
             <canvas class="ring" id="ring1" aria-label="Taktkreis Spur 2"></canvas>
-            <div class="tmeter" id="tmeter1" aria-hidden="true"><div class="tm-ch l"><div class="tm-fill"></div><div class="tm-pk"></div></div><div class="tm-ch r"><div class="tm-fill"></div><div class="tm-pk"></div></div><div class="tm-th"></div></div>
+            <div class="tmeter" id="tmeter1" aria-hidden="true"><div class="tm-ch l"><div class="tm-fill"></div><div class="tm-cov"></div><div class="tm-pk"></div></div><div class="tm-ch r"><div class="tm-fill"></div><div class="tm-cov"></div><div class="tm-pk"></div></div><div class="tm-th"></div></div>
           </div>
           <canvas class="wave" id="wave1" aria-label="Wellenform Spur 2"></canvas>
           <button class="foot" id="foot1" data-state="empty"><span class="led"></span><span class="lbl">REC</span></button>
@@ -4121,7 +4148,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
           <div class="track-head"><div class="th-left"><div class="th-name"><span class="chip"></span><span class="tname">Spur 3</span><span class="chb" id="chb2" hidden></span></div><button class="keybadge" id="key2" hidden></button></div><div class="th-chords" id="thc2" hidden><span class="chdbadge" id="chd2" title="Klingender Akkord"><small>Akkord</small><b></b></span><span class="chdbadge next" id="chn2" title="Nächster Akkord"><small>Danach</small><b></b></span></div></div>
           <div class="ring-row">
             <canvas class="ring" id="ring2" aria-label="Taktkreis Spur 3"></canvas>
-            <div class="tmeter" id="tmeter2" aria-hidden="true"><div class="tm-ch l"><div class="tm-fill"></div><div class="tm-pk"></div></div><div class="tm-ch r"><div class="tm-fill"></div><div class="tm-pk"></div></div><div class="tm-th"></div></div>
+            <div class="tmeter" id="tmeter2" aria-hidden="true"><div class="tm-ch l"><div class="tm-fill"></div><div class="tm-cov"></div><div class="tm-pk"></div></div><div class="tm-ch r"><div class="tm-fill"></div><div class="tm-cov"></div><div class="tm-pk"></div></div><div class="tm-th"></div></div>
           </div>
           <canvas class="wave" id="wave2" aria-label="Wellenform Spur 3"></canvas>
           <button class="foot" id="foot2" data-state="empty"><span class="led"></span><span class="lbl">REC</span></button>
@@ -12115,7 +12142,7 @@ const Looper = (() => {
     const hide = !t.L || !!(rec && rec.t === t); if (b.hidden !== hide) b.hidden = hide;
     const k = karaValid(t), on = k && t.kara.on, txt = k ? (on ? T('Karaoke ✓') : T('Karaoke')) : T('Gesang trennen');
     if (b.textContent !== txt) b.textContent = txt;
-    b.classList.toggle('active', !!on); b.setAttribute('aria-pressed', String(!!on));
+    b.classList.toggle('active', !!on); if (b.getAttribute('aria-pressed') !== String(!!on)) b.setAttribute('aria-pressed', String(!!on));
     const tt = k ? (on ? T('Spielt die Begleitung ohne Gesang – antippen für das Original') : T('Antippen: Begleitung ohne Gesang spielen')) : T('Gesang und Begleitung trennen (lädt beim ersten Mal einmalig ca. 79 MB)');
     if (b.title !== tt) b.title = tt;
   }
@@ -12336,8 +12363,9 @@ const Looper = (() => {
     micLost('vom Nutzer');
   }
   // Öffnen läuft höchstens einmal gleichzeitig (Doppeltippen, REC während des Öffnens)
-  let micOpening = null;
-  function ensureMic() {
+  let micOpening = null, extN = 0, extOwn = false;
+  function ensureMic() { extOwn = false; return openMic(); }   // der Looper selbst will den Eingang: bleibt offen, bis der Nutzer ihn schließt
+  function openMic() {
     if (micReady) { ensureAudio(); sr = audioCtx.sampleRate; return Promise.resolve(true); }
     if (micOpening) return micOpening;
     micOpening = ensureMicInner().finally(() => { micOpening = null; if (!micReady) { monBtn.textContent = 'Eingang öffnen'; monBtn.disabled = false; } });
@@ -12484,7 +12512,7 @@ const Looper = (() => {
     // Sperre nur gegen Geräte-Flackern (automatisch, ≥ 3× in 30 s) – nicht beim Zurückkehren oder nach einem Tippen
     if (!byUser && reopenLog.length >= 3) { setStatus('Das Audio-Gerät verbindet sich immer wieder neu. Prüfe Adapter/Kabel, dann „Eingang öffnen“.'); return; }
     if (!byUser) reopenLog.push(now);
-    try { if (await ensureMic()) { setStatus('Eingang wieder offen – das Audio-Gerät wurde neu verbunden.'); return; } } catch (e) {}
+    try { if (await openMic()) { setStatus('Eingang wieder offen – das Audio-Gerät wurde neu verbunden.'); return; } } catch (e) {}
     if (lastMicError !== 'Timeout') setStatus('Eingang geschlossen. Tippe auf „Eingang öffnen“ oder REC, um weiterzumachen.');
   }
   // USB-Audio-Gerät oder Ladegerät an-/abgesteckt: Mikrofon neu verbinden, Ton fortsetzen
@@ -13546,7 +13574,7 @@ const Looper = (() => {
   }
   // v142: Geräte-Profil – „Altes iPad“/„Minimal“ zeichnen Leinwände in einfacher Auflösung (1 Punkt je CSS-Pixel)
   const devOld = () => window.__dev === 'old' || window.__dev === 'min', devMin = () => window.__dev === 'min';
-  const DPR = () => devOld() ? 1 : (window.devicePixelRatio || 1);
+  const DPR = () => devOld() ? 1 : Math.min(window.__zs ? 1.5 : 9, window.devicePixelRatio || 1);   // v169: „Zeichnen: Schnell“
   // v141: Maße aus dem ResizeObserver (_w/_h) statt Layout-Lesen in jedem Bild
   function fit(cv) {
     const dpr = DPR(), w = cv._w != null ? cv._w : cv.clientWidth, h = cv._h != null ? cv._h : cv.clientHeight;
@@ -13591,7 +13619,7 @@ const Looper = (() => {
   function drawRing(t, C) {
     const f = fit(t.ring); if (!f) return;
     const { ctx, w, h } = f;
-    const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 18, lw = Math.max(7, R * 0.13);
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - Math.min(18, Math.min(w, h) * 0.08), lw = Math.max(7, R * 0.13);
     const now = audioCtx ? playFrame() : 0, tc = NEON.t[t.i];
 
     // S Segmente, prog = wie viele Segmente gefüllt sind (mit Bruchteil für flüssiges Füllen)
@@ -15766,12 +15794,12 @@ return true;}}registerProcessor('loadmeter',LoadMeter);`;
     kick();
   }
   document.addEventListener('devchange', devApply);
+  document.addEventListener('zeichnen', () => { drawGen++; kick(); });
   if (window.__dev === 'min') setTimeout(devApply, 0);
 
   return {
     getMix, loadSamples, update, position, getSession, sessionMix, sessionSecs, sessionMixEq, loadSession, setTrackEq: (i, v) => setTrackEq(tracks[i], v, false), getTrackEq: i => EQ7.norm(tracks[i].eqVals), setTrackFx: (i, v) => setTrackFx(tracks[i], v, false), changes: () => changeN, setSrcName: n => tracks.forEach(t => { if (t.L) t.srcName = n || ''; }), srcNames: () => tracks.map(t => t.L ? t.srcName || '' : null), getTrackFx: i => Object.assign({}, tracks[i].fx), fxBus: () => Object.assign({}, fxBusV), getDroneState, setDroneState,
     isEmpty: () => !anyContent(),
-    busy: () => !!rec || tracks.some(t => t.state === 'playing'),   // v149: Aufnahme oder Wiedergabe läuft (Leerlauf-Arbeit wartet)
     foot: i => foot(tracks[i]),
     exportLogic: () => exportLogic(),
     _micKill: () => { if (stream) stream.getTracks().forEach(tr => tr.stop()); },
@@ -15839,7 +15867,14 @@ return true;}}registerProcessor('loadmeter',LoadMeter);`;
     stretchAudioHQ: (x, n, loop) => stretchHQ(x, n, loop),
     latencyMs: () => parseFloat(latEl.value) || 0,
     // Eingang für „Mithören“: öffnet ihn bei Bedarf (gleicher Zugriff wie der Looper), liefert einen Analyser
-    openInput: () => ensureMic(),
+    // v169: extN zählt die Nutzer außerhalb des Loopers; releaseInput() schließt den Eingang nur, wenn ihn keiner mehr braucht und er dafür geöffnet wurde
+    openInput: async () => { const own = !micReady && !micOpening, ok = await openMic(); if (ok) { if (own) extOwn = true; extN++; } return ok; },
+    releaseInput: () => {
+      extN = Math.max(0, extN - 1); if (extN) return;
+      Looper.releaseAnalyser();
+      if (extOwn && !rec && !amp.on) Looper.closeInput();
+      extOwn = false;
+    },
     inputAnalyser: () => {
       if (!micReady || !micSource) return null;
       if (!extAnalyser) { extAnalyser = audioCtx.createAnalyser(); extAnalyser.fftSize = 4096; extAnalyser.smoothingTimeConstant = 0; micSource.connect(extAnalyser); extAnalyser.connect(sinkNode); }
@@ -15888,7 +15923,7 @@ return true;}}registerProcessor('loadmeter',LoadMeter);`;
     busy: () => !!rec || tracks.some(t => !!t.src),     // spielt oder nimmt gerade etwas auf (für den Jam)
     pauseToggle: () => pauseToggle(), running: () => anyRunning(), looping: () => anyRunning() || !!rec, paused: () => !!pausedAt && !anyRunning(), hasLoop: () => anyContent(),
     stopAll: () => { const b = $('loopAll'); if (b && tracks.some(t => !!t.src) && !rec) b.click(); },
-    closeInput: () => { try { micWanted = false; if (micReady) closeMic(); else if (stream) stream.getTracks().forEach(tr => tr.stop()); } catch (e) {} },
+    closeInput: () => { extN = 0; extOwn = false; try { micWanted = false; if (micReady) closeMic(); else if (stream) stream.getTracks().forEach(tr => tr.stop()); } catch (e) {} },
     seek: (i, f) => { const t = tracks[i]; if (t && t.L && !rec) seekTo(t, f); },
     nowChord: () => {
       for (const t of tracks) {
@@ -16913,6 +16948,15 @@ const AppCfg = (() => {
     measure(4000, false);
   }
   document.querySelectorAll('.dev-b').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); set(b.dataset.dev); }));
+  // v169: „Zeichnen: Fein (Vorgabe) · Schnell“ – begrenzt nur die Auflösung der Looper-Leinwände (DPR in looper.js), 3nps-zeichnen
+  const zs = $('zsSeg');
+  function setZs(v, first) {
+    window.__zs = v === 'schnell';
+    if (!first) { put('3nps-zeichnen', window.__zs ? 'schnell' : 'fein'); document.dispatchEvent(new CustomEvent('zeichnen')); }
+    if (zs) zs.querySelectorAll('button').forEach(b => { const on = (b.dataset.z === 'schnell') === window.__zs; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+  }
+  setZs(get('3nps-zeichnen'), true);
+  if (zs) zs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { e.stopPropagation(); setZs(b.dataset.z); } });
   window.Geraet = { get: eff, sel: () => sel, set, detected: () => ({ dev: det, why }), name: v => NAME[v] };
   apply();
   if (document.readyState === 'complete') detect(); else window.addEventListener('load', detect, { once: true });
@@ -17951,7 +17995,7 @@ if (typeof module !== 'undefined') module.exports = Pitch;
       L.on = true; L.msg = ''; L.cur = null;
     } else {
       L.on = false; L.cur = null;
-      if (typeof Looper !== 'undefined' && Looper.releaseAnalyser) Looper.releaseAnalyser();
+      if (typeof Looper !== 'undefined' && Looper.releaseInput) Looper.releaseInput();
     }
     b.classList.toggle('active', L.on); b.setAttribute('aria-pressed', L.on ? 'true' : 'false');
     $('sfLive').hidden = !L.on; showLive(); listenRun();
@@ -20167,14 +20211,14 @@ const Singen = (() => {
     if (typeof Looper === 'undefined' || !Looper.openInput) return;
     $('sbMicInfo').textContent = T('Eingang wird geöffnet …');
     const ok = await Looper.openInput(); const an = ok && Looper.inputAnalyser();
-    if (!an) { $('sbMicInfo').textContent = T('Kein Zugriff auf den Eingang.'); return; }
+    if (!an || mic) { if (ok) Looper.releaseInput(); if (mic) return; $('sbMicInfo').textContent = T('Kein Zugriff auf den Eingang.'); return; }
     mic = { an, buf: new Float32Array(an.fftSize), nf: 0.004, above: false, belowSince: 0 };
     $('sbMic').classList.add('active'); $('sbMicInfo').textContent = T('Sing mit – jedes Wort bekommt grün (genau), blau (zu früh) oder orange (zu spät).');
     res = {}; scored = {}; lineSig = '';
   }
   function stopMic() {
     if (!mic) return; mic = null;
-    try { Looper.releaseAnalyser(); } catch (e) {}
+    try { Looper.releaseInput(); } catch (e) {}
     $('sbMic').classList.remove('active'); $('sbMicInfo').textContent = T('Mit Kopfhörern singen – sonst hört das Mikrofon die Musik mit.');
   }
   function micFrame(src, nb, f) {
@@ -22920,12 +22964,12 @@ if (typeof module !== 'undefined') module.exports = LiedExport;
     const b = $(which === 'lo' ? 'ldMeasLo' : 'ldMeasHi');
     if (typeof Looper === 'undefined' || !Looper.openInput || typeof Pitch === 'undefined') return;
     if (!(await Looper.openInput())) { status('Kein Zugriff auf den Eingang.'); return; }
-    const an = Looper.inputAnalyser(); if (!an) return;
+    const an = Looper.inputAnalyser(); if (!an) { Looper.releaseInput(); return; }
     const buf = new Float32Array(an.fftSize), got = []; b.disabled = true;
     status(which === 'lo' ? 'Sing jetzt deinen tiefsten bequemen Ton und halte ihn … (3 s)' : 'Sing jetzt deinen höchsten bequemen Ton und halte ihn … (3 s)');
     const t0 = performance.now();
     await new Promise(res => { const iv = setInterval(() => { an.getFloatTimeDomainData(buf); const r = Pitch.detect(buf, audioCtx.sampleRate, { gate: 0.006, fmin: 60, fmax: 1200 }); if (r && r.conf > 0.85) got.push(r.midi); if (performance.now() - t0 > 3000) { clearInterval(iv); res(); } }, 60); });
-    if (Looper.releaseAnalyser) Looper.releaseAnalyser();
+    Looper.releaseInput();
     b.disabled = false;
     if (got.length < 6) { status('Kein klarer Ton erkannt – etwas lauter oder näher ans Mikrofon und nochmal.'); return; }
     got.sort((a, c) => a - c); const m = got[Math.floor(got.length / 2)];
@@ -23121,7 +23165,7 @@ if (typeof module !== 'undefined') module.exports = LiedExport;
   let ui = null;
   document.addEventListener('tabchange', e => {
     clearInterval(ui); ui = null;
-    if (e.detail === 'lied') { db = load(); if (P) P.v = P.v; render(); ui = setInterval(paintPos, 120); swLoad(); }
+    if (e.detail === 'lied') { db = load(); render(); ui = setInterval(paintPos, 120); swLoad(); }
   });
   render();
   // Schnittstelle (Improvisation, Quintenzirkel, Tests)
