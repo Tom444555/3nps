@@ -66,6 +66,12 @@ async def main():
                 await tab(pg, 'looper'); await pg.wait_for_timeout(300); s = await pg.evaluate("[document.getElementById('ring0').clientWidth,document.getElementById('vol0').clientWidth]")
                 check('Telefon: Kreis ≥ 70 px, Pegelregler ≥ 80 px', s[0] >= 70 and s[1] >= 80, s)
             await ctx.close()
+        leer = 0
+        for i in range(12):
+            ctx = await b.new_context(viewport={'width': 390 if i % 2 else 1366, 'height': 844 if i % 2 else 1024}, device_scale_factor=2); pg = await ctx.new_page(); await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1200)
+            await pg.evaluate("AppNav.show('looper')"); await pg.wait_for_timeout(700)
+            leer += await pg.evaluate("[0,1,2].filter(i=>{const c=document.getElementById('ring'+i);return !c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(x=>x)}).length"); await ctx.close()
+        check('12 Starts: Taktkreise nie leer', leer == 0, leer)
         await b.close()
     print('%d OK, %d Fehler' % (ok, bad)); sys.exit(bool(bad))
 asyncio.run(main())

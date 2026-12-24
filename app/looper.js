@@ -2218,13 +2218,15 @@ const Looper = (() => {
   let lastDraw = 0;
   const panelEl = $('panel-looper');
   function tick() {
-    rafId = null;
+    rafId = null; let late = false;
     const nowMs = performance.now();
     const visible = !panelEl.hidden && !document.hidden;
     const min = devMin();
     if (visible && !min) watchJank(nowMs);
     // höchstens 30 Bilder pro Sekunde (sparsam/Live 15, „Altes iPad“ ≈ 16); „Minimal“: keine Zeichnung pro Bild, nur Zahlen/Lämpchen (≈ 16×/s geprüft, geschrieben nur bei Änderung)
-    if (visible && nowMs - lastDraw >= (min ? 45 : window.__lite || window.__live ? 66 : devOld() ? 60 : 33)) {
+    const gap = min ? 45 : window.__lite || window.__live ? 66 : devOld() ? 60 : 33;
+    late = visible && nowMs - lastDraw < gap;
+    if (visible && !late) {
       lastDraw = nowMs;
       const C = css || (css = colors());
       if (!min) tracks.forEach(t => { if (!t.mh) { const mh = t.meter.clientHeight; if (mh) { t.mh = mh; t.meter.style.setProperty('--mh', (mh - 6) + 'px'); } } });
@@ -2283,6 +2285,7 @@ const Looper = (() => {
     tracks.forEach(t => { if (t.foot.dataset.state !== footState(t)) update(); });
     const active = anyRunning() || rec || level > 0.001 || tracks.some(t => t.peakHold > 0.5) || ed.drag || ed.loop || countEnd > nowFrame();
     if (active) { if (visible && !min) rafId = requestAnimationFrame(tick); else { rafId = 1; setTimeout(() => { rafId = null; tick(); }, visible ? 55 : 250); } }
+    else if (late) kick();   // v169: von der Bildbremse übersprungen – nachholen, sonst bleiben Kreise/Wellen leer oder veraltet
   }
   // v141: Stil nur schreiben, wenn sich der Wert ändert; Pegel auf ganze Bildpunkte der Anzeige gerundet
   function setSt(el, p, v) { const c = el._st || (el._st = {}); if (c[p] !== v) { c[p] = v; el.style.setProperty(p, v); } }
