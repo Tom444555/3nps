@@ -779,6 +779,21 @@ const Looper = (() => {
     const p = navigator.mediaDevices.getUserMedia(c).then(s => { if (late) { try { s.getTracks().forEach(tr => tr.stop()); } catch (e) {} } return s; });
     return within(p, ms).catch(e => { if (e && e.name === 'Timeout') late = true; throw e; });
   }
+  // v171: Tonmodus des iPads nach dem Schließen zurückstellen – „play-and-record“ blieb sonst stehen und alles spielte weiter leiser (WebKit 236219)
+  let sessPrev = null;
+  function sessBack() { if (sessPrev == null) return; try { navigator.audioSession.type = sessPrev; } catch (e) {} sessPrev = null; }
+  // v171: „Musik lauter“: gleicht die leisere Wiedergabe aus, wirkt nur bei offenem Eingang (Vorgabe aus – mit Kopfhörer wäre ein Zwang zu laut)
+  const BOOST = [0, 4, 8]; let boostDb = BOOST.includes(+loadPref('3nps-inboost', '0')) ? +loadPref('3nps-inboost', '0') : 0;
+  function applyBoost() {
+    const b = $('inBoost'), g = window.masterBoost;
+    b.textContent = boostDb ? 'Musik lauter: +' + boostDb + ' dB' : 'Musik lauter: aus'; b.classList.toggle('active', !!boostDb); b.setAttribute('aria-pressed', String(!!boostDb));
+    if (!g || !audioCtx) return;
+    const on = micReady && boostDb > 0, l = window.masterLimiter, t = audioCtx.currentTime;
+    g.gain.setTargetAtTime(on ? Math.pow(10, boostDb / 20) : 1, t, 0.06);
+    if (l) { l.ratio.setTargetAtTime(on ? 20 : 12, t, 0.03); l.knee.setTargetAtTime(on ? 0 : 6, t, 0.03); l.attack.setTargetAtTime(on ? 0.001 : 0.003, t, 0.03); l.threshold.setTargetAtTime(on ? -5 : -3, t, 0.03); }   // strenger, damit nichts übersteuert; aus = Werte wie immer
+  }
+  $('inBoost').addEventListener('click', () => { boostDb = BOOST[(BOOST.indexOf(boostDb) + 1) % BOOST.length]; savePref('3nps-inboost', String(boostDb)); applyBoost(); });
+  applyBoost();
   async function ensureMicInner() {
     ensureAudio();
     sr = audioCtx.sampleRate;
@@ -789,7 +804,7 @@ const Looper = (() => {
       return false;
     }
     try {
-      if (navigator.audioSession) { try { navigator.audioSession.type = 'play-and-record'; } catch (e) {} }
+      if (navigator.audioSession) { try { if (sessPrev == null) sessPrev = navigator.audioSession.type || 'auto'; navigator.audioSession.type = 'play-and-record'; } catch (e) {} }
       try {
         stream = await gum({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: { ideal: 2 }, sampleRate: { ideal: audioCtx.sampleRate } } }, 6000);
       } catch (e1) {
@@ -813,7 +828,7 @@ const Looper = (() => {
         setStatus('Der Eingang ist gerade belegt – meist von einer anderen Audio-App (z. B. Logic Pro, GarageBand) im Hintergrund. Diese App ganz schließen (im App-Umschalter nach oben wischen) und erneut „Eingang öffnen“.');
       else
         setStatus('Der Eingang ließ sich nicht öffnen (' + (n || 'unbekannt') + '). Tippe erneut auf „Eingang öffnen“; hilft das nicht, die App einmal ganz schließen und neu starten.');
-      return false;
+      sessBack(); return false;
     }
     // iPadOS hält Audio nach Anrufen/Siri/anderen Apps manchmal an („interrupted“) → wieder starten
     if (audioCtx.state !== 'running') { try { await within(audioCtx.resume(), 2000); } catch (e) {} }
@@ -883,7 +898,7 @@ const Looper = (() => {
     ev('Eingang offen'); micWanted = true; autoTries = 0; micReady = true; perfIn.next = -1; perfIn.n = 0; lastMicError = ''; monBtn.disabled = false;
     try { const st = stream.getAudioTracks()[0].getSettings(); inChans = st.channelCount || 0; } catch (e) { inChans = 0; }
     showInChans();
-    $('panel-looper').classList.add('mic-on');
+    $('panel-looper').classList.add('mic-on'); applyBoost();
     monBtn.classList.add('active'); monBtn.textContent = 'Eingang offen';
     kick();
     return true;
@@ -898,7 +913,7 @@ const Looper = (() => {
     try { micSource && micSource.disconnect(); tapNode && tapNode.disconnect(); } catch (e) {}
     try { stream && stream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
     micSource = null; tapNode = null; stream = null; stereoSeen = false; showInChans();
-    $('panel-looper').classList.remove('mic-on');
+    $('panel-looper').classList.remove('mic-on'); sessBack(); applyBoost();
     monBtn.classList.remove('active'); monBtn.textContent = 'Eingang öffnen';
     if (rec) cancelRec();
     if (reason === 'device' || reason === 'vom Nutzer') return;

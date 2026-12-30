@@ -111,3 +111,7 @@
   }
   #panel-solo .sf-ch.col { min-height: var(--hit); }
   @media (max-width: 560px) { .sf-empty { padding: 8px 12px; font-size: .82rem; line-height: 1.35; } }
+
+  /* v171 */
+  .in-top { display: flex; align-items: center; gap: 8px; margin: 2px 0 6px; } .in-top .in-dev { flex: 1; min-width: 0; margin: 0; }
+  #inBoost { min-width: 12em; min-height: var(--hit); white-space: nowrap; flex: none; }

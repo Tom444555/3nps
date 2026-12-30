@@ -1843,3 +1843,9 @@ Gut zu wissen
 
 153. Taktkreise nach dem Start (v170)
    - Behoben: Manchmal blieben Taktkreise und Wellenformen nach dem Öffnen leer, bis man etwas angetippt hat.
+
+154. Lautstärke bei offenem Eingang (v171)
+   - Das iPad schaltet beim Öffnen des Mikrofons in einen anderen Tonmodus mit eigener Lautstärke. Stell sie mit den Lautstärke-Tasten
+     hoch, während der Eingang offen ist.
+   - „Musik lauter“ (neben der Eingangs-Anzeige): aus, +4 oder +8 dB. Wirkt nur bei offenem Eingang, die Wahl bleibt gespeichert.
+   - Behoben: Nach dem Schließen stellt die App den Tonmodus wieder zurück.

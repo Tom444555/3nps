@@ -42,7 +42,7 @@ script = script[:a1] + song + script[b1:]
 # Sättigungsstufe (WaveShaper mit 4-fach Oversampling) aus der Hauptkette nehmen: spart viel Rechenzeit
 old = "  input.connect(airShelf);\n  airShelf.connect(saturator);\n  saturator.connect(limiter);"
 assert old in script
-script = script.replace(old, "  input.connect(airShelf);\n  airShelf.connect(limiter);")
+script = script.replace(old, "  input.connect(airShelf);\n  // v171: „Musik lauter“ bei offenem Eingang – Faktor 1 = wie bisher; der Limiter danach fängt Spitzen ab\n  const boost = audioCtx.createGain(); window.masterBoost = boost;\n  airShelf.connect(boost); boost.connect(limiter);")
 script = script.replace("{ latencyHint: 'interactive' }", "{ latencyHint: window.__audioHint = (function () { try { return /^(lite|stable)$/.test(localStorage.getItem('3nps-perf')) || /^(old|min)$/.test(localStorage.getItem('3nps-device')) ? 'playback' : 'balanced'; } catch (e) { return 'balanced'; } })() }")
 assert "'playback' : 'balanced'" in script and '3nps-device' in script
 old_k = "function keyMidiNotes() {\n  const rootIdx = NOTES.indexOf(rootSel.value);\n  const intervals = MODES[modeSel.value];"
