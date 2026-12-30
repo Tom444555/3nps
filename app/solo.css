@@ -74,6 +74,7 @@
   .sf-n.out { border-style: dashed; border-color: #ff7a59; }
   .sf-sc p { margin: 0; font: 500 .82rem var(--f-body); color: var(--muted); line-height: 1.45; }
   .sf-char, .sf-outt { font: 500 .78rem var(--f-body); color: var(--muted); } .sf-char b { color: var(--dub); } .sf-outt b { color: #ff7a59; }
+  .sf-train { align-self: flex-start; font-size: .82rem; }
   .sf-apply { align-self: flex-start; padding: 5px 12px; font-size: .78rem; }
   .sf-neckwrap { display: flex; flex-direction: column; gap: 6px; }
   .sf-neckhead { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; font: 700 .9rem var(--f-body); }

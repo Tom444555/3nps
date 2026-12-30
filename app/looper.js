@@ -4401,7 +4401,9 @@ const Pedal = (() => {
     ['tap', 'Tap (Tempo)'], ['tl:go', 'Trainer: Start / Stopp'], ['tl:next', 'Trainer: Weiter (nächste Lage/Übung)'],
     ['tl:done', 'Trainer: geschafft → schneller'], ['tl:slow', 'Trainer: zu schnell → langsamer'],
     // v163: wirken nur bei offener Seite „Mitsingen lernen“
-    ['ms:go', 'Mitsingen: Zeile in Schleife an / aus'], ['ms:prev', 'Mitsingen: vorige Zeile'], ['ms:next', 'Mitsingen: nächste Zeile']];
+    ['ms:go', 'Mitsingen: Zeile in Schleife an / aus'], ['ms:prev', 'Mitsingen: vorige Zeile'], ['ms:next', 'Mitsingen: nächste Zeile'],
+    // v172: wirken nur bei offener Seite „Jam-Training“
+    ['jt:go', 'Jam-Training: Start / Stopp'], ['jt:done', 'Jam-Training: Geschafft'], ['jt:slow', 'Jam-Training: Zu schwer']];
   const ACT_NAME = Object.fromEntries(ACTS);
   const DEF_ACTS = { foot0: { tap: 'foot:0', hold: 'undo:0', dbl: 'none' }, foot1: { tap: 'foot:1', hold: 'undo:1', dbl: 'none' },
     foot2: { tap: 'foot:2', hold: 'undo:2', dbl: 'none' }, all: { tap: 'all', hold: 'none', dbl: 'none' } };
@@ -4414,6 +4416,7 @@ const Pedal = (() => {
     else if (k === 'sceneNext') Looper.sceneNext(); else if (k === 'scenePrev') Looper.scenePrev(); else if (k === 'amp') Looper.ampToggle();
     else if (k === 'tap') { const b = document.getElementById('bpmTap'); if (b && !b.disabled && window.tapTempo) window.tapTempo(); }   // v159: wie ein Tipp auf „Tap“
     else if (k === 'tl') { if (window.Tonleiter && Tonleiter.pedal && window.AppNav && AppNav.current() === 'tonleiter') Tonleiter.pedal(n); }   // v159: nur bei offener Seite, lädt nichts
+    else if (k === 'jt') { if (window.JamTraining && window.AppNav && AppNav.current() === 'jamtraining') JamTraining.pedal(n); }   // v172: nur bei offener Seite
     else if (k === 'ms') { if (window.MitsingenLernen && window.AppNav && AppNav.current() === 'singlernen') MitsingenLernen.pedal(n); }   // v163: nur bei offener Seite, lädt nichts
   }
   const PRESETS = {

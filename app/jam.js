@@ -222,16 +222,18 @@
     strikeVoice(kind, m, t, padBus(), step % (res / 4) === 0 ? 1 : 0.72, arp.i % 3, 3);
   }
   // ---- Ablauf am Taktgeber ----
+  let only = null;         // v172: Jam-Training – nur diese Plätze der Folge in Schleife, z. B. [1, 2] (null = ganze Folge)
   let run = null;          // { pending, beat, idx, pass, unlisten, ownDrums, events: [{t, idx, beat}] }
   function chordAtIdx(i) { return st.seq[((i % st.seq.length) + st.seq.length) % st.seq.length]; }
   function onStep(step, t, sd) {
     if (!run) return;
     const res = Rhythm.res(), per = res / 4;
     if (step % per !== 0) { if (!run.pending) arpStep(step, t, sd); return; }
-    if (run.pending) { if (step !== 0) return; run.pending = false; run.beat = 0; run.idx = 0; run.inChord = 0; run.pass = 0; change(t); arpStep(step, t, sd); return; }
+    if (run.pending) { if (step !== 0) return; run.pending = false; run.beat = 0; run.idx = only && only[0] < st.seq.length ? only[0] : 0; run.inChord = 0; run.pass = 0; change(t); arpStep(step, t, sd); return; }
     run.inChord++;
     if (run.inChord >= chordAtIdx(run.idx).beats) {
-      run.inChord = 0; run.idx++;
+      run.inChord = 0;
+      if (only && only.every(i => i < st.seq.length)) { const k = only.indexOf(run.idx); if (k === only.length - 1) run.pass++; run.idx = only[k < 0 ? 0 : (k + 1) % only.length]; } else run.idx++;
       if (run.idx >= st.seq.length) { run.idx = 0; run.pass++; trainerStep(); }
       change(t);
     }
@@ -435,6 +437,7 @@
       return { tracks: [], track: -2, segs, L: a * 1000, pos: n ? n.pos : null, downs, sr: 1000 * (parseFloat((document.getElementById('bpm') || {}).value) || 120) / 60, beats: [0, 1000], key: { pc: st.key.pc, major: st.key.major }, playing: true, jam: true };
     },
     nowChord: () => { const n = now(); if (!n) return null; const c = st.seq[n.idx]; return c ? { name: SHARP[c.r].replace('♯', '#') + c.t } : null; },
+    only: a => { only = Array.isArray(a) && a.length ? a.slice() : null; },
     start, stop, parse, state: () => st, setSeq: (text) => { const r = parse(text); st.seq = r.seq; save(); paintSeq(); return r; },
     // Tonart und Vorlage setzen (Tagesübung): presetIdx aus der Dur- bzw. Moll-Liste
     load: (key, presetIdx) => { if (run) stop(); st.key = { pc: md(key.pc), major: !!key.major }; const list = st.key.major ? PRE.maj : PRE.min; const p = list[Math.max(0, Math.min(list.length - 1, presetIdx | 0))]; st.seq = fromPreset(st.key, p[1]); selIdx = -1; save(); paintSeq(); return p[0]; },

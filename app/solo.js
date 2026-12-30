@@ -30,6 +30,7 @@
     mel: { n: 'Melodisch Moll', iv: [0, 2, 3, 5, 7, 9, 11], ch: 11, mood: 'Jazzig-elegant: Moll mit großer Sexte und Septime.' },
     arp: { n: 'Akkordtöne', iv: null, mood: 'Zieltöne: Phrasen hier enden lassen – dann klingt alles „richtig“.' }
   };
+  const TRAIN = { 'Passt genau': ['fit', 1], 'Beste Wahl': ['fit', 1], 'Pentatonik': ['pent', 1], 'Ganzer Loop': ['pent', 0], 'Blues': ['blues', 0], 'Zieltöne': ['arp', 1], 'Mutig': ['bold', 1] };   // v172: Karte → Vorgabe im Jam-Training
   const MODES = ['ion', 'dor', 'phr', 'lyd', 'mix', 'aeo', 'loc'];
   const MAJ = [0, 2, 4, 5, 7, 9, 11];
   const IVN = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7'];
@@ -261,7 +262,8 @@
       const sel = state.scale === s.id + s.root ? ' sel' : '';
       return '<div class="sf-sc' + sel + '" data-key="' + s.id + s.root + '" role="button" tabindex="0"><div class="sf-sc-h"><b>' + nn(s.root, k) + ' ' + sc.n + '</b><span class="sf-tag t-' + s.tag.replace(/\W/g, '') + '">' + s.tag + '</span></div>'
         + '<div class="sf-notes">' + notes + '</div><p>' + s.why + ' ' + sc.mood + '</p>' + chTxt + outTxt
-        + (sc.mode ? '<button class="toggle-btn sf-apply" data-root="' + s.root + '" data-mode="' + sc.mode + '">Ins Griffbrett</button>' : '') + '</div>';
+        + (sc.mode ? '<button class="toggle-btn sf-apply" data-root="' + s.root + '" data-mode="' + sc.mode + '">Ins Griffbrett</button>' : '')
+        + (TRAIN[s.tag] ? '<button class="toggle-btn sf-train" data-t="' + s.tag + '">Das trainieren</button>' : '') + '</div>';
     }).join('');
     const cur = sugg.find(s => s.id + s.root === state.scale) || prim;
     state.ctx = { s: cur, c, k };
@@ -544,6 +546,7 @@
       b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 250);
       return;
     }
+    const tr = e.target.closest('.sf-train'); if (tr) { const w = TRAIN[tr.dataset.t]; window.__jtWant = { v: w[0], f: w[1] }; AppNav.show('jamtraining'); return; }
     const ap = e.target.closest('.sf-apply');
     if (ap) {
       rootSel.value = NOTES[+ap.dataset.root]; modeSel.value = ap.dataset.mode; rootSel.dispatchEvent(new Event('change'));
@@ -593,5 +596,5 @@
     return { c, chord: chordName(c, k), roman: roman(c, k), func: func(c, k), best, pent, sugg: sg, scaleName: id => SC[id].n, mood: id => SC[id].mood,
       ivLong: x => IVLONG[md(x)], keyLabel: keyLabel(k), keyNotes: keyPcs(k), nn: p => nn(p, k), ct: c.iv.map(x => md(c.r + x)) };
   }
-  window.SoloFinder = { quick, parseChord, state: () => state, drawNeck, listen: () => ({ on: L.on, cur: L.cur, st: Object.assign({}, L.st) }), setListen, suggestions: (r, t, pc, major) => suggestions({ r, t, iv: CH[t] }, { pc, major }), roman: (r, t, pc, major) => roman({ r, t, iv: CH[t] }, { pc, major }), update };
+  window.SoloFinder = { scales: SC, keyPcs, keyLabel, keyOf: c => currentKey(c).k, quick, parseChord, state: () => state, drawNeck, listen: () => ({ on: L.on, cur: L.cur, st: Object.assign({}, L.st) }), setListen, suggestions: (r, t, pc, major) => suggestions({ r, t, iv: CH[t] }, { pc, major }), roman: (r, t, pc, major) => roman({ r, t, iv: CH[t] }, { pc, major }), update };
 })();

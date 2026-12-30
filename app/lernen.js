@@ -108,6 +108,21 @@
     document.head.appendChild(l);
   }
   document.addEventListener('tabchange', e => { if (e.detail === 'singlernen') msLoad(); });
+  // v172: Jam-Training (Jammen) – Code und Stil erst beim ersten Öffnen laden (jamtraining.js)
+  let jtL = false;
+  function jtLoad() {
+    if (window.JamTraining) { JamTraining.open(); return; }
+    if (jtL) return; jtL = true;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'jamtraining.css';
+    l.onload = l.onerror = () => {
+      const sc = document.createElement('script'); sc.src = 'jamtraining.js';
+      sc.onload = () => { if (window.AppNav && AppNav.current() === 'jamtraining') JamTraining.open(); };
+      sc.onerror = () => { jtL = false; sc.remove(); const r = $('jtRoot'); if (r) r.innerHTML = '<p class="pattern-desc">' + TT('Das Jam-Training konnte nicht geladen werden – bitte einmal mit Internet öffnen.') + '</p>'; };
+      document.head.appendChild(sc);
+    };
+    document.head.appendChild(l);
+  }
+  document.addEventListener('tabchange', e => { if (e.detail === 'jamtraining') jtLoad(); });
   // v167: „Songtext schreiben“ ist jetzt Teil von Song & Gesang › Songwriting (songwriting.js lädt songtext.js)
   function tile(T0, lastT) {
     const g = prog(T0.t);

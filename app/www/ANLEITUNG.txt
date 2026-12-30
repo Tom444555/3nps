@@ -1849,3 +1849,11 @@ Gut zu wissen
      hoch, während der Eingang offen ist.
    - „Musik lauter“ (neben der Eingangs-Anzeige): aus, +4 oder +8 dB. Wirkt nur bei offenem Eingang, die Wahl bleibt gespeichert.
    - Behoben: Nach dem Schließen stellt die App den Tonmodus wieder zurück.
+
+155. Jam-Training (v172)
+   - „Jammen“ › „Jam-Training“: üben mit fester Vorgabe („Passt genau“, „Pentatonik“, „Blues“, „Zieltöne“, „Mutig“) über Backing Track oder
+     Looper-Loop. In „Improvisation“ führt „Das trainieren“ auf jeder Karte direkt dorthin.
+   - Die große Zahl zählt die Töne bis zum Zielton (grün); der Zielton klingt genau beim Akkordwechsel. Gelbe Zahlen zeigen den Weg.
+   - Vier Stufen: Kennenlernen, Zielton treffen, Frei spielen, Auswendig. „Geschafft“ macht erst schneller, dann kommt die nächste Stufe.
+   - Akkord unter „Akkordfolge“ antippen: nur dieser Wechsel läuft in Schleife (Backing Track).
+   - Das geänderte Tempo gilt beim Backing Track nur auf dieser Seite. Die Seite zählt selbst keine Übezeit.
