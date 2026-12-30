@@ -266,7 +266,7 @@
   }
   .track.t2 { --tc: var(--t2); } .track.t3 { --tc: var(--t3); }
   .track-head { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); min-height: 96px; }
-  /* v96: Spurkopf höher und Namen nicht umbrechen, damit sich Schrift und Badges nicht überlappen */
+  
   .track-head .th-name { flex-wrap: nowrap; white-space: nowrap; }
   .track-head .tname { white-space: nowrap; }
   .th-left { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
@@ -387,7 +387,7 @@
   .check-list li.ok { color: #7dffb8; }
   .check-list li.warn { color: #ffb15a; }
 
-  /* ---- Pegel neben der Spur: LED-Kette mit Spitzenwert ---- */
+  
   .ring-row { grid-template-columns: minmax(0, 1fr) 18px; }
   .tmeter { opacity: .35; background: linear-gradient(0deg, rgba(57,255,159,.08) 0%, rgba(57,255,159,.08) 60%, rgba(255,225,74,.08) 80%, rgba(255,45,85,.1) 100%), #070708; }
   #panel-looper.mic-on .tmeter { opacity: .95; }
@@ -402,7 +402,7 @@
   .meter-row .meter { flex: 1; }
   #loopMonitor { padding: 5px 11px; white-space: nowrap; }
 
-  /* ---- Zusatzspuren: Drums und Drone ---- */
+  
   .lanes { display: grid; gap: 10px; }
   .lane { --tc: #ff9a2e; padding: 10px 12px; }
   .lane-drone { --tc: #e8c26a; }
@@ -451,7 +451,7 @@
     .dg-cell { height: 26px; } .dg-name { padding: 5px 5px; font-size: var(--fs-xs); }
   }
 
-  /* ---- v13: Regler unter den Spuren, Tonart größer, Lade-Dialog ---- */
+  
   .fader .fv { font: 600 var(--fs-s) var(--f-mono); color: var(--muted); min-width: 40px; text-align: right; }
   .fader span { min-width: 54px; }
   .fader.in input { accent-color: #ff9a3c; }
@@ -463,7 +463,7 @@
     color: #08090b; box-shadow: 0 0 14px var(--tc), 0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 0 rgba(0,0,0,.2) inset;
   }
   .keybadge small { font: 700 var(--fs-xs) var(--f-body); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
-  /* Spurkopf rechts: klingender und kommender Akkord */
+  
   .track-head .keybadge { margin-left: 0; }
   .chdbadge {
     display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05;
@@ -531,12 +531,12 @@
 
   .idea-opts { display: flex; gap: 18px; flex-wrap: wrap; margin: 6px 0 2px; }
 
-  /* Animierte Flächen in eigene Ebenen legen: Neuzeichnen betrifft nur sie, nicht die Platten dahinter */
+  
   .ring, .wave, #edWave, #edOver { will-change: transform; transform: translateZ(0); }
   .track, .lane { contain: layout style; }
   html.lite .card, html.lite .stat-card { box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 -2px 0 rgba(0,0,0,.7) inset, 0 8px 18px rgba(0,0,0,.7); }
 
-  /* ---- v15.1: Spur-Pegel in Stereo – links L, rechts R ---- */
+  
   .ring-row { grid-template-columns: minmax(0, 1fr) 26px; }
   .tm-ch { position: absolute; top: 0; bottom: 0; --lv: 0%; --pk: 0%; }
   .tm-ch.l { left: 0; right: 50%; }
@@ -544,7 +544,7 @@
   .tm-ch.l .tm-fill, .tm-ch.l .tm-pk { left: 3px; right: 1px; }
   .tm-ch.r .tm-fill, .tm-ch.r .tm-pk { left: 1px; right: 3px; }
   .tm-ch.r::after { content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 1px; background: rgba(0,0,0,.85); z-index: 3; }
-  /* v169: Pegel ohne Neuzeichnen – der volle Balken steht, eine dunkle Blende und der Spitzenstrich werden nur verschoben (transform) */
+  
   .tm-ch .tm-fill { top: 3px; height: auto; }
   .tm-cov { position: absolute; inset: 0; background: #070708; will-change: transform; transform: translateY(calc(-1 * var(--lv))); }
   .tm-ch .tm-pk { top: 0; bottom: 0; height: auto; background: none; box-shadow: none; border-bottom: 3px solid #f4fff9; will-change: transform; transform: translateY(calc(3px - var(--pk, 0%))); }
@@ -552,7 +552,7 @@
   .tm-ch.l::before { content: "L"; }
   .tm-ch.r::before { content: "R"; }
 
-  /* ---- v15.1: Pegelfarben im Stil der App – Eis/Nordlicht, warm erst kurz vor dem Übersteuern ---- */
+  
   .track { --tcd: #6f8fb8; --tcg: rgba(228,242,255,.5); }
   .track.t2 { --tcd: #1670c8; --tcg: rgba(45,226,255,.55); }
   .track.t3 { --tcd: #4450d0; --tcg: rgba(134,168,255,.55); }
@@ -569,14 +569,14 @@
   }
   .tmeter.live .tm-fill { box-shadow: 0 0 8px rgba(255,45,85,.9), 0 0 18px rgba(255,45,85,.45); }
 
-  /* ---- v16.1: Stereo/Mono-Kennzeichen je Spur, Spur-Pegel zeigt beim Abspielen den Klang der Spur ---- */
+  
   .chb { font: 700 var(--fs-xs) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px;
     color: var(--muted); border: 1px solid var(--line); background: rgba(0,0,0,.35); }
   .chb.st { color: var(--tc); border-color: var(--tc); box-shadow: 0 0 6px var(--tcg, transparent); }
   .tmeter.play { opacity: .95 !important; }
   .tmeter.play .tm-pk { opacity: .85; }
 
-  /* ---- v18: 7-Band-EQ (Spuren und Drums) ---- */
+  
   .eq-btn { appearance: none; width: 100%; padding: 6px 8px; border-radius: var(--r-s); border: 1px solid var(--line); background: rgba(0,0,0,.3);
     color: var(--muted); font: 700 var(--fs-s) var(--f-mono); letter-spacing: .12em; cursor: pointer; text-align: center; }
   .eq-btn.on { color: var(--tc); border-color: var(--tc); box-shadow: 0 0 6px var(--tcg, transparent); }
@@ -605,18 +605,18 @@
   .eq-f { font: 600 var(--fs-xs) var(--f-mono); color: var(--muted); opacity: .8; }
   @media (max-width: 520px) { .eq-track { height: 96px; } }
 
-  /* ---- v19: Wiederherstellen nach Absturz ---- */
+  
   .restore-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--r-m);
     background: rgba(255,170,60,.12); border: 1px solid rgba(255,170,60,.45); color: var(--ink); font-size: var(--fs-m); }
   .restore-bar span { flex: 1 1 220px; }
 
 
-  /* Akkordleiste unter der Wellenform: Breite je Akkord = Dauer, der klingende Akkord leuchtet */
+  
   .ed-chords { font: 700 var(--fs-m) var(--f-mono); color: var(--ink); line-height: 1.5; word-break: break-word; }
   .ed-chords b { color: var(--tc); font-weight: 700; }
 
 
-/* ===== v43: Editor – Vollbild, Feinschritte ===== */
+
 .ed-fine { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .ed-fine .toggle-btn { padding: 6px 10px; min-width: 44px; font-variant-numeric: tabular-nums; }
 .ed-seg { display: inline-flex; } .ed-seg .toggle-btn { border-radius: 0; } .ed-seg .toggle-btn:first-child { border-radius: 6px 0 0 6px; } .ed-seg .toggle-btn:last-child { border-radius: 0 6px 6px 0; }
@@ -631,7 +631,7 @@ html.ed-open, html.ed-open body { overflow: hidden; }
 .editor.ed-full > * { flex-shrink: 0; }
 .ed-edit .ed-row .toggle-btn { padding: 7px 10px; }
 #edUndo, #edRedo { min-width: 40px; font-size: var(--fs-l); }
-html.ed-open .control-bar { visibility: hidden; }   /* Vollbild-Editor: Kopfleiste würde sonst über dem Editor liegen */
+html.ed-open .control-bar { visibility: hidden; }   
 
 .ed-mag { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--fs-s) var(--f-body); color: var(--muted); }
 .ed-mag select { padding: 5px 8px; min-height: 0; }
@@ -645,7 +645,7 @@ html.ed-open .control-bar { visibility: hidden; }   /* Vollbild-Editor: Kopfleis
 .in-dev.on .in-dev-dot { background: #34c759; box-shadow: 0 0 6px #34c759; }
 .in-dev.on span { color: var(--accent); }
 .editor .ed-cutgrp { margin-bottom: 10px; }
-  /* v71: aufklappbare Bereiche (Ideen, Lieder mit Text) */
+  
   .fold > summary { list-style: none; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; -webkit-user-select: none; }
   .fold > summary::-webkit-details-marker { display: none; }
   .fold > summary::before { content: '▸'; color: var(--accent); font-size: var(--fs-l); transition: transform .15s; }
@@ -653,7 +653,7 @@ html.ed-open .control-bar { visibility: hidden; }   /* Vollbild-Editor: Kopfleis
   .fold > summary h2 { margin: 0; }
   .fold-n { font: 600 var(--fs-s) var(--f-mono); color: var(--muted); }
   .fold-body { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-  /* v77: Tempo vorgeben (Import-Dialog, Editor) */
+  
   .imp-bpm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; font: var(--fs-m) var(--f-body); color: var(--muted); }
   .imp-bpm input, .ed-rebpm input { width: 5.5em; font: 600 var(--fs-l) var(--f-mono); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-s); padding: 4px 6px; }
   .imp-bpm .toggle-btn { padding: 3px 8px; font-size: var(--fs-m); }
@@ -662,7 +662,7 @@ html.ed-open .control-bar { visibility: hidden; }   /* Vollbild-Editor: Kopfleis
   .ls-ver { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: var(--fs-m) var(--f-body); color: var(--muted); }
   .imp-clear { margin: 6px 0; font: var(--fs-m) var(--f-body); }
 
-  /* v99: EQ in der Art „Channel EQ“ */
+  
   .eq2 { gap: 8px; }
   .eq2-bands { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
   .eq2-bt { height: 30px; border-radius: var(--r-s); border: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.3); color: var(--bc); opacity: .45; display: grid; place-items: center; padding: 0; cursor: pointer; }
@@ -682,7 +682,7 @@ html.ed-open .control-bar { visibility: hidden; }   /* Vollbild-Editor: Kopfleis
   .eq2-name { font: 700 var(--fs-m) var(--f-mono); min-width: 6.5em; }
   .eq2-out { flex: 0 1 220px !important; }
 
-  /* v99: Drummer (Art Logic) */
+  
   .drum-designer { --dy: #f2c230; }
   .dr-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
   .dr-tabs .toggle-btn { padding: 5px 14px; font-size: var(--fs-s); }
@@ -749,14 +749,14 @@ html.ed-open .control-bar { visibility: hidden; }   /* Vollbild-Editor: Kopfleis
   .track-eqs:empty { display: none; }
   .track-eqs .eq-panel::before { content: attr(data-title); font: 700 var(--fs-s) var(--f-mono); color: var(--tc); letter-spacing: .04em; }
   .track-eqs .eq-panel.t1 { --tc: var(--t1); } .track-eqs .eq-panel.t2 { --tc: var(--t2); } .track-eqs .eq-panel.t3 { --tc: var(--t3); }
-  /* v102: Ablagen bei den Ideen */
+  
   .idea-cats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
   .idea-cats .toggle-btn, .idea-filter .toggle-btn { padding: 4px 10px; font-size: var(--fs-s); }
   .idea-filter { display: flex; flex-wrap: wrap; margin: 8px 0 6px; }
   .idea-cat { display: inline-block; font-size: var(--fs-xs); padding: 1px 6px; border-radius: var(--r-m); border: 1px solid currentColor; opacity: .85; vertical-align: middle; }
   .idea-cat.c-idee { color: #9ab; } .idea-cat.c-loop { color: #7fd8ff; } .idea-cat.c-backing { color: #f2c230; } .idea-cat.c-team { color: #9be37a; }
   .idea-move { font-size: var(--fs-s); padding: 4px 6px; max-width: 11em; border-color: var(--tc, #7fd8ff); }
-  /* v108: Spurkopf ohne Überlappung – Name der Idee in eigener Zeile, Kopf bricht um statt zu überlappen */
+  
   .track-head { flex-wrap: wrap; row-gap: 8px; }
   .track-head .th-left { flex: 1 1 160px; min-width: 160px; }
   .track-head .keybadge { white-space: nowrap; }
@@ -773,7 +773,7 @@ html.ed-open .control-bar { visibility: hidden; }   /* Vollbild-Editor: Kopfleis
   .idea-row .idea-pick { width: 22px; height: 22px; flex: none; margin-right: 8px; accent-color: var(--tc, #7fd8ff); }
   .idea-row.picked { outline: 1px solid var(--tc, #7fd8ff); border-radius: var(--r-m); }
   @media (max-width: 560px) { .idea-row .idea-actions { flex-wrap: wrap; } .idea-row .idea-move { max-width: none; flex: 1 1 100%; } }
-/* v116: Übe-Tempo, Stimmgerät, Ebenen, Pedal-Belegung */
+
 .top-left { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .prac-field select.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 #loopTunerBtn.active { background: linear-gradient(180deg, #4fd47a, #1f9a49); color: #04170a; }
@@ -811,7 +811,7 @@ html.ed-open .control-bar { visibility: hidden; }   /* Vollbild-Editor: Kopfleis
 .pedal-act-row.head { font-size: var(--fs-s); color: var(--muted); }
 .pedal-act-row select { min-width: 0; width: 100%; font-size: var(--fs-m); }
 @media (max-width: 520px) { .pedal-act-row { grid-template-columns: 1fr 1fr; } .pedal-act-row.head { display: none; } .pedal-act-row > b { grid-column: 1 / -1; } }
-/* v117: Amp-Simulation am Eingang, Szenen */
+
 .amp-btn.active { background: var(--root-color); color: #fff; }
 .amp-set { min-width: 34px; padding: 0 8px; }
 .amp-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 12px; margin-top: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface-2, transparent); }
@@ -832,8 +832,8 @@ html.ed-open .control-bar { visibility: hidden; }   /* Vollbild-Editor: Kopfleis
 .scene-list button.hold { opacity: .6; }
 @keyframes scenePend { 50% { opacity: .55; } }
 
-/* v118: Signalweg */
-html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst über der großen Ansicht */
+
+html.sig-open .control-bar { visibility: hidden; }   
 .sig-card { width: min(1180px, 100%); max-height: calc(100vh - 40px); overflow: auto; }
 .sig-wrap svg { display: block; margin: 0 auto; width: 100%; height: auto; max-height: calc(100vh - 190px); }
 .sig-wrap .sg-box { fill: var(--surface-2, #222); stroke: var(--line, #555); stroke-width: 1.2; }
@@ -849,7 +849,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
 .sig-wrap .sg-bar.clip { fill: #ff5a5a; }
 .sig-wrap .sg-ln { stroke: var(--muted, #999); stroke-width: 1.6; fill: none; }
 .sig-wrap .sg-ar { fill: var(--muted, #999); }
-/* v119: Leistung */
+
 .sig-perf { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; font: 600 var(--fs-m) var(--f-body, sans-serif); }
 .sig-perf .sig-pbar { flex: 1; height: 10px; border-radius: var(--r-s); background: rgba(0,0,0,.4); overflow: hidden; min-width: 80px; }
 .sig-perf .sig-pbar i { display: block; height: 100%; width: 0; background: #3ddc76; transition: width .25s; }
@@ -858,7 +858,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
 .sig-perf b { font: 700 var(--fs-l) var(--f-mono, monospace); min-width: 4.2em; text-align: right; }
 .sig-perf em { font-style: normal; font-weight: 400; color: var(--muted, #999); font-size: var(--fs-s); min-width: 7.5em; }
 .sig-wrap .sg-ld { fill: #8fc9ff; font: 600 var(--fs-s) var(--f-mono, monospace); }
-  /* ---- Quintenzirkel ---- */
+  
   .qz-card { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 18px; }
   .qz-wrap { flex: 1 1 380px; max-width: 560px; margin: 0 auto; }
   #qzSvg { width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
@@ -910,7 +910,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .qz-board::before { content: ''; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border: 2px dashed var(--root-color); border-radius: 2px; vertical-align: -1px; }
   .qz-board:empty::before { display: none; }
   @media (max-width: 520px) { .qz-chords { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  /* ---- Solo Finder ---- */
+  
   .sf-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
   .sf-keybox { display: flex; flex-direction: column; gap: 2px; min-width: 150px; }
   .sf-keybox .lbl, .sf-keynotes .lbl, .sf-colrow .lbl { font: 600 .62rem var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -932,10 +932,10 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
     background: var(--surface-2); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     cursor: pointer; overflow: hidden; box-sizing: border-box; transition: background .12s, box-shadow .12s; outline-offset: -3px; }
   .sf-seg b { font: 800 1.45rem var(--f-mono); white-space: nowrap; }
-  /* v134: lange Blöcke – Name links und rechts klebt am sichtbaren Rand der Leiste; overflow: clip statt hidden, damit sticky wirkt */
+  
   .sf-seg.long { flex-direction: row; justify-content: space-between; align-items: center; overflow: clip; padding: 0; }
   .sf-seg.long .sf-sl, .sf-seg.long .sf-sr { position: sticky; display: flex; flex-direction: column; gap: 1px; padding: 0 8px; min-width: 0; }
-  /* v135: Name zusätzlich fest in der Blockmitte (wie vor v134); die klebenden Ränder liegen darüber und decken sie mit der Blockfarbe ab */
+  
   .sf-seg.long .sf-sm { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
   .sf-seg.long .sf-sl, .sf-seg.long .sf-sr { z-index: 1; background: inherit; align-self: stretch; justify-content: center; }
   .sf-seg.long .sf-sl { left: 0; align-items: flex-start; } .sf-seg.long .sf-sr { right: 0; align-items: flex-end; }
@@ -986,6 +986,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sf-n.out { border-style: dashed; border-color: #ff7a59; }
   .sf-sc p { margin: 0; font: 500 .82rem var(--f-body); color: var(--muted); line-height: 1.45; }
   .sf-char, .sf-outt { font: 500 .78rem var(--f-body); color: var(--muted); } .sf-char b { color: var(--dub); } .sf-outt b { color: #ff7a59; }
+  .sf-train { align-self: flex-start; font-size: .82rem; }
   .sf-apply { align-self: flex-start; padding: 5px 12px; font-size: .78rem; }
   .sf-neckwrap { display: flex; flex-direction: column; gap: 6px; }
   .sf-neckhead { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; font: 700 .9rem var(--f-body); }
@@ -1009,7 +1010,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sf-idea { margin: 0; font: 600 1.05rem var(--f-body); line-height: 1.5; min-height: 3em; }
   @media (max-width: 520px) { .sf-ctrl { margin-left: 0; align-items: flex-start; } .sf-seg b { font-size: 1.15rem; } .sf-now b { font-size: 1.8rem; } }
   @media (max-width: 560px) { .tabs { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } .tabs .tab { font-size: .76rem; padding-left: 2px; padding-right: 2px; white-space: normal; line-height: 1.15; } }
-  /* Akkordgriffe im Griffbild */
+  
   .sf-nh-l { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .sf-nh-l .seg .toggle-btn { padding: 5px 12px; font-size: .8rem; }
   .sf-grips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1021,7 +1022,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .nk-x { fill: var(--muted); font: 700 16px var(--f-body); text-anchor: middle; dominant-baseline: middle; }
   .nk-n.open circle { fill: var(--bg); stroke: var(--t2); stroke-width: 2; } .nk-n.open text { fill: var(--ink); }
   .nk-n.open.root circle { stroke: var(--root-color); } .nk-n.third:not(.open) circle { fill: color-mix(in srgb, var(--t2) 70%, #fff); }
-  /* Mithören */
+  
   .sf-listen { padding: 5px 12px; font-size: .8rem; margin-left: 4px; }
   .sf-listen.active { background: var(--root-color); color: #fff; border-color: var(--root-color); }
   .sf-live { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.3); border: 1px solid var(--line-soft); }
@@ -1059,7 +1060,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sf-play { min-width: 112px; font-weight: 800; }
   .sf-play.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-  /* „Klingt jetzt“: Name links, Töne der Tonart darunter, Griffbild Mitte, Akkordtöne rechts – keine Extra-Höhe */
+  
   .sf-nowgrid { display: grid; grid-template-columns: auto auto 1fr auto; grid-template-areas: "l l g t" "b r g t" "k k g t"; align-items: center; column-gap: 12px; }
   .sf-nowgrid .sf-now { display: contents; }
   .sf-nowgrid .sf-now-l { grid-area: l; align-self: end; }
@@ -1077,7 +1078,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sf-zoom .toggle-btn { padding: 2px 8px; font-size: .72rem; }
   .sf-seg.fixed { border-style: dashed; border-color: #f0a030; }
   .sf-seg.fixed b::after { content: '✎'; font-size: .6em; margin-left: 2px; color: #f0a030; }
-  /* ===== CAGED ===== */
+  
   .cg-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; }
   .cg-chordbox { display: flex; flex-direction: column; min-width: 120px; }
   .cg-chordbox .lbl, .cg-seq .lbl { font: 600 .62rem var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -1127,7 +1128,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .cg-table td { padding: 7px 8px; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
   .cg-table td small { color: var(--muted); font-size: .72rem; }
   @media (max-width: 620px) { .cg-follow { margin-left: 0; align-items: flex-start; } .cg-chordbox b { font-size: 1.8rem; } }
-  /* ---- Jam ---- */
+  
   .jam-top { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
   .jam-tempo { display: flex; flex-direction: column; gap: 3px; }
   .jam-tempo .lbl, .jam-add .lbl, .jam-edit .lbl { font: 600 .62rem var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -1161,7 +1162,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .jam-sel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
   @media (max-width: 520px) { .jam-sel { grid-template-columns: 1fr; } }
 
-  /* v49: Akkordleiste als Zeitleiste – 4 Takte je Zeile, jede Spalte ein Schlag */
+  
   .jam-seq { display: flex; flex-direction: column; gap: 8px; flex-wrap: nowrap; }
   .jam-row { display: flex; flex-direction: column; gap: 3px; }
   .jam-bars { display: grid; grid-template-columns: repeat(4, 1fr); font: 700 .68rem var(--f-mono); color: var(--muted); }
@@ -1178,9 +1179,9 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .jam-grid .jam-c.cont { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 0; border-left-style: dashed; }
   .jam-head { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 8px var(--accent); pointer-events: none; z-index: 2; }
   @media (max-width: 520px) { .jam-grid .jam-c b { font-size: .95rem; } .jam-grid .jam-c small { display: none; } .jam-grid { min-height: 50px; } }
-  /* v138: Jammen-Ideen */
+  
   .jm-fitrow { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 6px 14px; align-items: baseline; min-height: 2.6em; }
-  .jm-fitrow > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }   /* keine Zeilenumbrüche → Höhe bleibt beim Akkordwechsel */
+  .jm-fitrow > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }   
   @media (max-width: 900px) { .jm-fitrow { grid-template-columns: minmax(0, 1fr); } }
   .jm-fitrow .lbl { margin-right: 6px; } .jm-fitrow b { font-size: 1.05rem; } .jm-arrow { margin: 0 6px; color: var(--muted); }
   .jm-tones { font-size: .86rem; } .jm-next { font-size: .86rem; color: var(--muted); } .jm-next b { color: var(--ink); font-size: .95rem; }
@@ -1207,7 +1208,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .jm-rec .caption { flex: 1 1 260px; }
   .jm-fit .sf-leg i.root { background: var(--root-color); } .jm-fit .sf-leg i.ct { background: var(--active-color); } .jm-fit .sf-leg i.char { background: var(--dub); } .jm-fit .sf-leg i.sc { background: var(--scale-color); }
   .jm-fit .card-head, .jm-qa .card-head { flex-wrap: wrap; row-gap: 6px; }
-  /* ---- Üben ---- */
+  
   .ub-nav { display: flex; flex-wrap: wrap; }
   .ub-nav .toggle-btn { flex: 1 1 auto; padding: 9px 10px; }
   .ub-sec[hidden] { display: none; }
@@ -1257,7 +1258,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .tl-pe { fill: none; stroke-width: 2; stroke: var(--scale-color); } .tl-pe.root { stroke: var(--root-color); } .tl-pe.ct { stroke: var(--t2); } .tl-pe.out { stroke: #ff7a59; }
   .ub-tl-leg { justify-content: flex-start; }
   .ub-tips { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font: 500 .9rem var(--f-body); line-height: 1.45; }
-  /* ---- „Was passt“ oben in der Looper-Karte, volle Breite – feste Höhe, damit beim Mitlaufen nichts springt ---- */
+  
   .passt { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 10px; margin-bottom: 4px; border-radius: var(--r-m);
     background: rgba(0,0,0,.42); border: 1px solid var(--line-soft); }
   .passt[hidden] { display: none; }
@@ -1275,7 +1276,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .passt-sp { flex: 1; }
   .passt-hold, .passt-go { padding: 5px 12px; font-size: var(--fs-m); flex: none; white-space: nowrap; }
   .passt-hold.active { background: var(--dub); color: #111; border-color: var(--dub); }
-  /* Akkordwahl beim Anhalten: in der Kopfzeile, seitlich wischbar – ändert die Höhe nicht */
+  
   .passt-pick { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .passt-pick::-webkit-scrollbar { display: none; }
   .passt-pick[hidden] { display: none; }
@@ -1337,7 +1338,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
     .tracks .keybadge { font-size: var(--fs-s); padding: 2px 7px 3px; border-radius: var(--r-s); }
     .tracks .keybadge small { font-size: var(--fs-xs); }
   }
-  /* ---- Songwriting ---- */
+  
   .ld-top { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
   .ld-songsel { flex: 1 1 240px; }
   .ld-topbtn { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1416,7 +1417,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   @media (max-width: 560px) { .ld-tog { margin-left: 0; } .ld-pname { width: 130px; } }
   .ld-ph select.ld-ptype { width: auto; flex: 0 0 auto; min-width: 0; max-width: 150px; }
   .ld-ph input.ld-pname { flex: 0 1 200px; }
-  /* ---- Text ---- */
+  
   .ld-theme { display: block; } .ld-theme input { width: 100%; box-sizing: border-box; }
   .ld-txhint b { color: var(--ink); }
   .ld-texts { display: flex; flex-direction: column; gap: 10px; }
@@ -1434,7 +1435,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .ld-txt { flex: 1; min-width: 0; border: 0; outline: 0; resize: none; padding: 8px 10px; background: transparent; color: var(--ink); font: 500 1rem/1.55rem var(--f-body); white-space: pre; overflow-x: auto; overflow-y: hidden; }
   .ld-txt::placeholder { color: var(--muted); opacity: .7; }
   .ld-same { font: 500 .85rem var(--f-body); color: var(--muted); }
-  /* ---- Claude ---- */
+  
   .ld-steps { margin: 0 0 6px; padding-left: 20px; font: 500 .88rem var(--f-body); line-height: 1.55; }
   .ld-aigoal { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; } .ld-aigoal .field { flex: 1 1 220px; }
   .ld-aigoal .toggle-btn, .ld-impb .toggle-btn { padding: 7px 12px; font-size: .84rem; }
@@ -1449,7 +1450,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .ld-imr .err li { color: #ff7a59; } .ld-imr .wrn li { color: var(--muted); }
   .ld-imr .note { font: 500 .86rem var(--f-body); color: var(--muted); } .ld-imr .note b { color: var(--ink); }
   .ld-imr .ld-vact { flex-wrap: wrap; }
-  /* v167: Songwriting – Stand-Kacheln, Leiste der Bereiche, Bereiche (Rest in songwriting.css, erst beim Öffnen) */
+  
   .ld-topbtn .toggle-btn { min-height: 44px; }
   .sw-bar { margin: 12px 0 10px; }
   .sw-stand { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
@@ -1464,10 +1465,10 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   #panel-lied .sw-area { display: none; }
   #panel-lied[data-sw="tw"] #swTw, #panel-lied[data-sw="wf"] #swSt, #panel-lied[data-sw="lf"] #swSt, #panel-lied[data-sw="nb"] #swSt { display: block; }
   #panel-lied[data-sw]:not([data-sw="song"]) > .card:not(:first-child):not(.sw-area), #panel-lied[data-sw]:not([data-sw="song"]) #ldEmpty, #panel-lied[data-sw]:not([data-sw="song"]) #ldMain { display: none !important; }
-  #panel-lied[data-sw="tw"] > #ldTextCard:not([hidden]), #panel-lied[data-sw="tw"] > #ldAiCard { display: block !important; }   /* Text bleibt neben der Werkstatt bearbeitbar */
+  #panel-lied[data-sw="tw"] > #ldTextCard:not([hidden]), #panel-lied[data-sw="tw"] > #ldAiCard { display: block !important; }   
   #panel-lied .stx-nav, #panel-lied .stx-wf .msl-pc, #panel-lied #stxNew { display: none !important; }
   @media (max-width: 640px) { .sw-nav { display: flex; overflow-x: auto; scroll-snap-type: x proximity; } .sw-nav .toggle-btn { flex: 0 0 auto; padding: 10px 14px; } .sw-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; } .swk { min-width: 0; padding: 6px 4px; } .swk span { font-size: .62rem; } }
-  /* ---- Mitsingen (v61): Gesangsspur unter der Akkordleiste, Editor ---- */
+  
   .sg-band { position: relative; overflow-x: auto; overflow-y: hidden; margin-top: 6px; border-radius: 10px; background: rgba(0,0,0,.35); border: 1px solid var(--line-soft); scrollbar-width: none; }
   .sg-band::-webkit-scrollbar { display: none; }
   .sg-strip { position: relative; height: 96px; min-width: 100%; touch-action: pan-x; }
@@ -1537,7 +1538,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sg-rate .toggle-btn { min-width: 34px; padding: 6px 8px; }
   .sg-w.lk { border-left-color: #4caf7d; box-shadow: inset 0 -3px 0 #4caf7d; }
   .sg-w.lk:not(.on):not(.sel) { background: color-mix(in srgb, #4caf7d 22%, var(--surface-2)) !important; }
-  /* v79: übereinanderliegende Wörter, Umsortieren im Editor */
+  
   .sg-w.stk:not(.on):not(.sel) { border-left-color: #f0a030; box-shadow: inset 0 0 0 1px rgba(240,160,48,.55); }
   .sg-w[data-lvl="1"] { top: 38px; } .sg-w[data-lvl="2"] { top: 44px; }
   .sg-stkn { position: absolute; top: 16px; z-index: 6; transform: translateX(-2px); padding: 0 5px; border-radius: 8px; background: #f0a030; color: #111; font: 800 .68rem/16px var(--f-mono); cursor: pointer; }
@@ -1553,11 +1554,11 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sg-pitem.on { outline: 2px solid var(--accent); }
   .sg-pitem .toggle-btn { padding: 3px 8px; min-width: 30px; }
   #sgFPartSel { font: .85rem var(--f-body); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 5px; }
-  /* v84: selten Gebrauchtes unter „⋯ Mehr“ */
+  
   .sg-focus:not(.more) .sg-more { display: none !important; }
   .sg-focus .sg-fmore[aria-expanded="true"] { background: var(--surface-2); border-color: var(--accent); }
   .sg-warn { border-color: #f0a030; border-style: solid; }
-  /* ---- Reiter Mitsingen (v63) ---- */
+  
   .sb-card { min-height: 260px; }
   .sb-top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
   .sb-dots { display: flex; gap: 10px; }
@@ -1581,7 +1582,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sb-tredit textarea { width: 100%; box-sizing: border-box; margin: 6px 0; font: 0.9rem var(--f-body); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
   .sb-line.has-ch { padding-top: 1.15em; line-height: 2.15; }
   .sb-ch { position: absolute; left: 0; bottom: calc(100% - 0.15em); font: 700 0.55em var(--f-mono); color: var(--accent); white-space: nowrap; letter-spacing: 0; pointer-events: none; }
-  /* v85: Mitsingen als mitlaufende Liste */
+  
   .sb-stage { position: relative; padding: 0; text-align: center; }
   .sb-top { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 56px; padding: 4px 6px; }
   .sb-top .sb-count { justify-self: end; }
@@ -1609,7 +1610,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sb-gap.on { opacity: 1; color: var(--ink); border-style: solid; border-color: var(--accent); font-size: 1.35rem; padding: 10px 18px; }
   .sb-gap span { color: var(--accent); }
   .sb-gapbar { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: color-mix(in srgb, var(--accent) 22%, transparent); transform-origin: left center; transform: scaleX(0); z-index: -1; }
-  /* v92: Pausen zwischen Wörtern, große Akkorde mit Dauer-Balken, Pausenbalken */
+  
   .sb-row .sb-w { padding-left: var(--pl, 0); padding-right: .28em; }
   .sb-row .sb-fill { left: var(--pl, 0); right: .28em; }
   .sb-row .sb-line.has-ch { padding-top: 1.5em; line-height: 2.75; }
@@ -1627,8 +1628,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sb-gaptrack { flex-basis: 100%; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; display: none; }
   .sb-gap.on .sb-gaptrack { display: block; height: 12px; }
   .sb-gaptrack > i { display: block; height: 100%; background: var(--accent); transform-origin: left center; transition: transform .1s linear; border-radius: 4px; }
-  /* v95: ruhiges Scrollen – alle Zeilen gleich groß (kein Umbauen beim Zeilenwechsel), nur Helligkeit wechselt;
-     Pausen ändern ihre Höhe nicht; die Liste fährt einmal weich zur neuen Zeile */
+  
   .sb-list { transition: transform .7s cubic-bezier(.33,0,.2,1); }
   .sb-row, .sb-row.cur { transition: opacity .45s ease; }
   .sb-row .sb-line, .sb-row.cur .sb-line { font-size: clamp(1.5rem, 3.8vw, 2.5rem); transition: none; }
@@ -1641,20 +1641,20 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
   .sb-gap .sb-gaptrack, .sb-gap.on .sb-gaptrack { display: block; height: 10px; opacity: 0; transition: opacity .3s; }
   .sb-gap.on .sb-gaptrack { opacity: 1; }
 
-  /* v95: kompakter – Platz für Akkorde je Wort (bleibt auch beim Umbruch), Balken dicht unter dem Wort */
+  
   .sb-row .sb-line, .sb-row .sb-line.has-ch { line-height: 1.25; padding-top: 0; margin: 2px 0 0; }
   .sb-row .sb-line.has-ch .sb-w { margin-top: 1.05em; }
   .sb-row .sb-w { padding-bottom: .16em; }
   .sb-row .sb-ch { bottom: calc(100% + .02em); }
   .sb-row { padding: 4px 0 8px; }
-  /* v95: Pausen ohne Balken – nur die Sekunden bis zum Einsatz */
+  
   .sb-gap .sb-gaptrack, .sb-gap.on .sb-gaptrack, .sb-gapbar { display: none !important; }
-  /* v124: Karaoke – Knopf, Tonhöhe des Originalgesangs (feste Breite, nichts springt) */
+  
   .sb-kara { min-height: 40px; }
   .sb-kara #sbKara.active { border-color: var(--accent); color: var(--accent); }
   .sb-pitch { display: inline-block; min-width: 9.5em; font: 700 1.05rem var(--f-mono); color: var(--accent); white-space: nowrap; }
   .sb-pitch:empty { min-width: 0; }
-/* v97 Mastering */
+
 #panel-master .ms-fields { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 10px 0; }
 #panel-master .ms-fields .field { min-width: 0; }
 #panel-master .ms-fields select { max-width: 100%; }
@@ -1671,7 +1671,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
 #panel-master .ms-ab { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 10px; }
 #panel-master #msPos { width: 100%; }
 @media (max-width: 560px) { #panel-master .ms-table th, #panel-master .ms-table td { padding: 5px 4px; font-size: .9em; } #panel-master .ms-table th:nth-child(4), #panel-master .ms-table td:nth-child(4) { display: none; } }
-/* v151: Mastering als Karte im Looper (#msBody, gleiche Regeln wie #panel-master) */
+
 #msBody .ms-fields { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 4px 0 10px; }
 #msBody .ms-fields .field { min-width: 0; }
 #msBody .ms-fields select { max-width: 100%; }
@@ -1692,7 +1692,7 @@ html.sig-open .control-bar { visibility: hidden; }   /* Kopfleiste liegt sonst �
 #msBody .card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 html.dev-min #msFoldCard { display: none !important; }
 @media (max-width: 560px) { #msBody .ms-table th, #msBody .ms-table td { padding: 5px 4px; font-size: .9em; } #msBody .ms-table th:nth-child(4), #msBody .ms-table td:nth-child(4) { display: none; } }
-/* v152: Übe-Verlauf (Börsenkurs-Stil, ruhig; Farben aus den Optik-Variablen) */
+
 .pv { gap: 10px; }
 .pv-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
 .pv-big { font: 700 2.1rem/1.1 var(--f-body); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
@@ -1705,7 +1705,7 @@ html.dev-min #msFoldCard { display: none !important; }
 .pv-line { fill: none; stroke: var(--accent, #2d9cdb); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .pv-area { fill: var(--accent, #2d9cdb); opacity: .13; }
 .pv-base { stroke: var(--line, rgba(127,127,127,.3)); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.pv-dot { fill: none; stroke: var(--accent, #2d9cdb); stroke-width: 6; stroke-linecap: round; }   /* Punkte als Null-Strich: bleiben rund trotz preserveAspectRatio=none */
+.pv-dot { fill: none; stroke: var(--accent, #2d9cdb); stroke-width: 6; stroke-linecap: round; }   
 .pv-end { fill: none; stroke: var(--accent, #2d9cdb); stroke-width: 10; stroke-linecap: round; }
 .pv-empty { height: 170px; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 0 12px; }
 .pv-ax { display: flex; justify-content: space-between; min-height: 1.2em; margin-top: -4px; }
@@ -1716,9 +1716,8 @@ html.dev-min #msFoldCard { display: none !important; }
 .pv-note { margin: 0; }
 #pvFold > summary { min-height: 44px; }
 #pvFold > summary h2 { white-space: nowrap; }
-/* v154: Übezeit – Kopfknopf und Seite „Lernen › Übezeit“ (Farben aus der Optik) */
-/* v157: Kopf als Raster 1fr auto 1fr (Titel | Knopf mittig | Status); Knopf feste Breite, negative Ränder → Kopf nicht höher, nichts springt.
-   An = iOS-Grün mit Schein auf ::after, pulsiert nur per opacity; Altes iPad: Füllung + heller Rand; Minimal: nur Farbe */
+
+
 .looper-card > .card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
 .looper-card > .card-head > h2 { grid-area: 1 / 1; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .looper-card > .card-head > #loopInfo { grid-area: 1 / 3; justify-self: end; max-width: 100%; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1733,20 +1732,20 @@ html.dev-min #msFoldCard { display: none !important; }
 html.dev-old .ueben-btn::after, html.dev-old .uz-btn::after { display: none; }
 html.dev-min .looper-card > .card-head > .ueben-btn[aria-pressed="true"], html.dev-min .uz-btn[aria-pressed="true"] { border-color: #30d158; }
 .uz-askf input, .uz-edb .toggle-btn { min-height: 44px; }
-/* Seite: Stil kommt mit uebezeit-ansicht.css beim ersten Öffnen; bis dahin unsichtbar (kein ungestaltetes Aufblitzen) */
+
 #uzRoot:not(.uz-css) { visibility: hidden; }
 .uz-edb { display: flex; flex-wrap: wrap; gap: 8px; }
 .uz-ask { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .uz-ask[hidden] { display: none; }
 .uz-askbox { max-width: 440px; width: 100%; }
 .uz-askf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-/* Kurzfassung im Übe-Verlauf (Technik): Sprung zur ganzen Seite */
+
 .pv-go { align-self: flex-start; min-height: 44px; min-width: 44px; }
 
-.uz-lz { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }   /* v160: Looper-Zeit mitzählen */
+.uz-lz { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }   
 .uz-lz .toggle-btn { min-height: 44px; }
 
-/* v168: Meldung am Knopf „Üben“ (fest positioniert, verschiebt nichts) */
+
 .uz-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 9999; max-width: min(90vw, 360px); padding: 10px 14px; border-radius: 12px;
   background: rgba(18,20,22,.96); color: #fff; border: 1px solid rgba(48,209,88,.75); font-weight: 600; font-size: 15px; line-height: 1.3; text-align: center;
   box-shadow: 0 6px 24px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s; }
@@ -1754,8 +1753,8 @@ html.dev-min .looper-card > .card-head > .ueben-btn[aria-pressed="true"], html.d
 .uz-toast.show { opacity: 1; }
 .uz-toast.bad { border-color: #ff9f0a; }
 html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: none; }
-.looper-card > .card-head > .ueben-btn.uz-long { padding: 0 4px; }   /* v168: Knopf breiter (Toms Wunsch), Schrift bleibt gleich groß */
-/* v113 Anleitung */
+.looper-card > .card-head > .ueben-btn.uz-long { padding: 0 4px; }   
+
 #panel-hilfe .hl-search { display: flex; gap: 8px; margin-top: 8px; }
 #panel-hilfe .hl-search input { flex: 1; font-size: 1rem; padding: 10px 12px; }
 #panel-hilfe .hl-results { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; max-height: 46vh; overflow-y: auto; }
@@ -1780,7 +1779,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
 #panel-hilfe .hl-img { display: block; width: 100%; max-width: 900px; border-radius: 8px; border: 1px solid var(--line); margin: 6px 0 8px; background: #111; cursor: zoom-in; }
 #panel-hilfe .hl-img.big { max-width: none; cursor: zoom-out; }
 @media (max-width: 820px) { #panel-hilfe .hl-body { grid-template-columns: 1fr; } #panel-hilfe .hl-toc { position: static; max-height: none; } }
-  /* ===== v120: Powerchords ===== */
+  
   #panel-power { min-width: 0; }
   #panel-power .toggle-btn, #panel-power select { min-height: 44px; min-width: 44px; }
   #panel-power .check { min-height: 44px; padding: 0 4px; }
@@ -1793,7 +1792,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
   .pc-sec-wrap { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .pc-sec-wrap[hidden], #panel-power [hidden] { display: none !important; }
-  /* Theorie */
+  
   .pc-theory { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .pc-sec summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; list-style: none; }
   .pc-sec summary::-webkit-details-marker { display: none; }
@@ -1809,7 +1808,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-tbl table { border-collapse: collapse; font-size: .88rem; min-width: 100%; }
   .pc-tbl th, .pc-tbl td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; white-space: nowrap; }
   .pc-tbl th { color: var(--muted); font-weight: 700; }
-  /* Griffbrett */
+  
   .pc-bwrap { width: 100%; min-width: 0; }
   .pc-board { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
   .pc-board.mini { pointer-events: none; }
@@ -1861,13 +1860,13 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-lg::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; background: rgba(255,255,255,.2); }
   .pc-lg.r1::before { background: var(--root-color); } .pc-lg.r5::before { background: var(--finger-color); } .pc-lg.r8::before { background: var(--scale-color); box-shadow: 0 0 0 2px var(--root-color) inset; }
   .pc-lg:not(.r1):not(.r5):not(.r8):not(.dx)::before { display: none; }
-  /* Schritte */
+  
   .pc-stephead { justify-content: space-between; }
   .pc-stepnum { font: 700 .85rem var(--f-mono); color: var(--muted); }
   .pc-steps h3 { margin: 10px 0 4px; }
   .pc-steps p { line-height: 1.5; }
   .pc-cap { font: 800 1.4rem var(--f-mono); color: var(--accent); margin-left: 6px; }
-  /* Akkordfolgen */
+  
   .pc-fsel { align-items: flex-end; margin-bottom: 10px; }
   .pc-fsel .field { flex: 1 1 180px; }
   .pc-bpm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -1883,7 +1882,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-deg { font: 700 .75rem var(--f-mono); color: var(--muted); }
   .pc-where { font-size: .78rem; color: var(--muted); }
   .pc-mini { display: block; margin-top: 4px; }
-  /* Üben */
+  
   .pc-play { border: 1px solid var(--accent); }
   .pc-playhead { justify-content: space-between; }
   .pc-nowrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 6px 0 10px; }
@@ -1894,7 +1893,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-beats i.on { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
   .pc-beats i:first-child.on { background: var(--root-color); box-shadow: 0 0 10px var(--root-color); }
   .pc-pbpm { font: 800 1.1rem var(--f-mono); }
-  /* Übungen */
+  
   .pc-exhead .pc-row { justify-content: space-between; }
   .pc-bar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; margin: 8px 0; }
   .pc-bar i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
@@ -1907,7 +1906,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-best { flex: 1 1 100%; }
   :root:is([data-theme="light"], [data-theme="precise"]) .pc-m.dx circle { fill: rgba(255,255,255,.16); }
   @media (max-width: 600px) { .pc-now b { font-size: 2.6rem; } .pc-fnames { font-size: 1.4rem; } .pc-chordbox b { font-size: 2rem; } }
-  /* v125 Kurs */
+  
   .pc-ksub { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 14px; }
   .pc-ksub:first-child { border-top: 0; margin-top: 0; }
   .pc-ksteps { margin: 6px 0; padding-left: 1.4em; }
@@ -1921,11 +1920,11 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-kex h5 { margin: 6px 0; font-size: .9rem; color: var(--accent); }
   #panel-power .pc-kchk { display: flex; align-items: flex-start; gap: 8px; padding: 10px 4px; line-height: 1.4; }
   .pc-kchk input { margin-top: 3px; flex: none; width: 20px; height: 20px; }
-  /* v126 Kurs: Umbruch erzwingen (Text lief rechts hinaus) */
+  
   #pcSecKurs .pc-sec-b, #pcSecKurs .pc-ksub, #pcSecKurs .pc-kbody, #pcSecKurs .pc-kex, #pcSecKurs .pc-ksteps li, #pcSecKurs .pc-kchk, #pcSecKurs .pc-kchk span, #pcSecKurs .pc-kmerk, #pcSecKurs p { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: normal; }
   #pcSecKurs .pc-kc { min-width: 0; max-width: 100%; overflow: hidden; }
   #pcSecKurs .pc-kchk span { flex: 1 1 auto; }
-  /* v126 Intervall-Werkstatt */
+  
   .pc-w { --w1: #ff6b5e; --w5: #6fb4ff; --w3: #4fd18b; --w4: #c39bff; --wx: #9a958f; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .pc-wt { margin: 0; color: var(--accent); font-size: 1.25rem; }
   .pc-wsteps .toggle-btn.active, .pc-wiv.active, .pc-w [data-w=multi].active { background: var(--accent); color: var(--accent-ink); }
@@ -1972,7 +1971,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-wtile b { font-size: 1rem; } .pc-wtile.f1 b { color: var(--w1); } .pc-wtile.f5 b { color: var(--w5); } .pc-wtile.f3 b { color: var(--w3); } .pc-wtile.f4 b { color: var(--w4); }
   .pc-wtile.active { outline: 3px solid var(--accent); }
   .pc-wkex .pc-ksub h5 { margin: 4px 0; font-size: .9rem; }
-  /* v127 neuer Look: Karten, Ringe, Schritt-Leiste, große Intervall-Knöpfe, Zitat-Merkkarten, SVG-Symbole */
+  
   .pc-ic { width: 1.05em; height: 1.05em; vertical-align: -0.16em; margin-right: .38em; flex: none; }
   .pc-skin { pointer-events: none; }
   #pcSecKurs .card, #pcSecKurs .pc-kgrip { border-radius: 16px; border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
@@ -2015,7 +2014,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-winfo { min-height: 5.4em; } .pc-wqbody { min-height: 9em; } .pc-wcap { min-height: 2.6em; }
   .pc-wgrid { grid-template-columns: minmax(0, 1fr) minmax(250px, 29%); }
   @media (max-width: 1000px) { .pc-wgrid { grid-template-columns: minmax(0, 1fr); } }
-  /* v128 „Was spiele ich?“ */
+  
   .pc-live { display: flex; flex-direction: column; gap: 6px; }
   .pc-lhead { justify-content: space-between; } .pc-lhead h4 { margin: 0; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; opacity: .85; }
   .pc-lvl { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; margin-left: auto; }
@@ -2026,7 +2025,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-lname { font: 800 2.6rem/1.1 var(--f-body); min-height: 1.15em; overflow-wrap: anywhere; }
   .pc-lform, .pc-lbass { font-size: .88rem; min-height: 1.3em; opacity: .9; }
   .pc-lbass .ok { color: #4fd18b; } .pc-lbass .no { color: #e8b04a; }
-  .pc-live .pc-lname, .pc-live .pc-ltones, .pc-live .pc-lform { transition: opacity .08s linear; } .pc-live.pre .pc-lname, .pc-live.pre .pc-ltones, .pc-live.pre .pc-lform { opacity: .45; }   /* v133: vorläufig = blass */
+  .pc-live .pc-lname, .pc-live .pc-ltones, .pc-live .pc-lform { transition: opacity .08s linear; } .pc-live.pre .pc-lname, .pc-live.pre .pc-ltones, .pc-live.pre .pc-lform { opacity: .45; }   
   .pc-ltones { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; min-height: 58px; }
   .pc-ltone { display: flex; flex-direction: column; align-items: center; padding: 6px 2px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
   .pc-ltone b { font-size: 1.2rem; } .pc-ltone small { font-size: .72rem; opacity: .8; } .pc-ltone.opt { opacity: .6; }
@@ -2034,7 +2033,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-lgame { min-height: 3.2em; } .pc-lgame p { margin: 4px 0; } .pc-lfb.ok { color: #4fd18b; font-weight: 700; } .pc-lfb.no { color: #ff6b5e; font-weight: 700; }
   .pc-klive { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; } .pc-klive > .toggle-btn { align-self: flex-start; }
 
-  /* v129 Kurs: Startseite mit Kacheln, einheitlicher Kapitel-Aufbau, Bühne, Quiz, Merke */
+  
   .pc-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
   @media (max-width: 1000px) { .pc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .pc-tile.pc-ring { width: auto; min-height: 96px; flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 16px; text-align: left;
@@ -2063,7 +2062,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-ml { font-size: 9px !important; }
   @media (max-width: 600px) { .pc-tiles { grid-template-columns: minmax(0, 1fr); } }
   .pc-tile .pc-tt > b { overflow-wrap: anywhere; }
-  /* v130 Werkzeuge, Notenkarte, Griff-Tabelle, Lexikon */
+  
   .pc-headtools { margin-top: 6px; } #pcNotesBtn.active { background: var(--accent); color: var(--accent-ink); }
   .pc-nn { font: 600 10px var(--f-mono); fill: #f2e6cf; opacity: .78; text-anchor: middle; dominant-baseline: central; pointer-events: none; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 2px; }
   .pc-nn.mini { font-size: 7px; stroke-width: 1.4px; }
@@ -2072,7 +2071,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-ktab tr[data-kpick] { cursor: pointer; } .pc-mono { font-family: var(--f-mono); }
   .pc-ktools { display: flex; flex-direction: column; gap: 14px; } .pc-ktoolbar { gap: 8px; }
   .pc-ktsub { margin: 4px 0 8px; }
-  /* v133: Griff-Fenster „Akkordsymbole lesen“ – klebt beim Scrollen oben, feste Höhe (nichts springt) */
+  
   .pc-symwin { position: sticky; top: 0; z-index: 4; display: flex; gap: 12px; align-items: center; height: 184px; padding: 8px; margin: 0 0 10px; border-radius: 14px; background: var(--surface-2, #1d1b19); border: 1px solid var(--line); box-shadow: 0 6px 14px rgba(0,0,0,.35); overflow: hidden; }
   .pc-symwin .pc-symwb { flex: 0 0 auto; width: 180px; height: 168px; } .pc-symwb svg { width: 100%; height: 100%; display: block; }
   .pc-symwi { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -2096,7 +2095,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   @media (max-width: 600px) { .pc-ktab table { font-size: .76rem; } .pc-ktab td, .pc-ktab th { padding: 5px 4px; } }
   #pcSecKurs .pc-tbl table { table-layout: fixed; width: 100%; } #pcSecKurs .pc-tbl td, #pcSecKurs .pc-tbl th { overflow-wrap: anywhere; }
   @media (max-width: 600px) { #pcSecKurs .pc-tbl table { font-size: .74rem; } #pcSecKurs .pc-tbl td, #pcSecKurs .pc-tbl th { padding: 4px 3px; } }
-  /* v131 Hör-Training, Übungsplan, Technik, Stimmungen, Akkord-Tabelle */
+  
   .pc-ampel { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin: 6px 0; }
   .pc-amp { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; border-radius: 10px; border: 1px solid var(--line); }
   .pc-amp i { width: 16px; height: 16px; border-radius: 50%; background: #6b6762; } .pc-amp.gruen i { background: #4fd18b; } .pc-amp.gelb i { background: #e8b04a; } .pc-amp.rot i { background: #ff6b5e; }
@@ -2107,7 +2106,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .pc-wtab tr[data-w] { cursor: pointer; } .pc-wtab td, .pc-wtab th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; } .pc-wtg th { color: #4fd18b; padding-top: 10px; }
   .pc-wtab table { width: 100%; border-collapse: collapse; table-layout: fixed; } .pc-wtab td { overflow-wrap: anywhere; }
   .pc-kbts { margin-top: 8px; } .pc-kbts h5 { margin: 6px 0; font-size: .9rem; color: var(--accent); }
-  /* v136: Hauptbereiche + Unterleiste + „?“ */
+  
   .tabs.areas { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; align-items: center; margin-bottom: 8px; }
   .tabs.areas .tab { white-space: normal; line-height: 1.15; min-height: 36px; }
   .tabs.areas .help-btn { width: 36px; height: 36px; min-height: 0; padding: 0 !important; margin: 0 2px 0 6px; border-radius: 50% !important; font-size: 1rem !important; font-weight: 700; border: 1px solid var(--line); }
@@ -2115,7 +2114,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .subtabs { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; overflow-y: hidden; margin: 0 0 14px; padding: 2px 2px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; min-height: 36px; }
   .subtabs::-webkit-scrollbar { display: none; }
   .subtabs .subtab { flex: 0 0 auto; white-space: nowrap; border-radius: 999px; padding: 6px 14px; font-size: .84rem; }
-  /* Lernen · Übersicht */
+  
   .ln-today { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
   .ln-today .ln-tt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 220px; }
   .ln-today .ln-tt b { font-size: 1.02rem; }
@@ -2138,7 +2137,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .ln-tile .ln-d { color: var(--muted); font-size: .8rem; line-height: 1.3; }
   .ln-tile .ln-p { color: var(--muted); font-size: .74rem; margin-top: auto; }
   .ln-tile .ln-last { color: var(--dub); font-size: .76rem; font-weight: 700; }
-  /* v137: Heute üben (Ablauf), Weiter, Hör-Training, Spickzettel */
+  
   .ln-today .ln-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .ln-tiles { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
   .ln-run { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 65; display: flex; align-items: center; gap: 10px;
@@ -2170,7 +2169,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     .print-spick .sp-t th, .print-spick .sp-t td { border-bottom: 1px solid #999 !important; }
   }
   #hrBody { display: flex; flex-direction: column; gap: 10px; }
-  /* ===== Rost & Stahl: Hintergrund aus gerostetem Blech, darauf verschraubte Stahlplatten ===== */
+  
   :root {
     --plate-hi: #3a3a40;
     --plate-lo: #232327;
@@ -2183,7 +2182,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     background-size: 1024px 1024px;
   }
   body { background: transparent; min-height: 100vh; }
-  /* Licht und Tiefe: warmer Lichtkegel von oben, dunkle Ränder, staubiger Dunst */
+  
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
@@ -2194,7 +2193,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .app, .control-bar { position: relative; z-index: 1; }
   .control-bar { position: sticky; z-index: 20; }
 
-  /* Kontrollleiste: schwere, gebürstete Stahlschiene mit Schrauben */
+  
   .control-bar {
     background:
       var(--rivet) 10px 50% / 12px 12px no-repeat,
@@ -2207,7 +2206,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .cb-inner { padding-inline: 30px; }
   .lcd { box-shadow: 0 1px 0 rgba(255,255,255,.08), inset 0 3px 10px rgba(0,0,0,.85), inset 0 0 0 1px #000; }
 
-  /* Tabs: eingelassene Leiste */
+  
   .tabs {
     background: linear-gradient(180deg, #0f0f11, #18181b);
     border: 1px solid #000;
@@ -2218,7 +2217,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 2px 4px rgba(0,0,0,.6);
   }
 
-  /* Platten: gebürsteter Stahl, vier Schrauben, Schlagschatten auf dem Rost */
+  
   .card, .stat-card {
     position: relative;
     background:
@@ -2243,7 +2242,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .stat-card { padding: 16px 18px; }
   h2 { color: #b8b9c0; text-shadow: 0 -1px 0 rgba(0,0,0,.8); }
 
-  /* Spuren: tief in die Platte eingelassene Felder */
+  
   .track, .editor, .lane {
     background: linear-gradient(180deg, rgba(0,0,0,.66), rgba(0,0,0,.58)), url("panel.jpg") 137px 91px / 512px 512px repeat;
     background-color: #17171a;
@@ -2254,7 +2253,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .track-head { border-bottom-color: rgba(255,255,255,.05); }
   .wave, .ed-wave-wrap canvas { box-shadow: inset 0 2px 6px rgba(0,0,0,.9); }
 
-  /* Fußtaster: massiver Metallknopf */
+  
   .foot {
     background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.14), transparent 60%), linear-gradient(180deg, #55555c, #34343a 60%, #2a2a2f);
     border: 1px solid #000;
@@ -2262,7 +2261,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   }
   .foot:active { box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 1px 0 #0b0b0c, 0 2px 4px rgba(0,0,0,.6); }
 
-  /* Schalter und Felder */
+  
   .toggle-btn, .mini button, .file-mini, .tbtn {
     background: linear-gradient(180deg, #4c4c53, #36363c);
     border: 1px solid #050506;
@@ -2278,7 +2277,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .tabs { background: linear-gradient(180deg, rgba(0,0,0,.72), rgba(0,0,0,.6)), url("panel.jpg") 0 0 / 512px 512px repeat; }
   .ed-group { background: rgba(255,255,255,.03); }
 
-  /* ===== Wikinger & Kelten: Eckbeschläge mit Dreipass, Runenband, Unziale ===== */
+  
   .card, .stat-card {
     background:
       url("corner-tl.png") 2px 2px / 34px 34px no-repeat,
@@ -2309,7 +2308,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     .card, .stat-card { background-size: 26px 26px, 26px 26px, 26px 26px, 26px 26px, auto, 512px 512px; }
   }
 
-  /* ===== v13: dunklere Fenster mit Struktur und kräftiger Tiefe ===== */
+  
   .card, .stat-card {
     background:
       url("corner-tl.png") 2px 2px / 34px 34px no-repeat,
@@ -2357,7 +2356,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .dg-cell { background: #121215; }
   @media (max-width: 520px) { .card::after { inset: 5px; } }
 
-  /* ===== Optik „Metal“: schwarzer Stahl, Riffelblech, Pyramiden-Nieten, Chrom, Glut und Blutrot ===== */
+  
   :root { --neon-rec: #ff2d55; --neon-dub: #ffe14a; --neon-bar1: #ff8a1a; }
   :root[data-theme="metal"] {
     --bg: #0c0c0d; --surface: #18181a; --surface-2: #222225; --raised: #2c2c30;
@@ -2378,7 +2377,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
       radial-gradient(ellipse 90% 38% at 50% 106%, rgba(170,12,10,.32), transparent 70%);
   }
 
-  /* Schrift: Marke in Metal-Lettern mit Chrom, Überschriften und Tabs als Schablonenschrift */
+  
   :root[data-theme="metal"] .brand {
     font-family: "Metal Mania", "Avenir Next Condensed", Impact, sans-serif; font-weight: 400; font-size: 1.45rem; letter-spacing: .05em; line-height: 1;
     background: linear-gradient(180deg, #ffffff 0%, #d9dce2 40%, #6c707a 52%, #eef0f3 70%, #9aa0aa 100%);
@@ -2399,7 +2398,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     text-shadow: 0 1px 0 rgba(0,0,0,.6);
   }
 
-  /* Kontrollleiste: Riffelblech, darunter ein Nietenband */
+  
   :root[data-theme="metal"] .control-bar {
     background:
       var(--rivet) 10px 50% / 12px 12px no-repeat,
@@ -2416,7 +2415,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="metal"] .lcd .v { text-shadow: 0 0 6px rgba(255,60,40,.55); }
   :root[data-theme="metal"] .tabs { background: linear-gradient(180deg, rgba(0,0,0,.82), rgba(0,0,0,.7)), url("panel-iron.jpg") 0 0 / 512px 512px repeat; }
 
-  /* Platten: Riffelblech mit Pyramiden-Nieten in den Ecken */
+  
   :root[data-theme="metal"] .card, :root[data-theme="metal"] .stat-card {
     background:
       url("stud-iron.png") 5px 5px / 22px 22px no-repeat,
@@ -2436,7 +2435,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   }
   :root[data-theme="metal"] .track.rec-live { border-color: rgba(255,36,51,.65) !important; box-shadow: inset 0 3px 10px rgba(0,0,0,.85), 0 0 0 1px rgba(255,36,51,.5), 0 0 22px rgba(255,36,51,.28) !important; }
 
-  /* Taster und Schalter: dunkler Stahl, aktiv in Blutrot */
+  
   :root[data-theme="metal"] .toggle-btn, :root[data-theme="metal"] .mini button, :root[data-theme="metal"] .file-mini, :root[data-theme="metal"] .tbtn {
     background: linear-gradient(180deg, #3e3e44, #232326); border-color: #000;
   }
@@ -2455,7 +2454,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="metal"] .export-btn { background: linear-gradient(180deg, #ff8a3a, #c2410c) !important; border-color: #3a1200 !important; }
   :root[data-theme="metal"] select, :root[data-theme="metal"] .text-in { background-color: #0d0d0e; }
 
-  /* Pegel: Stahl → Chrom → Glut → Rot */
+  
   :root[data-theme="metal"] #loopMeter, :root[data-theme="metal"] .meter.st #loopMeterR {
     background-image: linear-gradient(90deg, #4c5059 0%, #b8bfca 40%, #f4f6f9 62%, #ff8a1a 82%, #ff1e1e 100%);
     box-shadow: 0 0 6px rgba(255,255,255,.35), 0 0 14px rgba(255,90,40,.22);
@@ -2472,7 +2471,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     :root[data-theme="metal"] .brand { font-size: 1.25rem; }
   }
 
-  /* ===== Optik „Verstärker“: Tolex, gebürstetes Alu-Frontblech, schwarz eloxierte Platten, Bespannstoff, Kontrolllampe ===== */
+  
   :root[data-theme="amp"] {
     --bg: #0b0b0b; --surface: #161618; --surface-2: #202023; --raised: #2a2a2e;
     --ink: #f2f2f3; --muted: #a8a8ad; --line: #3a3a3e; --line-soft: #29292c;
@@ -2488,7 +2487,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
       radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,214,160,.12) 0%, rgba(255,190,120,.04) 45%, transparent 70%),
       radial-gradient(ellipse 150% 120% at 50% 35%, transparent 30%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.85) 100%);
   }
-  /* Schrift: Frontplatten-Beschriftung, breit und klar */
+  
   :root[data-theme="amp"] .brand {
     font-family: "Russo One", "Avenir Next Condensed", Impact, sans-serif; font-weight: 400; font-size: 1.35rem; letter-spacing: .06em;
     color: #121212; text-shadow: 0 1px 0 rgba(255,255,255,.55), 0 -1px 0 rgba(0,0,0,.25);
@@ -2506,7 +2505,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   }
   :root[data-theme="amp"] .tabs { background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.5)), url("alu-dark.jpg") 0 0 / 512px 512px; }
 
-  /* Kontrollleiste: gebürstete Alu-Frontplatte mit Schrauben, darunter Bespannstoff mit Silberkeder */
+  
   :root[data-theme="amp"] .control-bar {
     background:
       url("screw.png") 8px 50% / 16px 16px no-repeat,
@@ -2527,7 +2526,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="amp"] .tbtn { background: linear-gradient(180deg, #2f2f33, #141416); color: #f0f0f0; border-color: #000; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 2px 3px rgba(0,0,0,.6); }
   :root[data-theme="amp"] #playBtn.playing { background: linear-gradient(180deg, #d32a1f, #8e130d); }
 
-  /* Platten: schwarz eloxiert, Schrauben in den Ecken, Silberkante */
+  
   :root[data-theme="amp"] .card, :root[data-theme="amp"] .stat-card {
     background:
       url("screw.png") 6px 6px / 16px 16px no-repeat,
@@ -2542,7 +2541,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     box-shadow: 0 0 0 1px #6f7278, 0 0 0 2px #0a0a0a, 0 1px 0 rgba(255,255,255,.12) inset, 0 10px 22px rgba(0,0,0,.75), 0 26px 50px rgba(0,0,0,.6);
   }
   :root[data-theme="amp"] .card::after { border-color: rgba(0,0,0,.6); box-shadow: 0 1px 0 rgba(255,255,255,.05); }
-  /* Spuren wie Lautsprecherbespannung */
+  
   :root[data-theme="amp"] .track, :root[data-theme="amp"] .editor, :root[data-theme="amp"] .lane {
     background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,.55)), url("grille.jpg") 0 0 / 96px 96px;
     background-color: #0c0c0c; border: 1px solid #000;
@@ -2550,7 +2549,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   }
   :root[data-theme="amp"] .track.rec-live { border-color: rgba(255,42,42,.7) !important; box-shadow: inset 0 0 0 2px #2a2a2c, inset 0 8px 22px rgba(0,0,0,.9), 0 0 0 1px rgba(255,42,42,.55), 0 0 22px rgba(255,42,42,.3) !important; }
 
-  /* Taster: schwarzer Kunststoff, aktiv leuchtet rot wie die Kontrolllampe */
+  
   :root[data-theme="amp"] .toggle-btn, :root[data-theme="amp"] .mini button, :root[data-theme="amp"] .file-mini {
     background: linear-gradient(180deg, #333336, #18181a); border: 1px solid #000; color: #ececee;
     box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 2px 3px rgba(0,0,0,.6);
@@ -2567,7 +2566,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="amp"] .export-btn { background: linear-gradient(180deg, #ffb347, #d97706) !important; border-color: #3a1e00 !important; color: #1a0d00 !important; }
   :root[data-theme="amp"] select, :root[data-theme="amp"] .text-in { background-color: #0e0e0f; border-color: #55575c; }
 
-  /* Pegel: klassische LED-Kette grün → gelb → rot */
+  
   :root[data-theme="amp"] #loopMeter, :root[data-theme="amp"] .meter.st #loopMeterR {
     background-image: linear-gradient(90deg, #22c55e 0%, #22c55e 60%, #facc15 80%, #ff2a1a 100%);
     box-shadow: 0 0 6px rgba(34,197,94,.7), 0 0 14px rgba(34,197,94,.3);
@@ -2580,7 +2579,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     :root[data-theme="amp"] .brand { font-size: 1.15rem; }
   }
 
-  /* ===== Optik „Eiswand“: raues Gletschereis, Frost, Eiszapfen, vereiste Niete, kaltes Licht ===== */
+  
   :root[data-theme="ice"] {
     --bg: #06121c; --surface: #0e1c28; --surface-2: #152634; --raised: #1d3142;
     --ink: #eef7ff; --muted: #9fb4c6; --line: #2b3d4e; --line-soft: #1d2b38;
@@ -2597,7 +2596,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
       radial-gradient(ellipse 150% 120% at 50% 35%, transparent 28%, rgba(0,6,14,.55) 74%, rgba(0,4,10,.9) 100%),
       linear-gradient(180deg, transparent 70%, rgba(180,220,255,.06) 100%);
   }
-  /* Schrift: in Stein gemeißelte Versalien, eisig glänzend */
+  
   :root[data-theme="ice"] .brand {
     font-family: "Cinzel", "Trajan Pro", "Iowan Old Style", Georgia, serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .1em; line-height: 1;
     background: linear-gradient(180deg, #ffffff 0%, #d9f3ff 45%, #7cc4ea 60%, #e8f8ff 100%);
@@ -2619,7 +2618,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   }
   :root[data-theme="ice"] .tabs { background: linear-gradient(180deg, rgba(0,8,16,.8), rgba(0,8,16,.65)), url("panel-ice.jpg") 0 0 / 512px 512px; }
 
-  /* Kontrollleiste: dunkles Eis, darunter hängen Eiszapfen */
+  
   :root[data-theme="ice"] .control-bar {
     background:
       url("rivet-ice.png") 8px 50% / 14px 14px no-repeat,
@@ -2638,7 +2637,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="ice"] .lcd .v { text-shadow: 0 0 6px rgba(150,220,255,.6); }
   :root[data-theme="ice"] .tabs { margin-top: 16px; }
 
-  /* Platten: dunkle Eisblöcke mit vereisten Nieten und Frostkante */
+  
   :root[data-theme="ice"] .card, :root[data-theme="ice"] .stat-card {
     background:
       url("rivet-ice.png") 6px 6px / 16px 16px no-repeat,
@@ -2660,7 +2659,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   }
   :root[data-theme="ice"] .track.rec-live { border-color: rgba(255,45,69,.65) !important; box-shadow: inset 0 3px 10px rgba(0,0,0,.85), 0 0 0 1px rgba(255,45,69,.5), 0 0 22px rgba(255,45,69,.28) !important; }
 
-  /* Taster: kaltes Schiefergrau, aktiv glimmt Eisblau */
+  
   :root[data-theme="ice"] .toggle-btn, :root[data-theme="ice"] .mini button, :root[data-theme="ice"] .file-mini, :root[data-theme="ice"] .tbtn {
     background: linear-gradient(180deg, #2b3a47, #16212b); border: 1px solid #02070c; color: #e6f3fb;
     box-shadow: 0 1px 0 rgba(200,235,255,.15) inset, 0 2px 3px rgba(0,0,0,.6);
@@ -2676,7 +2675,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="ice"] .export-btn { background: linear-gradient(180deg, #d9f3ff, #4c95c0) !important; border-color: #021019 !important; color: #03111c !important; }
   :root[data-theme="ice"] select, :root[data-theme="ice"] .text-in { background-color: #050e16; border-color: rgba(150,210,245,.25); }
 
-  /* Pegel: Tiefblau → Eis → Weiß, warm erst kurz vor dem Übersteuern */
+  
   :root[data-theme="ice"] #loopMeter, :root[data-theme="ice"] .meter.st #loopMeterR {
     background-image: linear-gradient(90deg, #2a5cff 0%, #5fd6ff 42%, #effaff 64%, #ffb04a 83%, #ff2d45 100%);
     box-shadow: 0 0 6px rgba(120,210,255,.7), 0 0 14px rgba(120,210,255,.3);
@@ -2691,7 +2690,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   }
   :root[data-theme="ice"] #caption { margin-top: 30px; }
 
-  /* ===== Optik „Klar“: extrem schlicht – flaches Graphit, Haarlinien, Systemschrift, keine Texturen, kein Leuchten ===== */
+  
   :root[data-theme="clean"] {
     --bg: #0f1012; --surface: #17181b; --surface-2: #1e1f23; --raised: #26282c;
     --ink: #f2f3f5; --muted: #8b8f97; --line: #2c2e33; --line-soft: #212327;
@@ -2704,7 +2703,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   }
   :root[data-theme="clean"] body::before { display: none; }
 
-  /* Schrift: überall die Systemschrift, ruhig und klein gesetzt */
+  
   :root[data-theme="clean"] h2, :root[data-theme="clean"] .brand {
     font-family: var(--f-display); text-shadow: none; filter: none; -webkit-text-fill-color: currentColor; background: none;
   }
@@ -2716,14 +2715,14 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="clean"] .tab[aria-selected="true"] { background: #f2f3f5; color: #0f1012; box-shadow: none; text-shadow: none; }
   :root[data-theme="clean"] .tabs { background: #17181b; border: 1px solid #2c2e33; box-shadow: none; margin-top: 12px; }
 
-  /* Kopf: flach, eine Haarlinie unten, keine Runen/Zapfen */
+  
   :root[data-theme="clean"] .control-bar { background: #0f1012; border-bottom: 1px solid #2c2e33; box-shadow: none; }
   :root[data-theme="clean"] .control-bar::after { display: none; }
   :root[data-theme="clean"] .cb-inner { padding-bottom: 10px; padding-inline: 16px; }
   :root[data-theme="clean"] .lcd { background: #0b0c0e; border: 1px solid #2c2e33; box-shadow: none; }
   :root[data-theme="clean"] .lcd .v { text-shadow: none; }
 
-  /* Fenster: flache Flächen, eine Linie, keine Schatten, keine Beschläge */
+  
   :root[data-theme="clean"] .card, :root[data-theme="clean"] .stat-card {
     background: #17181b; border: 1px solid #2c2e33; border-radius: 12px; box-shadow: none;
   }
@@ -2738,7 +2737,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="clean"] .dg-cell { background: #141518; }
   :root[data-theme="clean"] .fretboard { box-shadow: none; }
 
-  /* Taster: flach, aktiv = weiß */
+  
   :root[data-theme="clean"] .toggle-btn, :root[data-theme="clean"] .mini button, :root[data-theme="clean"] .file-mini, :root[data-theme="clean"] .tbtn {
     background: #1e1f23; border: 1px solid #2c2e33; color: #f2f3f5; box-shadow: none; text-shadow: none;
   }
@@ -2750,7 +2749,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="clean"] select, :root[data-theme="clean"] .text-in { background-color: #111215; border: 1px solid #2c2e33; box-shadow: none; }
   :root[data-theme="clean"] .status-line { border-top-color: #26282c; }
 
-  /* Pegel: neutral, nur die Spitze wird farbig */
+  
   :root[data-theme="clean"] #loopMeter, :root[data-theme="clean"] .meter.st #loopMeterR {
     background-image: linear-gradient(90deg, #8b8f97 0%, #f2f3f5 70%, #ffd60a 86%, #ff453a 100%); box-shadow: none;
   }
@@ -2759,12 +2758,12 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="clean"] .track.t3 { --tcd: #6a529a; --tcg: transparent; }
   :root[data-theme="clean"] .chan-info { color: #c9ccd2; }
 
-  /* Kopf-Knöpfe und Aufklapper passend */
+  
   :root[data-theme="clean"] .optik-btn { background: transparent; border-color: #34363c; color: #c9ccd2; border-radius: 6px; }
   :root[data-theme="clean"] .optik-pop { background: #17181b; border-color: #2c2e33; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
   @media (max-width: 520px) { :root[data-theme="clean"] .brand { font-size: 1rem; } }
 
-  /* ===== Optik „Matrix“: schwarzer Bildschirm, Phosphorgrün, Zeichenregen (festes Bild), Monospace, feine Bildschirmzeilen ===== */
+  
   :root[data-theme="matrix"] {
     --bg: #000400; --surface: #020a03; --surface-2: #041206; --raised: #08200c;
     --ink: #b8ffc8; --muted: #3fae5a; --line: #0f4a1c; --line-soft: #0a2e12;
@@ -2778,7 +2777,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     background: #000400 url("bg-matrix.jpg") repeat; background-size: 1024px 1024px;
   }
   :root[data-theme="matrix"] body { font-family: var(--f-mono); }
-  /* Bildschirmzeilen + dunkle Ränder (statisch, keine Animation) */
+  
   :root[data-theme="matrix"] body::before {
     display: block;
     background:
@@ -2804,7 +2803,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="matrix"] .lcd { background: #000300; border: 1px solid #0f4a1c; box-shadow: inset 0 0 18px rgba(0,255,65,.08); }
   :root[data-theme="matrix"] .lcd .v { text-shadow: 0 0 8px rgba(0,255,65,.7); }
 
-  /* Fenster: fast deckendes Schwarz über dem Regen, damit alles lesbar bleibt */
+  
   :root[data-theme="matrix"] .card, :root[data-theme="matrix"] .stat-card {
     background: rgba(1,8,3,.94); border: 1px solid #0f4a1c; border-radius: 4px;
     box-shadow: 0 0 0 1px rgba(0,255,65,.05) inset, 0 0 24px rgba(0,0,0,.8);
@@ -2845,7 +2844,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="matrix"] .pf-bar i:not(.warn):not(.hot) { background: #00ff41; }
   @media (max-width: 520px) { :root[data-theme="matrix"] .brand { font-size: 1rem; } }
 
-  /* ===== Optik „DJ-Pult“: schwarz eloxiertes Alu, Siebdruck-Beschriftung, hinterleuchtete Gummitasten, LED-Ketten, Fader ===== */
+  
   :root[data-theme="dj"] {
     --bg: #0b0c0f; --surface: #15171b; --surface-2: #1b1d22; --raised: #23262c;
     --ink: #eef1f6; --muted: #848c9a; --line: #2a2e35; --line-soft: #1e2126;
@@ -2861,7 +2860,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(0,200,255,.07), transparent 70%),
                 radial-gradient(ellipse 150% 120% at 50% 35%, transparent 35%, rgba(0,0,0,.6) 85%, rgba(0,0,0,.85) 100%);
   }
-  /* Siebdruck: kleine, weit gesperrte Versalien */
+  
   :root[data-theme="dj"] h2, :root[data-theme="dj"] .brand, :root[data-theme="dj"] .tab {
     font-family: var(--f-display); -webkit-text-fill-color: currentColor; background: none; filter: none; text-shadow: none;
   }
@@ -2876,7 +2875,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="dj"] h2::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 5px; background: #00c8ff; box-shadow: 0 0 6px rgba(0,200,255,.7); }
   :root[data-theme="dj"] .card-head h2::after { display: none; }
 
-  /* Tabs: hinterleuchtete Gummitasten */
+  
   :root[data-theme="dj"] .tabs { background: #08090b; border: 1px solid #000; box-shadow: inset 0 2px 6px rgba(0,0,0,.8); margin-top: 12px; }
   :root[data-theme="dj"] .tab { font-weight: 700; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: #848c9a; }
   :root[data-theme="dj"] .tab[aria-selected="true"] {
@@ -2884,7 +2883,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     box-shadow: 0 0 12px rgba(0,200,255,.45), inset 0 0 10px rgba(0,200,255,.25); text-shadow: 0 0 6px rgba(0,200,255,.8);
   }
 
-  /* Kopf: Frontplatte mit Schrauben, cyanfarbene Lichtkante */
+  
   :root[data-theme="dj"] .control-bar {
     background: var(--dj-screw) 10px 50% / 12px 12px no-repeat, var(--dj-screw) calc(100% - 10px) 50% / 12px 12px no-repeat,
       linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.25)), url("panel-dj.jpg") 0 0 / 512px 512px;
@@ -2895,7 +2894,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="dj"] .lcd { background: #050a12; border: 1px solid #000; box-shadow: inset 0 0 0 1px #12202c, inset 0 0 22px rgba(0,120,200,.18); }
   :root[data-theme="dj"] .lcd .v { color: #d8f4ff; text-shadow: 0 0 8px rgba(0,200,255,.55); }
 
-  /* Platten: gebürstetes Alu, vier Schrauben, scharfe Kante */
+  
   :root[data-theme="dj"] .card, :root[data-theme="dj"] .stat-card {
     background:
       var(--dj-screw) 7px 7px / 10px 10px no-repeat, var(--dj-screw) calc(100% - 7px) 7px / 10px 10px no-repeat,
@@ -2905,7 +2904,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 -1px 0 rgba(0,0,0,.6) inset, 0 8px 20px rgba(0,0,0,.6);
   }
   :root[data-theme="dj"] .card::after { display: none; }
-  /* Kanalzüge: tief eingelassen */
+  
   :root[data-theme="dj"] .track, :root[data-theme="dj"] .editor, :root[data-theme="dj"] .lane {
     background: #08090b; border: 1px solid #000; border-radius: 4px;
     box-shadow: inset 0 3px 10px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.05);
@@ -2915,7 +2914,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="dj"] .ed-group { background: rgba(0,0,0,.35); border-color: #1a1d22; box-shadow: inset 0 2px 6px rgba(0,0,0,.6); }
   :root[data-theme="dj"] .dg-cell { background: #0d0f12; }
 
-  /* Gummitasten; aktiv = hinterleuchtet */
+  
   :root[data-theme="dj"] .toggle-btn, :root[data-theme="dj"] .mini button, :root[data-theme="dj"] .file-mini, :root[data-theme="dj"] .tbtn {
     background: linear-gradient(180deg, #2a2d33, #1c1e23); border: 1px solid #000; color: #d7dce4;
     box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 2px 0 #000; text-shadow: none; font-weight: 600;
@@ -2925,7 +2924,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     box-shadow: 0 0 12px rgba(0,200,255,.45), inset 0 0 10px rgba(0,200,255,.25); text-shadow: 0 0 6px rgba(0,200,255,.7);
   }
   :root[data-theme="dj"] #playBtn.playing { background: linear-gradient(180deg, #0f3442, #0a2430); color: #c8f3ff; box-shadow: 0 0 12px rgba(0,200,255,.5); }
-  /* Fußtaster als Performance-Pad */
+  
   :root[data-theme="dj"] .foot {
     background: radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.08), transparent 60%), linear-gradient(180deg, #2b2e35, #1a1c21);
     border: 1px solid #000; border-radius: 8px; box-shadow: 0 1px 0 rgba(255,255,255,.1) inset, 0 3px 0 #000, 0 0 0 1px rgba(0,200,255,.12);
@@ -2934,19 +2933,19 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="dj"] .export-btn { background: linear-gradient(180deg, #0f3442, #0a2430) !important; border-color: #00c8ff !important; color: #c8f3ff !important; box-shadow: 0 0 10px rgba(0,200,255,.35) !important; }
   :root[data-theme="dj"] select, :root[data-theme="dj"] .text-in { background-color: #0a0b0e; border: 1px solid #000; box-shadow: inset 0 2px 5px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.05); color: #eef1f6; }
 
-  /* Pegel: LED-Kette aus einzelnen Segmenten (grün → gelb → rot) */
+  
   :root[data-theme="dj"] .meter { background: repeating-linear-gradient(90deg, #14171b 0 6px, #08090b 6px 8px); box-shadow: inset 0 0 0 1px #000; }
   :root[data-theme="dj"] #loopMeter, :root[data-theme="dj"] .meter.st #loopMeterR {
     background-image: linear-gradient(90deg, #12e05c 0%, #12e05c 62%, #ffcf2e 80%, #ff2338 100%);
     -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
-    box-shadow: none;   /* bewusst kein Leuchtfilter: der Pegel ändert sich in jedem Bild */
+    box-shadow: none;   
   }
   :root[data-theme="dj"] .track { --tcd: #3a4250; --tcg: rgba(255,255,255,.35); }
   :root[data-theme="dj"] .track.t2 { --tcd: #005b75; --tcg: rgba(0,200,255,.55); }
   :root[data-theme="dj"] .track.t3 { --tcd: #7a1d66; --tcg: rgba(255,63,210,.5); }
   :root[data-theme="dj"] .chan-info { color: #8fe6ff; }
 
-  /* Schieberegler als Fader: Schlitz + gerippte Kappe mit weißer Markierung */
+  
   :root[data-theme="dj"] input[type="range"] { -webkit-appearance: none; appearance: none; height: 30px;
     background: repeating-linear-gradient(90deg, rgba(200,210,225,.35) 0 1px, transparent 1px 10%) 0 50% / 100% 14px no-repeat; }
   :root[data-theme="dj"] input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #000; box-shadow: 0 0 0 1px #3a3f47, 0 1px 0 1px rgba(255,255,255,.06); }
@@ -2966,9 +2965,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="dj"] .pf-bar { background: repeating-linear-gradient(90deg, #14171b 0 5px, #08090b 5px 6px); }
   @media (max-width: 520px) { :root[data-theme="dj"] .brand { font-size: .96rem; letter-spacing: .14em; } }
 
-  /* ===== Helle Optiken „Hell“ (light) und „Präzision“ (precise) =====
-     Prinzip Messgerät: helles Gehäuse, die Anzeigefenster (Spuren, Editor, Display oben, EQ) bleiben dunkel –
-     dort zeichnen Wellenform und Taktkreis, und dort muss es auch bei Sonne/Bühnenlicht klar ablesbar sein. */
+  
   :root:is([data-theme="light"], [data-theme="precise"]) {
     color-scheme: light;
     --lcd-bg: #111214; --lcd-ink: #f4f5f7; --lcd-dim: #7b818a;
@@ -2982,7 +2979,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root:is([data-theme="light"], [data-theme="precise"]) h2,
   :root:is([data-theme="light"], [data-theme="precise"]) .brand { text-shadow: none; filter: none; background: none; -webkit-text-fill-color: currentColor; }
 
-  /* Dunkle Anzeigefenster: eigene (helle) Schriftfarben für alles darin */
+  
   :root:is([data-theme="light"], [data-theme="precise"]) :is(.track, .editor, .lane, .eq-panel) {
     --ink: #f2f3f5; --muted: #9aa0a8; --line: #34363c; --line-soft: #26282c; color: var(--ink);
     background: #141518; border: 1px solid #000; box-shadow: none;
@@ -2999,7 +2996,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root:is([data-theme="light"], [data-theme="precise"]) .foot:active { box-shadow: none; transform: translateY(1px); }
   :root:is([data-theme="light"], [data-theme="precise"]) .track { --tcg: transparent; }
 
-  /* Halbtransparente Schwarz-Flächen aus den dunklen Optiken → auf hellem Grund nur ein Hauch */
+  
   :root:is([data-theme="light"], [data-theme="precise"]) :is(.passt, .sf-band, .sf-sc, .sf-live, .jam-seq, .ld-order, .ld-part, .ld-vc, .ld-cap, .ld-tx, .ld-gut, .ld-imr, .ub-block, .ub-tile, .imp-ana, .imp-opt, .chb) {
     background: rgba(0,0,0,.035);
   }
@@ -3009,7 +3006,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root:is([data-theme="light"], [data-theme="precise"]) .fretboard { box-shadow: none; }
   :root:is([data-theme="light"], [data-theme="precise"]) .dg-cell { background: rgba(0,0,0,.04); }
 
-  /* Kopf-Knöpfe und Aufklapper hell */
+  
   :root:is([data-theme="light"], [data-theme="precise"]) .optik-btn { background: transparent; border-color: var(--line); color: var(--ink); }
   :root:is([data-theme="light"], [data-theme="precise"]) .optik-pop { background: var(--surface); border-color: var(--line); color: var(--ink); box-shadow: 0 12px 32px rgba(0,0,0,.18); }
   :root:is([data-theme="light"], [data-theme="precise"]) .pf-head { border-bottom-color: var(--line); }
@@ -3019,7 +3016,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root:is([data-theme="light"], [data-theme="precise"]) .pf-bar { background: rgba(0,0,0,.1); }
   :root:is([data-theme="light"], [data-theme="precise"]) .pf-sec, :root:is([data-theme="light"], [data-theme="precise"]) .pf-note { color: var(--muted); }
 
-  /* ---------- „Hell“: ruhiges Weiß, weiche Ecken, ein klares Blau ---------- */
+  
   :root[data-theme="light"] {
     --bg: #f2f2f5; --surface: #ffffff; --surface-2: #f5f5f7; --raised: #e8e8ed;
     --ink: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --line-soft: #e5e5ea;
@@ -3050,7 +3047,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="light"] .meter { background: #e6e6eb; box-shadow: none; }
   :root[data-theme="light"] .chan-info { color: #6e6e73; }
 
-  /* ---------- „Präzision“: Messgerät – kantig, Haarlinien, Skalenstriche, Mono-Ziffern, Signal-Orange ---------- */
+  
   :root[data-theme="precise"] {
     --bg: #e4e4df; --surface: #f6f6f2; --surface-2: #ececE6; --raised: #dcdcd5;
     --ink: #121212; --muted: #5d5d58; --line: #b9b9b1; --line-soft: #d3d3cb;
@@ -3072,7 +3069,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="precise"] .lcd { background: #0c0c0c; border: 1px solid #000; border-radius: 0; box-shadow: inset 0 0 0 1px #2a2a2a; }
   :root[data-theme="precise"] .lcd .k { color: #ff7a26; }
   :root[data-theme="precise"] .lcd .v { text-shadow: none; font-variant-numeric: tabular-nums; }
-  /* Fenster: Haarlinie + Eckmarken wie auf einer Messplatine */
+  
   :root[data-theme="precise"] .card, :root[data-theme="precise"] .stat-card {
     background:
       linear-gradient(#121212, #121212) 0 0 / 10px 2px no-repeat, linear-gradient(#121212, #121212) 0 0 / 2px 10px no-repeat,
@@ -3095,7 +3092,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="precise"] .chan-info { color: #5d5d58; }
   :root[data-theme="precise"] .optik-btn, :root[data-theme="precise"] .optik-pop, :root[data-theme="precise"] .pf-hbtn { border-radius: 0; font-family: var(--f-mono); }
   :root[data-theme="precise"] .optik-pop { border: 1px solid #121212; }
-  /* Präzise Anzeigen: Pegel mit dB-Skala (Striche alle 10 %, kräftig alle 50 %), Balken der Leistungsanzeige mit Skala */
+  
   :root[data-theme="precise"] .meter { background: #0c0c0c; border-radius: 0; box-shadow: inset 0 0 0 1px #000; position: relative; }
   :root[data-theme="precise"] .meter::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
@@ -3113,8 +3110,8 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   @media (max-width: 520px) { :root[data-theme="precise"] .brand, :root[data-theme="light"] .brand { font-size: .98rem; } }
   :root:is([data-theme="light"], [data-theme="precise"]) .legend .swatch { box-shadow: 0 0 0 1px rgba(0,0,0,.45); }
 
-  /* ===== v42: beide hellen Optiken ins Grau gezogen (blendet nicht, bleibt clean) ===== */
-  /* „Hell“ → kühles Mittelgrau, Fenster etwas heller als der Grund, Akzent gedecktes Blau */
+  
+  
   :root[data-theme="light"] {
     --bg: #aeb3ba; --surface: #c9cdd3; --surface-2: #bfc4ca; --raised: #b5bac1;
     --ink: #16191e; --muted: #434952; --line: #969ca5; --line-soft: #a9aeb5;
@@ -3136,7 +3133,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="light"] .meter { background: #b3b8bf; }
   :root[data-theme="light"] .chan-info { color: #434952; }
 
-  /* „Präzision“ → warmes Messgeräte-Grau, schwarze Haarlinien und Signal-Orange bleiben */
+  
   :root[data-theme="precise"] {
     --bg: #a8a9a2; --surface: #c6c7c0; --surface-2: #bcbdb6; --raised: #b2b3ac;
     --ink: #101010; --muted: #45463f; --line: #8b8c85; --line-soft: #a0a199;
@@ -3159,9 +3156,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="precise"] .brand span { color: #c94600; -webkit-text-fill-color: #c94600; }
   :root[data-theme="precise"] h2::before { background: #e05200; }
 
-  /* ===== v140: „Präzision Nacht“ (precise-dark) und „iOS“ (ios) – gemeinsame Basis =====
-     Flach und ruhig: keine Texturbilder, kein Lichtkegel, keine Beschläge. Glühen nur als statischer Schatten
-     an aktiven/gedrückten Elementen, nie an Flächen, die beim Mitlaufen neu gezeichnet werden. */
+  
   :root:is([data-theme="precise-dark"], [data-theme="ios"]) { color-scheme: dark; }
   :root:is([data-theme="precise-dark"], [data-theme="ios"]) body { background: transparent; }
   :root:is([data-theme="precise-dark"], [data-theme="ios"]) body::before,
@@ -3172,7 +3167,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root:is([data-theme="precise-dark"], [data-theme="ios"]) .wave,
   :root:is([data-theme="precise-dark"], [data-theme="ios"]) .ed-wave-wrap canvas { box-shadow: none; }
   :root:is([data-theme="precise-dark"], [data-theme="ios"]) .fretboard { box-shadow: none; }
-  /* Schalter wie iOS: Häkchen-Kästchen in „label.check“ werden zu Kippschaltern (Kurs-Abhaken im Powerchords-Kurs bleibt Häkchen) */
+  
   :root:is([data-theme="precise-dark"], [data-theme="ios"]) .check > input[type="checkbox"] {
     -webkit-appearance: none; appearance: none; flex: 0 0 auto; position: relative; margin: 0; cursor: pointer;
     width: 38px; height: 22px; border-radius: 11px; background: var(--sw-off); border: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
@@ -3190,9 +3185,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root:is([data-theme="precise-dark"], [data-theme="ios"]) #panel-power .check > input[type="checkbox"]::before { display: none; }
   :root:is([data-theme="precise-dark"], [data-theme="ios"]) .pf-hbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 
-  /* ---------- „Präzision Nacht“: dunkles Präzisionsgerät mit Verstärker-Anklang ----------
-     Graphit statt Grau-Einerlei, Haarlinien, Skalenstriche, Mono-Ziffern, Röhren-Orange als einzige Leuchtfarbe,
-     Rot nur für Aufnahme. Knöpfe weich gerundet wie iOS, Glühen nur bei aktiv. */
+  
   :root[data-theme="precise-dark"] {
     --bg: #0c0d0f; --surface: #141518; --surface-2: #1a1c20; --raised: #22252a;
     --ink: #ecebe6; --muted: #a09d94; --line: #2b2e34; --line-soft: #1f2125;
@@ -3204,13 +3197,13 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     --string: #b9b6ad; --scale-color: #ecebe6; --root-color: #ff6a1a; --finger-color: #7cc8f0; --dub: #ffc54a;
     --pn-glow: 0 0 0 1px rgba(255,122,26,.55), 0 0 14px rgba(255,122,26,.28);
     --sw-off: #2a2d33; --sw-on: #ff7a1a; --sw-knob: linear-gradient(180deg, #f4f4f2, #c9cac8); --sw-on-glow: 0 0 10px rgba(255,122,26,.35);
-    /* Hauch Tolex: feines Diagonalgewebe kaum sichtbar, statisch */
+    
     background:
       repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px),
       repeating-linear-gradient(-45deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px),
       #0c0d0f;
   }
-  /* Marke: Mono-Versalien, davor die Pilotlampe des Verstärkers */
+  
   :root[data-theme="precise-dark"] .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--f-mono); font-weight: 700; font-size: 1.02rem; letter-spacing: .14em; text-transform: uppercase; color: #ecebe6; }
   :root[data-theme="precise-dark"] .brand span { font: 600 .62rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #ff9a4a; -webkit-text-fill-color: #ff9a4a; }
   :root[data-theme="precise-dark"] .brand::before {
@@ -3221,7 +3214,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="precise-dark"] h2 { font-family: var(--f-mono); font-weight: 700; font-size: var(--fs-s); letter-spacing: .16em; text-transform: uppercase; color: #ecebe6; }
   :root[data-theme="precise-dark"] h2::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #ff7a1a; margin-right: 9px; vertical-align: 1px; box-shadow: 0 0 6px rgba(255,122,26,.7); }
   :root[data-theme="precise-dark"] .card-head h2::before { margin-right: 9px; }
-  /* Kopf: Frontplatte mit Haarlinie, ganz feines Lautsprechergitter als Hauch */
+  
   :root[data-theme="precise-dark"] .control-bar {
     background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px), linear-gradient(180deg, #16181b, #101113);
     border-bottom: 1px solid #000; box-shadow: 0 1px 0 #24272c, 0 8px 20px rgba(0,0,0,.45);
@@ -3229,7 +3222,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="precise-dark"] .lcd { background: #08090a; border: 1px solid #000; border-radius: var(--r-l); box-shadow: inset 0 0 0 1px #24272c, inset 0 8px 18px rgba(0,0,0,.6); }
   :root[data-theme="precise-dark"] .lcd .k { color: #a0806a; }
   :root[data-theme="precise-dark"] .lcd .v { color: #ffc58f; text-shadow: 0 0 8px rgba(255,122,26,.35); font-variant-numeric: tabular-nums; }
-  /* Bereiche: Segment-Steuerung (iOS), gewählt = erhabene Pille mit orangem Skalenstrich */
+  
   :root[data-theme="precise-dark"] .tabs { background: #101113; border: 1px solid #24272c; border-radius: var(--r-l); box-shadow: inset 0 1px 3px rgba(0,0,0,.6); margin-top: 12px; }
   :root[data-theme="precise-dark"] .tab { font-family: var(--f-mono); font-weight: 600; font-size: var(--fs-s); text-transform: uppercase; letter-spacing: .08em; color: #a09d94; text-shadow: none; border-radius: var(--r-m); }
   :root[data-theme="precise-dark"] .tab[aria-selected="true"] {
@@ -3238,21 +3231,21 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   }
   :root[data-theme="precise-dark"] .tabs.areas .help-btn { border-color: #3a3d44; color: #ecebe6; }
   :root[data-theme="precise-dark"] .tabs.areas .help-btn[aria-pressed="true"] { border-color: #ff7a1a; color: #ffc58f; box-shadow: var(--pn-glow); }
-  /* Fenster: Haarlinie, weiche Ecken, Skalenstriche oben rechts wie auf einer Reglerskala */
+  
   :root[data-theme="precise-dark"] .card, :root[data-theme="precise-dark"] .stat-card {
     background:
       repeating-linear-gradient(90deg, #3a3d44 0 1px, transparent 1px 6px) calc(100% - 16px) 0 / 61px 5px no-repeat,
       linear-gradient(180deg, rgba(255,255,255,.022), rgba(255,255,255,0) 120px), #141518;
     border: 1px solid #24272c; border-radius: var(--r-l); box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 10px 26px rgba(0,0,0,.35);
   }
-  /* Anzeigefenster (Spuren, Editor, Bahnen): tiefer, ganz ruhig */
+  
   :root[data-theme="precise-dark"] :is(.track, .editor, .lane) { background: #0e0f11; border: 1px solid #22252a; border-radius: var(--r-l); box-shadow: inset 0 1px 0 rgba(255,255,255,.03); }
   :root[data-theme="precise-dark"] .track-head { border-bottom-color: #22252a; }
   :root[data-theme="precise-dark"] .track.rec-live { border-color: #ff3b30 !important; box-shadow: 0 0 0 1px #ff3b30, 0 0 16px rgba(255,59,48,.3) !important; }
   :root[data-theme="precise-dark"] .ed-group { background: #121316; border-color: #22252a; border-radius: var(--r-l); box-shadow: none; }
   :root[data-theme="precise-dark"] .dg-cell { background: #121316; }
   :root[data-theme="precise-dark"] .status-line { border-top-color: #22252a; }
-  /* Knöpfe: iOS-artig gerundet, Graphit mit feiner Oberkante; aktiv = Röhren-Glühen */
+  
   :root[data-theme="precise-dark"] :is(.toggle-btn, .mini button, .file-mini, .tbtn) {
     background: linear-gradient(180deg, #23262b, #1c1e22); border: 1px solid #30333a; color: #ecebe6; border-radius: var(--r-m);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 1px 1px rgba(0,0,0,.4); text-shadow: none;
@@ -3273,14 +3266,14 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="precise-dark"] .track { --tcd: #5d5f63; --tcg: transparent; }
   :root[data-theme="precise-dark"] .track.t2 { --tcd: #8a4614; --tcg: rgba(255,122,26,.18); }
   :root[data-theme="precise-dark"] .track.t3 { --tcd: #2f5d78; --tcg: transparent; }
-  /* Pegel: dunkles Fenster mit Skalenstrichen; warmweiß → Orange → Rot, ohne Leuchtfilter (ändert sich jedes Bild) */
+  
   :root[data-theme="precise-dark"] .meter { background: #08090a; box-shadow: inset 0 0 0 1px #000; position: relative; }
   :root[data-theme="precise-dark"] .meter::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
     background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 1px, transparent 1px 10%) 0 0 / 100% 30% no-repeat;
   }
   :root[data-theme="precise-dark"] #loopMeter, :root[data-theme="precise-dark"] .meter.st #loopMeterR { background-image: linear-gradient(90deg, #8f8c84 0%, #ecebe6 65%, #ff9a2a 84%, #ff3b30 100%); box-shadow: none; }
-  /* Schieberegler: feine Spur, Rändel-Knopf aus Chrom (Spur-Fader behalten ihre Spurfarbe) */
+  
   :root[data-theme="precise-dark"] input[type="range"]:not(:is(.fader, .lane-fader) input) { -webkit-appearance: none; appearance: none; height: 24px; background: transparent; accent-color: #ff7a1a; }
   :root[data-theme="precise-dark"] input[type="range"]:not(:is(.fader, .lane-fader) input)::-webkit-slider-runnable-track {
     height: 4px; border-radius: 2px; background: #2a2d33; box-shadow: inset 0 1px 1px rgba(0,0,0,.6);
@@ -3294,7 +3287,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="precise-dark"] input[type="range"]:not(:is(.fader, .lane-fader) input)::-moz-range-track { height: 4px; border-radius: 2px; background: #2a2d33; }
   :root[data-theme="precise-dark"] input[type="range"]:not(:is(.fader, .lane-fader) input)::-moz-range-progress { height: 4px; border-radius: 2px; background: #ff7a1a; }
   :root[data-theme="precise-dark"] input[type="range"]:not(:is(.fader, .lane-fader) input)::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #0c0d0f; background: #c7c9cd; }
-  /* Kopf-Knöpfe und Aufklapper */
+  
   :root[data-theme="precise-dark"] .optik-btn { background: #101113; border-color: #30333a; color: #c9c6be; border-radius: var(--r-m); font-family: var(--f-mono); }
   :root[data-theme="precise-dark"] .optik-btn[aria-expanded="true"], :root[data-theme="precise-dark"] .live-btn[aria-pressed="true"] { border-color: #ff7a1a; color: #ffd2a8; box-shadow: var(--pn-glow); }
   :root[data-theme="precise-dark"] .optik-pop { background: #16181b; border: 1px solid #30333a; border-radius: var(--r-l); color: #ecebe6; box-shadow: 0 16px 40px rgba(0,0,0,.6); }
@@ -3304,7 +3297,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="precise-dark"] .pf-bar { background: repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, transparent 1px 10%), #08090a; }
   :root[data-theme="precise-dark"] .pf-bar i:not(.warn):not(.hot) { background: #ecebe6; }
   :root[data-theme="precise-dark"] .pf-bar i.warn { background: #ff9a2a; } :root[data-theme="precise-dark"] .pf-bar i.hot { background: #ff3b30; }
-  /* Lernen: Kacheln und Intervall-Werkstatt – aktive Teile glühen orange */
+  
   :root[data-theme="precise-dark"] .ln-tile { background: #141518; border-color: #24272c; border-radius: var(--r-l); }
   :root[data-theme="precise-dark"] .ln-tile:hover { border-color: #3a3d44; }
   :root[data-theme="precise-dark"] .pc-w .pc-wiv { background: linear-gradient(180deg, #1d1f23, #17191c); border-color: #2b2e34; }
@@ -3315,10 +3308,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="precise-dark"] #pcSecKurs .card, :root[data-theme="precise-dark"] #pcSecKurs .pc-kgrip { border-color: #24272c; }
   @media (max-width: 520px) { :root[data-theme="precise-dark"] .brand { font-size: .94rem; letter-spacing: .1em; } }
 
-  /* ===== v140: Optik „iOS“ – konsequent iOS-Dunkelmodus =====
-     Systemschrift, Grund #000, gruppierte Karten #1c1c1e (Radius 14), Trennlinien in iOS-Grau, Pillen- und Tönungsknöpfe,
-     Segment-Steuerung, Kippschalter, Systemfarben. Kein Blur (auf dem iPad teuer) – Kopfzeile deckend in Material-Grau, ohne Filter.
-     Verstärker nur als Hauch: Pegel und Pilotpunkt in Orange. */
+  
   :root[data-theme="ios"] {
     --bg: #000000; --surface: #1c1c1e; --surface-2: #2c2c2e; --raised: #3a3a3c;
     --ink: #ffffff; --muted: #98989f; --line: #38383a; --line-soft: #2c2c2e;
@@ -3328,7 +3318,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     --lcd-bg: #1c1c1e; --lcd-ink: #ffffff; --lcd-dim: #98989f;
     --board: #1c1c1e; --board-edge: #000000; --fretwire: #8e8e93;
     --string: #aeaeb2; --scale-color: #ffffff; --root-color: #ff453a; --finger-color: #64d2ff; --dub: #ffd60a;
-    --ios-fill: #0071e3;            /* gefüllte Knöpfe: Apple-Blau mit weißer Schrift ≥ 4,5:1 */
+    --ios-fill: #0071e3;            
     --ios-tint: rgba(10,132,255,.2); --ios-tint-ink: #64b0ff;
     --ios-sep: rgba(84,84,88,.65);
     --sw-off: rgba(120,120,128,.32); --sw-on: #30d158; --sw-knob: #ffffff;
@@ -3340,25 +3330,25 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="ios"] :is(.caption, .status-line, #musicTime, .log-meta) { font-family: var(--f-body); font-variant-numeric: tabular-nums; letter-spacing: 0; }
   :root[data-theme="ios"] .brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-display); font-weight: 700; font-size: 1.22rem; letter-spacing: -0.02em; color: #ffffff; text-transform: none; }
   :root[data-theme="ios"] .brand span { font: 500 .7rem var(--f-body); letter-spacing: 0; text-transform: none; color: #98989f; -webkit-text-fill-color: #98989f; }
-  /* Pilotpunkt (Amp-Hauch) */
+  
   :root[data-theme="ios"] .brand::before { content: ""; width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; filter: none; background: #ff9f0a; box-shadow: 0 0 8px rgba(255,159,10,.6); }
   :root[data-theme="ios"] h2 { font-family: var(--f-display); font-weight: 600; font-size: var(--fs-l); letter-spacing: -0.01em; text-transform: none; color: #ffffff; }
-  /* Kopfzeile: Material-Grau deckend (halbtransparent ohne Blur ließ Text durchscheinen) */
+  
   :root[data-theme="ios"] .control-bar { background: #161618; border-bottom: .5px solid var(--ios-sep); box-shadow: none; }
   :root[data-theme="ios"] .lcd { background: #1c1c1e; border: 0; border-radius: var(--r-l); box-shadow: none; }
   :root[data-theme="ios"] .lcd { font-family: var(--f-body); font-variant-numeric: tabular-nums; }
   :root[data-theme="ios"] .lcd .k { color: #98989f; letter-spacing: .06em; }
   :root[data-theme="ios"] .lcd .v { color: #ffffff; text-shadow: none; font-family: var(--f-display); font-weight: 600; font-variant-numeric: tabular-nums; }
-  /* Bereiche als Segment-Steuerung */
+  
   :root[data-theme="ios"] .tabs { background: rgba(118,118,128,.24); border: 0; border-radius: var(--r-m); box-shadow: none; padding: 2px; margin-top: 12px; }
   :root[data-theme="ios"] .tab { font-family: var(--f-body); font-weight: 500; font-size: var(--fs-m); text-transform: none; letter-spacing: -0.01em; color: #ffffff; text-shadow: none; border-radius: 8px; }
   :root[data-theme="ios"] .tab[aria-selected="true"] { background: #636366; color: #ffffff; box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04); text-shadow: none; font-weight: 600; }
   :root[data-theme="ios"] .tabs.areas .help-btn { border: 0; background: rgba(118,118,128,.24); color: #4da3ff; }
   :root[data-theme="ios"] .tabs.areas .help-btn[aria-pressed="true"] { background: #0a84ff; color: #ffffff; }
-  /* Unterpunkte: Pillen, gewählt = gefüllte Pille */
+  
   :root[data-theme="ios"] .subtabs .subtab { border-radius: 999px; background: #1c1c1e; border: 0; color: #ffffff; font-weight: 500; }
   :root[data-theme="ios"] .subtabs .subtab.active, :root[data-theme="ios"] .subtabs .subtab[aria-selected="true"] { background: #ffffff; color: #000000; box-shadow: none; }
-  /* Gruppierte Karten (inset grouped) */
+  
   :root[data-theme="ios"] .card, :root[data-theme="ios"] .stat-card { background: #1c1c1e; border: 0; border-radius: var(--r-l); box-shadow: none; }
   :root[data-theme="ios"] .card .card { background: #2c2c2e; }
   :root[data-theme="ios"] :is(.track, .editor, .lane) { background: #1c1c1e; border: 0; border-radius: var(--r-l); box-shadow: none; }
@@ -3369,7 +3359,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="ios"] .card .ed-group { background: rgba(118,118,128,.12); }
   :root[data-theme="ios"] .dg-cell { background: #2c2c2e; }
   :root[data-theme="ios"] .status-line { border-top: .5px solid var(--ios-sep); }
-  /* Knöpfe: graue Pillen; aktiv = Tönung (Blau 20 %), Hauptaktionen = gefüllt */
+  
   :root[data-theme="ios"] :is(.toggle-btn, .mini button, .file-mini, .tbtn) {
     background: rgba(118,118,128,.24); border: 0; color: #ffffff; border-radius: var(--r-m); box-shadow: none; text-shadow: none; font-weight: 500;
   }
@@ -3390,17 +3380,17 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="ios"] .track { --tcd: #636366; --tcg: transparent; }
   :root[data-theme="ios"] .track.t2 { --tcd: #0a4a8f; --tcg: transparent; }
   :root[data-theme="ios"] .track.t3 { --tcd: #8a5600; --tcg: transparent; }
-  /* Pegel: iOS-Grün → Gelb → Rot, flach */
+  
   :root[data-theme="ios"] .meter { background: rgba(118,118,128,.24); box-shadow: none; }
   :root[data-theme="ios"] #loopMeter, :root[data-theme="ios"] .meter.st #loopMeterR { background-image: linear-gradient(90deg, #30d158 0%, #30d158 66%, #ffd60a 84%, #ff453a 100%); box-shadow: none; }
-  /* Schieberegler: dünne Spur, weißer runder Knopf (Spur-Fader behalten ihre Spurfarbe) */
+  
   :root[data-theme="ios"] input[type="range"]:not(:is(.fader, .lane-fader) input) { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; accent-color: #0a84ff; }
   :root[data-theme="ios"] input[type="range"]:not(:is(.fader, .lane-fader) input)::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: rgba(120,120,128,.36); }
   :root[data-theme="ios"] input[type="range"]:not(:is(.fader, .lane-fader) input)::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; border: 0; background: #ffffff; box-shadow: 0 3px 8px rgba(0,0,0,.35), 0 0 0 .5px rgba(0,0,0,.08); }
   :root[data-theme="ios"] input[type="range"]:not(:is(.fader, .lane-fader) input)::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(120,120,128,.36); }
   :root[data-theme="ios"] input[type="range"]:not(:is(.fader, .lane-fader) input)::-moz-range-progress { height: 4px; border-radius: 2px; background: #0a84ff; }
   :root[data-theme="ios"] input[type="range"]:not(:is(.fader, .lane-fader) input)::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; border: 0; background: #ffffff; }
-  /* Kopf-Knöpfe als graue Pillen, Aufklapper wie ein iOS-Menü */
+  
   :root[data-theme="ios"] .optik-btn { background: rgba(118,118,128,.24); border: 0; color: #ffffff; border-radius: 999px; letter-spacing: 0; text-transform: none; font-weight: 500; }
   :root[data-theme="ios"] .optik-btn[aria-expanded="true"], :root[data-theme="ios"] .live-btn[aria-pressed="true"] { background: var(--ios-tint); color: var(--ios-tint-ink); }
   :root[data-theme="ios"] .optik-pop { background: #2c2c2e; border: 0; border-radius: var(--r-l); color: #ffffff; box-shadow: 0 18px 48px rgba(0,0,0,.6); }
@@ -3410,7 +3400,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="ios"] .pf-bar { background: rgba(118,118,128,.24); border-radius: 3px; }
   :root[data-theme="ios"] .pf-bar i:not(.warn):not(.hot) { background: #30d158; }
   :root[data-theme="ios"] .pf-bar i.warn { background: #ff9f0a; } :root[data-theme="ios"] .pf-bar i.hot { background: #ff453a; }
-  /* Lernen */
+  
   :root[data-theme="ios"] .ln-tile { background: #1c1c1e; border: 0; border-radius: var(--r-l); }
   :root[data-theme="ios"] .ln-tile:hover { background: #232325; }
   :root[data-theme="ios"] .ln-today { border: 0; background: #1c1c1e; border-radius: var(--r-l); }
@@ -3423,9 +3413,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   :root[data-theme="ios"] #pcSecKurs .card, :root[data-theme="ios"] #pcSecKurs .pc-kgrip { border: 0; box-shadow: none; }
   @media (max-width: 520px) { :root[data-theme="ios"] .brand { font-size: 1.08rem; } }
 
-  /* ===== v142: Geräte-Profil (Klassen am <html>, gesetzt vom frühen Skript und von geraet.js) =====
-     dev-old = „Altes iPad“ und „Minimal“: flache Flächen für alle Optiken – keine Schatten, kein Glühen, keine Texturen/Verläufe
-     auf den großen Flächen, keine Masken, keine Übergänge/Animationen. Pegel flach in Spurfarbe. */
+  
   html.dev-old *, html.dev-old *::before, html.dev-old *::after {
     box-shadow: none !important; text-shadow: none !important; filter: none !important;
     backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
@@ -3442,7 +3430,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   html.dev-old .toggle-btn:not(.active), html.dev-old .tbtn:not(.playing):not(:active), html.dev-old .mini button:not(.on) {
     background-image: none !important;
   }
-  /* Marken-Schrift mit Verlauf (Kühl, Metal) bleibt lesbar */
+  
   html.dev-old .brand { -webkit-text-fill-color: currentColor !important; color: var(--ink) !important; }
   html.dev-old .tm-fill { background: var(--tc, #39ff9f) !important; border-radius: 1px !important; }
   html.dev-old .tmeter.clip .tm-fill { background: #ff2d55 !important; }
@@ -3452,8 +3440,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   html.dev-old #loopMeter.hot, html.dev-old .meter.st #loopMeterR.hot { background: #ff2d55 !important; }
   html.dev-old .tmeter.clip, html.dev-old .track.rec-live { border-color: #ff2d55 !important; }
 
-  /* dev-min = „Minimal“: einfachste Darstellung ohne Optik (data-theme ist weg), Systemschrift, keine Bilder/Verläufe.
-     Statt Taktkreis und Pegel: Takt.Schlag als Zahl und zwei Lämpchen je Spur (Aufnahme, Übersteuern). */
+  
   html.dev-min *, html.dev-min *::before, html.dev-min *::after { background-image: none !important; }
   html.dev-min *, html.dev-min *::before, html.dev-min *::after { font-family: -apple-system, system-ui, "Segoe UI", sans-serif !important; }
   html.dev-min :is(.rm-pos, .lcd, .lcd *, pre, code, .pf-row b, .caption, .status-line) { font-family: ui-monospace, "SF Mono", Menlo, monospace !important; }
@@ -3478,19 +3465,18 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   html.dev-min [data-minoff]::after { content: " · " attr(data-minoff); font-size: .85em; opacity: .8; }
   html.dev-min button:disabled[data-minoff] { opacity: .55; }
 
-  /* ===== v143: Looper-Bedienung – Touch-Ziele ≥ 44 px, Aufnahme ohne Scrollen erreichbar =====
-     Nur Maße (Höhe/Breite/Abstände), keine Farben – gilt für alle Optiken und alle Geräte-Profile. */
+  
   :root { --hit: 44px; }
-  /* Kopf: App-Optik ▾ · Leistung ▾ · Live · EN, Tempo − / +, Bereiche */
+  
   .control-bar .optik-btn { min-height: var(--hit); min-width: var(--hit); padding-block: 0; padding-inline: 12px; display: inline-flex; align-items: center; justify-content: center; }
   .brand-col { gap: 2px; }
   .brand { display: flex; align-items: center; min-height: 28px; }
   .brand > span { margin-left: .35em; }
-  /* „EN“ bleibt klein im Schriftzug, die Tippfläche reicht unsichtbar auf 44 × 44 px */
+  
   .lang-btn { position: relative; }
   .lang-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--hit)); height: var(--hit); transform: translate(-50%, -50%); }
   .control-bar .bpm-step { width: var(--hit); height: var(--hit); }
-  .control-bar .bpm-step.tap-btn { width: auto; min-width: var(--hit); padding: 0 6px; font-size: .8rem; letter-spacing: .03em; }   /* v150 */
+  .control-bar .bpm-step.tap-btn { width: auto; min-width: var(--hit); padding: 0 6px; font-size: .8rem; letter-spacing: .03em; }   
   .control-bar .tbtn { height: var(--hit); }
   .tabs .tab, .tabs.areas .tab { min-height: var(--hit); }
   .tabs .help-btn { min-width: var(--hit); }
@@ -3498,7 +3484,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .perf-pop .pf-hbtn { min-height: 36px; padding-inline: 9px; }
   .perf-pop .dev-seg .dev-b { min-height: var(--hit); }
 
-  /* Looper: alle Knöpfe und Auswahlfelder mindestens 44 px hoch */
+  
   #panel-looper :is(button, select, .file-mini, .toggle-btn, input[type="number"]) { min-height: var(--hit); }
   #panel-looper .toggle-btn { min-width: var(--hit); }
   #panel-looper :is(.toggle-btn, .file-mini) { display: inline-flex; align-items: center; justify-content: center; }
@@ -3513,12 +3499,12 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   #panel-looper .text-in { min-height: var(--hit); }
   #panel-looper kbd { display: inline-flex; align-items: center; }
 
-  /* „Was passt“: Kopfzeile 44 px, Knopf zum Einklappen über die ganze Höhe */
+  
   .passt-h { height: var(--hit); }
   .passt-tgl { min-height: var(--hit); padding-inline: 4px 10px; }
   .passt-hold, .passt-go { padding-block: 0; }
 
-  /* Spurkopf straffer: feste Höhe für alle Spuren (auch leere) – nichts springt, Ring und REC stehen auf einer Linie */
+  
   .tracks .track-head { min-height: 0; height: 74px; padding-bottom: 6px; overflow: hidden; align-items: flex-start; flex-wrap: nowrap; }
   .tracks .track-head .th-chords { align-self: flex-end; }
   .tracks .track-head .th-left { flex: 1 1 auto; min-width: 0; gap: 4px; }
@@ -3526,14 +3512,14 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .tracks .tsrc { display: none; }
   .tracks .keybadge { min-height: var(--hit); display: inline-flex; flex-direction: column; justify-content: center; line-height: 1.1; }
   .tracks .chdbadge { min-height: var(--hit); box-sizing: border-box; }
-  /* Spur-Knöpfe EQ · Hall/Echo · Gesang trennen zu zweit nebeneinander */
+  
   .track-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .track-btns .eq-btn { min-height: var(--hit); margin-top: 0; padding-block: 0; white-space: normal; line-height: 1.15; }
 
-  /* iPad quer: Taktkreis an die Bildschirmhöhe koppeln, damit REC und Spur-Knöpfe ohne Scrollen sichtbar sind */
+  
   @media (orientation: landscape) and (min-width: 900px) {
     .looper-card .track { gap: 8px; }
-    /* Loop-Länge und Übe-Tempo mit Beschriftung links daneben – der Block wird flacher */
+    
     .looper-top { grid-template-columns: minmax(150px, 330px) 1fr; }
     .looper-top .top-left .field { flex-direction: row; align-items: center; gap: 8px; }
     .looper-top .top-left .field > span { flex: 0 0 82px; }
@@ -3541,12 +3527,12 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     .passt { padding-top: 4px; }
   }
 
-  /* Hochkant (iPad 820): Kopf bricht um – Höhe für alle Spuren gleich */
+  
   @media (max-width: 1020px) and (min-width: 561px) {
     .tracks .track-head { height: 128px; min-height: 0; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; }
     .tracks .track-head .th-chords { margin-left: 0; }
   }
-  /* Telefon: Spuren gleich unter dem Titel, darunter Was passt, Loop-Länge und Eingang */
+  
   @media (max-width: 560px) {
     .looper-card > .card-head { order: -2; }
     .looper-card > .tracks, .looper-card > .track-eqs { order: -1; }
@@ -3554,12 +3540,12 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     .track-btns { grid-template-columns: 1fr; }
     #panel-looper .mini button, #panel-looper .file-mini { min-height: var(--hit); }
   }
-  /* iPad hochkant: „Was passt“ dreispaltig wie quer (feste Höhe 108 px) statt zweizeilig */
+  
   @media (max-width: 860px) and (min-width: 700px) {
     .passt-b { grid-template-columns: minmax(150px, 0.85fr) minmax(0, 1.45fr) minmax(0, 1.2fr); grid-template-rows: none; height: 108px; row-gap: 0; }
     .passt-mv { grid-column: auto; flex-direction: column; gap: 8px; }
   }
-  /* Telefon: Anzeige im Kopf in einer Zeile (Takt · Tempo · Taktart · Griffbrett) – der feste Kopf wird flacher */
+  
   @media (max-width: 640px) {
     .lcd { grid-template-columns: auto auto auto minmax(0, 1fr); column-gap: 14px; }
     .lcd .cell .v { overflow: hidden; text-overflow: ellipsis; }
@@ -3569,17 +3555,17 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     .tracks .track-head .th-name { flex-wrap: wrap; row-gap: 4px; overflow: visible; }
   }
 
-  /* v169: Spurkopf bis an den Spurrand, damit das Leuchten der Tonart links nicht abgeschnitten wird (overflow bleibt: nichts läuft über) */
+  
   .tracks .track-head { margin-inline: -10px; padding-inline: 10px; }
   @media (max-width: 560px) { .tracks .track-head { margin-inline: -4px; padding-inline: 4px; } }
-  /* v169: Tippflächen ≥ 44 px auch außerhalb des Loopers (die dichte Wort-Leiste .sg-focus bleibt) */
+  
   :is(#panel-jam, #panel-caged, #panel-griffbrett, #panel-ueben, #panel-solo, #panel-singen, #panel-lied, #panel-quinten, #panel-hoer, #panel-lernen, #panel-spick) :is(.toggle-btn, .pill, select):not(.sg-focus *) { min-height: var(--hit); }
   :is(#panel-jam, #panel-caged, #panel-griffbrett, #panel-ueben, #panel-solo, #panel-singen, #panel-lied, #panel-quinten, #panel-hoer, #panel-lernen) .toggle-btn:not(.sg-focus *) { min-width: var(--hit); }
   :where(#panel-jam, #panel-solo, #panel-caged, #panel-quinten) input[type="checkbox"] { width: 22px; height: 22px; flex: none; }
-  /* v169: Improvisation – Knöpfe in einer Zeile neben der Tonart statt gestapelt am rechten Rand */
+  
   .sf-top .sf-ctrl { flex: 1 1 420px; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
   @media (max-width: 860px) { .sf-top .sf-ctrl { justify-content: flex-start; margin-left: 0; } }
-  /* v169: Telefon – Kreis nutzt die Spurbreite, Pegelregler über die volle Breite (Beschriftung und Wert darüber) */
+  
   @media (max-width: 560px) {
     .tracks .ring-row { grid-template-columns: minmax(0, 1fr) 14px; gap: 3px; }
     .tracks .tm-ch::before { content: none; }
@@ -3591,33 +3577,28 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   #panel-solo .sf-ch.col { min-height: var(--hit); }
   @media (max-width: 560px) { .sf-empty { padding: 8px 12px; font-size: .82rem; line-height: 1.35; } }
 
-  /* v171 */
+  
   .in-top { display: flex; align-items: center; gap: 8px; margin: 2px 0 6px; } .in-top .in-dev { flex: 1; min-width: 0; margin: 0; }
   #inBoost { min-width: 12em; min-height: var(--hit); white-space: nowrap; flex: none; }
 
-  /* ===== v144: Feinschliff Design =====
-     Feste Stufen für Schrift und Radius (looper.css/passt.css nutzen nur noch diese Variablen), klarere Kartentitel,
-     ein Aktiv-Stil für alle drei Navigationsebenen, Sonderknöpfe in „Präzision Nacht“/„iOS“, Platzhalter-Kontrast,
-     Spurknöpfe ≥ 44 px auch auf iPad hochkant und Telefon, „Was passt“ auf iPad hochkant ohne abgeschnittene Texte,
-     Mitsingen ohne Lied mit ordentlichem Leerzustand. Keine Klang-/Timing-Änderung. */
+  
   :root {
-    --fs-xs: .625rem;  /* 10 px – Mini-Beschriftungen in Großbuchstaben */
-    --fs-s: .75rem;    /* 12 px – Hinweise, Werte */
-    --fs-m: .8125rem;  /* 13 px – Text, Knöpfe */
-    --fs-l: .9375rem;  /* 15 px – Kartentitel, wichtige Knöpfe */
-    --fs-xl: 1.125rem; /* 18 px – Zwischenzeilen, Tonleiter */
-    --fs-xxl: 1.3125rem; /* 21 px – große Werte */
-    --fs-hero: 2.6rem; /* klingender Akkord */
+    --fs-xs: .625rem;  
+    --fs-s: .75rem;    
+    --fs-m: .8125rem;  
+    --fs-l: .9375rem;  
+    --fs-xl: 1.125rem; 
+    --fs-xxl: 1.3125rem; 
+    --fs-hero: 2.6rem; 
     --r-s: 6px; --r-m: 10px; --r-l: 14px;
   }
 
-  /* Kartentitel: deutlich größer als der Text (vorher 13,8 px bzw. 11,5 px bei 12,8 px Text).
-     Nordisch: Textschrift statt Zierschrift (die bleibt dem Markennamen), Farbe und Prägung bleiben. */
+  
   :root:not([data-theme]) h2 { font-family: var(--f-body); font-weight: 700; font-size: var(--fs-l); letter-spacing: .02em; }
   :root[data-theme="precise-dark"] h2 { font-size: var(--fs-l); letter-spacing: .1em; }
   :root[data-theme="ios"] h2 { font-size: var(--fs-l); }
 
-  /* Ein Aktiv-Stil für Bereich → Unterpunkt → Kurs-Abschnitt (je Optik der Stil ihres aktiven Knopfs) */
+  
   :root:not([data-theme]):not(.dev-min) :is(.tabs .tab[aria-selected="true"], .subtabs .subtab[aria-selected="true"], .subtabs .subtab.active, #panel-power .pc-subs .toggle-btn.active) {
     background: linear-gradient(180deg, #e2b56a 0%, #b9813b 55%, #8e5c24 100%); color: #1c1006; border-color: #3a2208;
     box-shadow: 0 1px 0 rgba(255,236,190,.55) inset, 0 -1px 0 rgba(0,0,0,.35) inset, 0 0 12px rgba(226,160,80,.28), 0 2px 3px rgba(0,0,0,.55);
@@ -3631,7 +3612,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     background: var(--ios-fill); color: #ffffff; border-color: var(--ios-fill); box-shadow: none; text-shadow: none; font-weight: 600;
   }
 
-  /* Sonderknöpfe: „Blitz: jeder Takt“ und ein gedrückter Spurknopf (✂ offen) folgen der Optik statt Orange */
+  
   :root[data-theme="ios"] :is(#loopFlash.active, #panel-looper .mini button.on) {
     background: var(--ios-tint); color: var(--ios-tint-ink); border-color: transparent; box-shadow: none; text-shadow: none; font-weight: 600;
   }
@@ -3639,17 +3620,17 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     background: linear-gradient(180deg, #3a2414, #2a1a0e); border-color: #ff7a1a; color: #ffd2a8; text-shadow: none; box-shadow: var(--pn-glow, 0 0 10px rgba(255,122,26,.3));
   }
 
-  /* Platzhalter in Eingabefeldern: Optik-Grau statt Browser-Grau (#757575 war auf Dunkel < 4,5:1) */
+  
   :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
 
-  /* Spurknöpfe ■ ↶ ✕ ✂ ♫ ≥ 44 px breit – iPad hochkant: Ränder etwas schmaler, eine Reihe bleibt */
+  
   @media (max-width: 1020px) and (min-width: 561px) {
     #panel-looper .looper-card { padding-inline: 14px; }
     #panel-looper .looper-card .tracks { gap: 8px; }
     #panel-looper .tracks .track { padding-inline: 6px; }
     #panel-looper .tracks .mini { gap: 3px; }
   }
-  /* Telefon: zwei Spalten (■ ↶ · ✕ ✂ · ♫ über die ganze Breite) */
+  
   @media (max-width: 560px) {
     #panel-looper .looper-card .tracks { gap: 6px; }
     #panel-looper .tracks .track { padding-inline: 4px; }
@@ -3657,8 +3638,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     #panel-looper .tracks .mini > :last-child { grid-column: 1 / -1; }
   }
 
-  /* „Was passt“ auf iPad hochkant: Texte umbrechen statt „…“ – feste Höhe 132 px (springt nicht),
-     in Stellung „Taktkreise: Klein“ ist der Kreis etwas kleiner, damit REC und Spurknöpfe ohne Scrollen sichtbar sind */
+  
   @media (max-width: 860px) and (min-width: 700px) {
     .passt-b { height: 132px; grid-template-columns: minmax(150px, .8fr) minmax(0, 1.45fr) minmax(0, 1.2fr); }
     .passt-now { gap: 3px; }
@@ -3672,7 +3652,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     .passt-mv { gap: 6px; }
   }
 
-  /* Mitsingen ohne Lied: Hinweis groß und mittig, dazu zwei Wege zum Lied */
+  
   .sb-stage[hidden], .sb-emptybox[hidden] { display: none; }
   .sb-emptybox { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; min-height: min(48vh, 420px); padding: 24px 16px; box-sizing: border-box; }
   .sb-e-ic { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font: 400 2.2rem/1 var(--f-body); color: var(--accent);
@@ -3682,19 +3662,17 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
   .sb-e-b { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
   .sb-e-b .toggle-btn { min-height: 44px; padding-inline: 18px; }
 
-  /* Looper: übrige Größen aus den Grundregeln (Knöpfe 12,8 · Häkchen 13,6 · Hinweise 11,5/11,8 · Feldnamen 11,2 · Zeilennamen 12,2) auf die Stufen */
+  
   #panel-looper :is(.toggle-btn, select, .text-in, label.check, .pattern-desc) { font-size: var(--fs-m); }
   #panel-looper :is(.caption, .status-line, .field > span, .row > .lbl, .pedal-act small) { font-size: var(--fs-s); }
   #panel-looper .sf-tag { font-size: var(--fs-xs); }
-  /* Radien im Looper (Nordisch): Knöpfe/Felder klein, Spuren/Kästen mittel – Segment-Knöpfe behalten ihre Form */
+  
   :root:not([data-theme]) #panel-looper :is(.toggle-btn, select, .text-in):not(.seg .toggle-btn) { border-radius: var(--r-s); }
   :root:not([data-theme]) #panel-looper :is(.track, .editor, .lane) { border-radius: var(--r-m); }
-  /* Unterpunkte: läuft die Chipzeile über (iPad hochkant, Telefon), blendet der rechte Rand aus – man sieht, dass es weitergeht */
+  
   .subtabs { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 24px; }
 
-  /* Taktkreise: Groß (Vorgabe, Größe wie v142) · Klein (kompakt wie v143 – REC/Overdub und ■ ↶ ✕ ✂ ♫ auf dem iPad ohne Scrollen).
-     Schalter unter „App-Optik ▾“, gespeichert in 3nps-ringe; Klasse ring-klein am <html> setzt schon das frühe Skript (kein Springen beim Start).
-     Die Leinwand meldet die neue Größe über den ResizeObserver – Zeichnen und Zwischenspeicher bauen sich neu auf. */
+  
   @media (orientation: landscape) and (min-width: 900px) {
     html.ring-klein .tracks .ring { max-width: min(100%, 17vh); max-width: min(100%, 17dvh); margin-inline: auto; }
   }
@@ -3815,7 +3793,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
 <header class="control-bar">
   <div class="cb-inner">
     <div class="brand-col">
-      <div class="brand">Looper <span>3nps · v171</span> <button type="button" class="lang-btn" id="langBtn" title="Sprache · Language">EN</button></div>
+      <div class="brand">Looper <span>3nps · v172</span> <button type="button" class="lang-btn" id="langBtn" title="Sprache · Language">EN</button></div>
       <div class="hdr-btns">
         <button class="optik-btn" id="optikBtn" aria-expanded="false" aria-controls="optikPop">App-Optik ▾</button>
         <button class="optik-btn" id="perfBtn" aria-expanded="false" aria-controls="perfPop">Leistung ▾</button>
@@ -3916,6 +3894,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
     <button class="toggle-btn subtab" role="tab" id="tab-tonleiter" data-tab="tonleiter" data-area="lernen" aria-selected="false">Tonleiter-Trainer</button>
     <button class="toggle-btn subtab" role="tab" id="tab-jam" data-tab="jam" data-area="jammen" aria-selected="false">Backing Track</button>
     <button class="toggle-btn subtab" role="tab" id="tab-solo" data-tab="solo" data-area="jammen" aria-selected="false">Improvisation</button>
+    <button class="toggle-btn subtab" role="tab" id="tab-jamtraining" data-tab="jamtraining" data-area="jammen" aria-selected="false">Jam-Training</button>
     <button class="toggle-btn subtab" role="tab" id="tab-lied" data-tab="lied" data-area="gesang" aria-selected="false">Songwriting</button>
     <button class="toggle-btn subtab" role="tab" id="tab-singen" data-tab="singen" data-area="gesang" aria-selected="false">Mitsingen</button>
   </nav>
@@ -4771,6 +4750,7 @@ html.dev-old .uz-toast, html.dev-min .uz-toast { box-shadow: none; transition: n
       </div>
     </div>
   </section>
+  <section class="panel" id="panel-jamtraining" role="tabpanel" aria-labelledby="tab-jamtraining" hidden><div id="jtRoot"></div></section>
 
   <section class="panel" id="panel-caged" role="tabpanel" aria-labelledby="tab-caged" hidden>
     <div class="card cg-top">
@@ -16006,7 +15986,9 @@ const Pedal = (() => {
     ['tap', 'Tap (Tempo)'], ['tl:go', 'Trainer: Start / Stopp'], ['tl:next', 'Trainer: Weiter (nächste Lage/Übung)'],
     ['tl:done', 'Trainer: geschafft → schneller'], ['tl:slow', 'Trainer: zu schnell → langsamer'],
     // v163: wirken nur bei offener Seite „Mitsingen lernen“
-    ['ms:go', 'Mitsingen: Zeile in Schleife an / aus'], ['ms:prev', 'Mitsingen: vorige Zeile'], ['ms:next', 'Mitsingen: nächste Zeile']];
+    ['ms:go', 'Mitsingen: Zeile in Schleife an / aus'], ['ms:prev', 'Mitsingen: vorige Zeile'], ['ms:next', 'Mitsingen: nächste Zeile'],
+    // v172: wirken nur bei offener Seite „Jam-Training“
+    ['jt:go', 'Jam-Training: Start / Stopp'], ['jt:done', 'Jam-Training: Geschafft'], ['jt:slow', 'Jam-Training: Zu schwer']];
   const ACT_NAME = Object.fromEntries(ACTS);
   const DEF_ACTS = { foot0: { tap: 'foot:0', hold: 'undo:0', dbl: 'none' }, foot1: { tap: 'foot:1', hold: 'undo:1', dbl: 'none' },
     foot2: { tap: 'foot:2', hold: 'undo:2', dbl: 'none' }, all: { tap: 'all', hold: 'none', dbl: 'none' } };
@@ -16019,6 +16001,7 @@ const Pedal = (() => {
     else if (k === 'sceneNext') Looper.sceneNext(); else if (k === 'scenePrev') Looper.scenePrev(); else if (k === 'amp') Looper.ampToggle();
     else if (k === 'tap') { const b = document.getElementById('bpmTap'); if (b && !b.disabled && window.tapTempo) window.tapTempo(); }   // v159: wie ein Tipp auf „Tap“
     else if (k === 'tl') { if (window.Tonleiter && Tonleiter.pedal && window.AppNav && AppNav.current() === 'tonleiter') Tonleiter.pedal(n); }   // v159: nur bei offener Seite, lädt nichts
+    else if (k === 'jt') { if (window.JamTraining && window.AppNav && AppNav.current() === 'jamtraining') JamTraining.pedal(n); }   // v172: nur bei offener Seite
     else if (k === 'ms') { if (window.MitsingenLernen && window.AppNav && AppNav.current() === 'singlernen') MitsingenLernen.pedal(n); }   // v163: nur bei offener Seite, lädt nichts
   }
   const PRESETS = {
@@ -17611,6 +17594,7 @@ if (typeof module !== 'undefined') module.exports = Pitch;
     mel: { n: 'Melodisch Moll', iv: [0, 2, 3, 5, 7, 9, 11], ch: 11, mood: 'Jazzig-elegant: Moll mit großer Sexte und Septime.' },
     arp: { n: 'Akkordtöne', iv: null, mood: 'Zieltöne: Phrasen hier enden lassen – dann klingt alles „richtig“.' }
   };
+  const TRAIN = { 'Passt genau': ['fit', 1], 'Beste Wahl': ['fit', 1], 'Pentatonik': ['pent', 1], 'Ganzer Loop': ['pent', 0], 'Blues': ['blues', 0], 'Zieltöne': ['arp', 1], 'Mutig': ['bold', 1] };   // v172: Karte → Vorgabe im Jam-Training
   const MODES = ['ion', 'dor', 'phr', 'lyd', 'mix', 'aeo', 'loc'];
   const MAJ = [0, 2, 4, 5, 7, 9, 11];
   const IVN = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7'];
@@ -17842,7 +17826,8 @@ if (typeof module !== 'undefined') module.exports = Pitch;
       const sel = state.scale === s.id + s.root ? ' sel' : '';
       return '<div class="sf-sc' + sel + '" data-key="' + s.id + s.root + '" role="button" tabindex="0"><div class="sf-sc-h"><b>' + nn(s.root, k) + ' ' + sc.n + '</b><span class="sf-tag t-' + s.tag.replace(/\W/g, '') + '">' + s.tag + '</span></div>'
         + '<div class="sf-notes">' + notes + '</div><p>' + s.why + ' ' + sc.mood + '</p>' + chTxt + outTxt
-        + (sc.mode ? '<button class="toggle-btn sf-apply" data-root="' + s.root + '" data-mode="' + sc.mode + '">Ins Griffbrett</button>' : '') + '</div>';
+        + (sc.mode ? '<button class="toggle-btn sf-apply" data-root="' + s.root + '" data-mode="' + sc.mode + '">Ins Griffbrett</button>' : '')
+        + (TRAIN[s.tag] ? '<button class="toggle-btn sf-train" data-t="' + s.tag + '">Das trainieren</button>' : '') + '</div>';
     }).join('');
     const cur = sugg.find(s => s.id + s.root === state.scale) || prim;
     state.ctx = { s: cur, c, k };
@@ -18125,6 +18110,7 @@ if (typeof module !== 'undefined') module.exports = Pitch;
       b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 250);
       return;
     }
+    const tr = e.target.closest('.sf-train'); if (tr) { const w = TRAIN[tr.dataset.t]; window.__jtWant = { v: w[0], f: w[1] }; AppNav.show('jamtraining'); return; }
     const ap = e.target.closest('.sf-apply');
     if (ap) {
       rootSel.value = NOTES[+ap.dataset.root]; modeSel.value = ap.dataset.mode; rootSel.dispatchEvent(new Event('change'));
@@ -18174,7 +18160,7 @@ if (typeof module !== 'undefined') module.exports = Pitch;
     return { c, chord: chordName(c, k), roman: roman(c, k), func: func(c, k), best, pent, sugg: sg, scaleName: id => SC[id].n, mood: id => SC[id].mood,
       ivLong: x => IVLONG[md(x)], keyLabel: keyLabel(k), keyNotes: keyPcs(k), nn: p => nn(p, k), ct: c.iv.map(x => md(c.r + x)) };
   }
-  window.SoloFinder = { quick, parseChord, state: () => state, drawNeck, listen: () => ({ on: L.on, cur: L.cur, st: Object.assign({}, L.st) }), setListen, suggestions: (r, t, pc, major) => suggestions({ r, t, iv: CH[t] }, { pc, major }), roman: (r, t, pc, major) => roman({ r, t, iv: CH[t] }, { pc, major }), update };
+  window.SoloFinder = { scales: SC, keyPcs, keyLabel, keyOf: c => currentKey(c).k, quick, parseChord, state: () => state, drawNeck, listen: () => ({ on: L.on, cur: L.cur, st: Object.assign({}, L.st) }), setListen, suggestions: (r, t, pc, major) => suggestions({ r, t, iv: CH[t] }, { pc, major }), roman: (r, t, pc, major) => roman({ r, t, iv: CH[t] }, { pc, major }), update };
 })();
 
 // ---- „Was passt“ im Looper: oben in der Looper-Karte über die volle Breite (zwischen Titel und Loop-Länge) ----
@@ -20583,16 +20569,18 @@ window.Singen = Singen;
     strikeVoice(kind, m, t, padBus(), step % (res / 4) === 0 ? 1 : 0.72, arp.i % 3, 3);
   }
   // ---- Ablauf am Taktgeber ----
+  let only = null;         // v172: Jam-Training – nur diese Plätze der Folge in Schleife, z. B. [1, 2] (null = ganze Folge)
   let run = null;          // { pending, beat, idx, pass, unlisten, ownDrums, events: [{t, idx, beat}] }
   function chordAtIdx(i) { return st.seq[((i % st.seq.length) + st.seq.length) % st.seq.length]; }
   function onStep(step, t, sd) {
     if (!run) return;
     const res = Rhythm.res(), per = res / 4;
     if (step % per !== 0) { if (!run.pending) arpStep(step, t, sd); return; }
-    if (run.pending) { if (step !== 0) return; run.pending = false; run.beat = 0; run.idx = 0; run.inChord = 0; run.pass = 0; change(t); arpStep(step, t, sd); return; }
+    if (run.pending) { if (step !== 0) return; run.pending = false; run.beat = 0; run.idx = only && only[0] < st.seq.length ? only[0] : 0; run.inChord = 0; run.pass = 0; change(t); arpStep(step, t, sd); return; }
     run.inChord++;
     if (run.inChord >= chordAtIdx(run.idx).beats) {
-      run.inChord = 0; run.idx++;
+      run.inChord = 0;
+      if (only && only.every(i => i < st.seq.length)) { const k = only.indexOf(run.idx); if (k === only.length - 1) run.pass++; run.idx = only[k < 0 ? 0 : (k + 1) % only.length]; } else run.idx++;
       if (run.idx >= st.seq.length) { run.idx = 0; run.pass++; trainerStep(); }
       change(t);
     }
@@ -20796,6 +20784,7 @@ window.Singen = Singen;
       return { tracks: [], track: -2, segs, L: a * 1000, pos: n ? n.pos : null, downs, sr: 1000 * (parseFloat((document.getElementById('bpm') || {}).value) || 120) / 60, beats: [0, 1000], key: { pc: st.key.pc, major: st.key.major }, playing: true, jam: true };
     },
     nowChord: () => { const n = now(); if (!n) return null; const c = st.seq[n.idx]; return c ? { name: SHARP[c.r].replace('♯', '#') + c.t } : null; },
+    only: a => { only = Array.isArray(a) && a.length ? a.slice() : null; },
     start, stop, parse, state: () => st, setSeq: (text) => { const r = parse(text); st.seq = r.seq; save(); paintSeq(); return r; },
     // Tonart und Vorlage setzen (Tagesübung): presetIdx aus der Dur- bzw. Moll-Liste
     load: (key, presetIdx) => { if (run) stop(); st.key = { pc: md(key.pc), major: !!key.major }; const list = st.key.major ? PRE.maj : PRE.min; const p = list[Math.max(0, Math.min(list.length - 1, presetIdx | 0))]; st.seq = fromPreset(st.key, p[1]); selIdx = -1; save(); paintSeq(); return p[0]; },
@@ -23756,6 +23745,21 @@ function mdNormalize(chs, sr, target, ceilDb, opts, prog) {
     document.head.appendChild(l);
   }
   document.addEventListener('tabchange', e => { if (e.detail === 'singlernen') msLoad(); });
+  // v172: Jam-Training (Jammen) – Code und Stil erst beim ersten Öffnen laden (jamtraining.js)
+  let jtL = false;
+  function jtLoad() {
+    if (window.JamTraining) { JamTraining.open(); return; }
+    if (jtL) return; jtL = true;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'jamtraining.css';
+    l.onload = l.onerror = () => {
+      const sc = document.createElement('script'); sc.src = 'jamtraining.js';
+      sc.onload = () => { if (window.AppNav && AppNav.current() === 'jamtraining') JamTraining.open(); };
+      sc.onerror = () => { jtL = false; sc.remove(); const r = $('jtRoot'); if (r) r.innerHTML = '<p class="pattern-desc">' + TT('Das Jam-Training konnte nicht geladen werden – bitte einmal mit Internet öffnen.') + '</p>'; };
+      document.head.appendChild(sc);
+    };
+    document.head.appendChild(l);
+  }
+  document.addEventListener('tabchange', e => { if (e.detail === 'jamtraining') jtLoad(); });
   // v167: „Songtext schreiben“ ist jetzt Teil von Song & Gesang › Songwriting (songwriting.js lädt songtext.js)
   function tile(T0, lastT) {
     const g = prog(T0.t);
@@ -26754,13 +26758,13 @@ PcKurs.K.push({ t: 'Kapitel 15 – Drop D und tiefere Stimmungen', s: [
   // Panels/IDs bleiben gleich (panel-…, Chips tragen die alten Knopf-IDs tab-…), Ereignis „tabchange“ wie bisher.
   const $ = id => document.getElementById(id);
   // frühere Reiter (Begleitung, Song, Log) liegen jetzt im Griffbrett
-  const OLD = { begleitung: 'griffbrett', song: 'griffbrett', log: 'griffbrett', anleitung: 'hilfe', powerchords: 'power', backing: 'jam', improvisation: 'solo', songwriting: 'lied', mitsingen: 'singen', training: 'ueben', technik: 'griffbrett', 'hoer-training': 'hoer', spickzettel: 'spick', 'übezeit': 'uebezeit', 'tonleiter-trainer': 'tonleiter', 'mitsingen-lernen': 'singlernen', songtext: 'lied', 'songtext-schreiben': 'lied' };
+  const OLD = { begleitung: 'griffbrett', song: 'griffbrett', log: 'griffbrett', anleitung: 'hilfe', powerchords: 'power', backing: 'jam', improvisation: 'solo', songwriting: 'lied', mitsingen: 'singen', training: 'ueben', technik: 'griffbrett', 'hoer-training': 'hoer', spickzettel: 'spick', 'übezeit': 'uebezeit', 'tonleiter-trainer': 'tonleiter', 'jam-training': 'jamtraining', 'mitsingen-lernen': 'singlernen', songtext: 'lied', 'songtext-schreiben': 'lied' };
   // v167: „Songtext schreiben“ liegt jetzt in Songwriting › Bereich (alte Routen, gemerkte Reiter, Hilfe-Links landen dort)
   const SWA = { songtext: 'wf', 'songtext-schreiben': 'wf' };
-  const AREA = { looper: 'looper', lernen: 'lernen', power: 'lernen', caged: 'lernen', quinten: 'lernen', griffbrett: 'lernen', ueben: 'lernen', hoer: 'lernen', spick: 'lernen', uebezeit: 'lernen', tonleiter: 'lernen', songbook: 'lernen', singlernen: 'lernen', jam: 'jammen', solo: 'jammen', lied: 'gesang', singen: 'gesang', rig: 'rig' };
+  const AREA = { looper: 'looper', lernen: 'lernen', power: 'lernen', caged: 'lernen', quinten: 'lernen', griffbrett: 'lernen', ueben: 'lernen', hoer: 'lernen', spick: 'lernen', uebezeit: 'lernen', tonleiter: 'lernen', songbook: 'lernen', singlernen: 'lernen', jam: 'jammen', solo: 'jammen', jamtraining: 'jammen', lied: 'gesang', singen: 'gesang', rig: 'rig' };
   const FIRST = { looper: 'looper', lernen: 'lernen', jammen: 'jam', gesang: 'lied', rig: 'rig' };
   // Anleitung passend zum Bereich/Unterpunkt
-  const HELP = { looper: 'aufnehmen', lernen: 'bereiche', power: 'powerchord-kurs', caged: 'caged', quinten: 'quinten', griffbrett: 'technik', ueben: 'training', hoer: 'hoer-training', spick: 'spickzettel', uebezeit: 'uebezeit', tonleiter: 'tonleiter-trainer', songbook: 'songbook', singlernen: 'mitsingen-lernen', jam: 'backing', solo: 'improvisation', lied: 'songwriting', singen: 'mitsingen', rig: 'rig' };
+  const HELP = { looper: 'aufnehmen', lernen: 'bereiche', power: 'powerchord-kurs', caged: 'caged', quinten: 'quinten', griffbrett: 'technik', ueben: 'training', hoer: 'hoer-training', spick: 'spickzettel', uebezeit: 'uebezeit', tonleiter: 'tonleiter-trainer', songbook: 'songbook', singlernen: 'mitsingen-lernen', jam: 'backing', solo: 'improvisation', jamtraining: 'jam-training', lied: 'songwriting', singen: 'mitsingen', rig: 'rig' };
   const areaBtns = document.querySelectorAll('.tabs [data-area]'), chips = document.querySelectorAll('#subNav [data-tab]'), sub = $('subNav'), help = $('tab-hilfe');
   const PANELS = ['looper', 'hilfe', 'rig'].concat([...chips].map(c => c.dataset.tab));
   let last = {}; try { last = JSON.parse(localStorage.getItem('3nps-tab-last') || '{}') || {}; } catch (e) {}
