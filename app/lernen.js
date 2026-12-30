@@ -207,8 +207,9 @@
   }
   function start() { if (R) return; R = { p: plan(), i: 0 }; R.iv = setInterval(tick, 250); step(0); }
   function stopRun() { if (!R) return; clearInterval(R.iv); R = null; const b = $('lnRun'); if (b) b.remove(); if (!panel.hidden) today0(); }
+  function mark() { const d = today(); if (L.last !== d) { L.serie = L.last === yesterday() ? (L.serie || 0) + 1 : 1; L.last = d; lsave(); } }   // v173: auch „Dein Training heute“ zählt für die Serie
   function finish() {
-    const d = today(); if (L.last !== d) { L.serie = L.last === yesterday() ? (L.serie || 0) + 1 : 1; L.last = d; lsave(); }
+    mark();
     clearInterval(R.iv); R.iv = null; if (window.Quinten) { Quinten.playNote(84); setTimeout(() => Quinten.playNote(88), 180); }
     const b = runBar(); b.innerHTML = '<span class="ln-rs"><small>' + TT('Heute üben') + '</small><b>' + TT('Geschafft!') + ' ' + TT('Serie') + ': ' + serie() + ' ' + TT(serie() === 1 ? 'Tag' : 'Tage') + '</b></span><button class="toggle-btn" data-run="stop">✕</button>';
     setTimeout(() => { if (R && !R.iv) stopRun(); }, 5000);
@@ -216,7 +217,7 @@
   function today0() {
     const p = plan(), sr = serie(), w = L.where && NAME[L.where.t] ? L.where : null;
     $('lnToday').innerHTML = '<span class="ln-tt"><b>' + TT('Heute üben') + ' · 10 Min</b><span class="caption">' + p.map(x => x.min + ' Min ' + x.n).join(' · ') + '</span></span>' +
-      '<span class="ln-acts"><button class="toggle-btn active" id="lnGo">' + TT('▶ Los') + '</button>' +
+      '<span class="ln-acts"><button class="toggle-btn active" id="lnGo">' + TT('▶ Los') + '</button><button class="toggle-btn" id="lnJam">' + TT('▶ Jam-Training (10 Min)') + '</button>' +
       (w ? '<button class="toggle-btn" id="lnResume">' + TT('↩ Weiter:') + ' ' + TT(NAME[w.t]) + (whereDetail() ? ' · ' + whereDetail() : '') + '</button>' : '') + '</span>' +
       '<span class="ln-serie">' + TT('Serie') + ': ' + sr + ' ' + TT(sr === 1 ? 'Tag' : 'Tage') + (L.last === today() ? ' ✓' : '') + '</span>';
   }
@@ -229,9 +230,10 @@
   panel.addEventListener('click', e => {
     const t = e.target.closest('.ln-tile'); if (t && window.AppNav) { AppNav.show(t.dataset.t); return; }
     if (e.target.closest('#lnGo')) { start(); return; }
+    if (e.target.closest('#lnJam')) { window.__jtWant = { today: 1 }; AppNav.show('jamtraining'); return; }
     if (e.target.closest('#lnResume')) resume();
   });
   document.addEventListener('tabchange', e => { if (e.detail === 'lernen') build(); });
   if (!panel.hidden) build();
-  window.Lernen = { build, prog, plan, start, stop: stopRun, _shift: s => { if (R && R.end) R.end -= s * 1000; }, step: i => step(i), run: () => R && { i: R.i, left: R.left, pause: !!R.pause, n: R.p.length }, where: () => L.where && Object.assign({}, L.where), resume, serie, _L: () => JSON.parse(JSON.stringify(L)) };
+  window.Lernen = { mark, build, prog, plan, start, stop: stopRun, _shift: s => { if (R && R.end) R.end -= s * 1000; }, step: i => step(i), run: () => R && { i: R.i, left: R.left, pause: !!R.pause, n: R.p.length }, where: () => L.where && Object.assign({}, L.where), resume, serie, _L: () => JSON.parse(JSON.stringify(L)) };
 })();
