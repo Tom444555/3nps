@@ -1857,3 +1857,10 @@ Gut zu wissen
    - Vier Stufen: Kennenlernen, Zielton treffen, Frei spielen, Auswendig. „Geschafft“ macht erst schneller, dann kommt die nächste Stufe.
    - Akkord unter „Akkordfolge“ antippen: nur dieser Wechsel läuft in Schleife (Backing Track).
    - Das geänderte Tempo gilt beim Backing Track nur auf dieser Seite. Die Seite zählt selbst keine Übezeit.
+
+156. Jam-Training: fünf Übungen und „Dein Training heute“ (v173)
+   - „Dein Training heute“: fünf Übungen à 2 Minuten. „Zu schwer“ kommt heute leichter und morgen wieder, „Geschafft“ in wachsenden Abständen.
+     Start auch unter „Lernen“ › „Heute üben“ › „Jam-Training (10 Min)“; zählt für die Serie.
+   - Übungen: „Zielton“, „Lagen verbinden“, „Licks“, „Nach Gehör“, „Griffwechsel“ – je vier Stufen, gleicher Countdown.
+   - „Rhythmus“: gleichmäßig, lange Töne oder mit Pausen. Die Leiste unter dem Griffbrett zeigt Längen und Pausen.
+   - „Mithören“: prüft den Zielton beim Wechsel (früh / genau / spät) und die Trefferquote. Nur mit Kopfhörer oder Interface sinnvoll.

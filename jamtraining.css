@@ -49,3 +49,19 @@
   .jt-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .jt-big { grid-column: 1 / -1; grid-row: 1; min-width: 0; }
   #jtStuS .toggle-btn { flex: 1 1 40%; } .jt-tab thead th span { display: none; } .jt-act { gap: 8px; } .jt-act .jt-go { min-width: 112px; min-height: 48px !important; font-size: 1.05rem; } .jt-act .toggle-btn { padding: 0 10px; }
 }
+/* v173: Übungen, Rhythmus-Leiste, Griffe, Treffer, Training heute */
+.jt-mc { display: flex; flex-direction: column; gap: 10px; }
+#jtModS .toggle-btn { flex: 1 1 120px; min-height: 48px; } 
+.jt-day { display: flex; align-items: center; gap: 12px; } .jt-dn { flex: 1; min-width: 0; display: flex; flex-direction: column; } .jt-dn b { font-size: 1.1rem; } .jt-dn small { color: var(--muted); font-size: .85rem; } .jt-day .toggle-btn { min-height: 48px; min-width: 48px; }
+.jt-dt { font: 800 1.7rem/1 var(--f-body); font-variant-numeric: tabular-nums; } .jt-day.up .jt-dt { color: #ffc23d; }
+#jtRoot.day #jtMode { display: none; }
+.jt-win { fill: rgba(53,201,124,.09); stroke: #35c97c; stroke-opacity: .55; stroke-width: 3; stroke-dasharray: 9 7; }
+.jt-rh { position: relative; height: 34px; margin: 8px 62px 0 0; border-radius: 8px; background: rgba(127,127,127,.16); } .jt-rh[hidden] { display: none; }
+.jt-rh i { position: absolute; top: 4px; bottom: 4px; box-sizing: border-box; border-radius: 6px; background: #f3ead3; color: #17120e; font: 800 .95rem/26px var(--f-body); text-align: center; border: 2px solid #ffc23d; line-height: 22px; } .jt-rh i.on { background: #ffc23d; border-color: #fff; } .jt-rh i.past { opacity: .3; }
+.jt-rh b { position: absolute; left: calc(100% + 4px); top: 4px; bottom: 4px; width: 54px; border-radius: 6px; background: #35c97c; color: #06210f; font: 800 .85rem/26px var(--f-body); text-align: center; }
+.jt-hit { min-height: 1.5em; margin: 8px 0 0; font: 700 1.1rem var(--f-body); color: var(--muted); } .jt-hit[hidden] { display: none; } .jt-hit.ok { color: #35c97c; } .jt-hit.no { color: #ff7b73; }
+.jt-grs { display: flex; gap: 18px; justify-content: center; } .jt-gr { flex: 0 1 440px; min-width: 0; text-align: center; } .jt-gr b { font-size: 1.5rem; } .jt-gr:not(.big) { opacity: .75; }
+#jtBoard .jt-gr svg { max-height: min(300px, 34vh); } .jt-n.keep circle { fill: #35c97c; } .jt-n.open circle { fill-opacity: .85; } .jt-mute { fill: #a9a49a; font: 700 18px var(--f-body); text-anchor: middle; } .jt-fw.nut { stroke-width: 8; }
+.jt-big > span b { white-space: nowrap; }
+#jtRoot[data-m="griffe"] :is(#jtVor, [data-r="Tonleiter"], [data-r="Zielton"], [data-r="Notenwert"], [data-r="Rhythmus"], [data-r="Weg zum Zielton"]), #jtRoot:not([data-m="licks"]) [data-r="Lick"], #jtRoot[data-m="licks"] [data-r="Weg zum Zielton"], #jtRoot[data-m="ohr"] :is([data-r="Rhythmus"], [data-r="Weg zum Zielton"]) { display: none; }
+@media (max-width: 700px) { .jt-tip { min-height: 2.8em; line-height: 1.4; font-size: .92rem; } .jt-grs { gap: 8px; } .jt-gr b { font-size: 1.15rem; } #jtModS .toggle-btn { flex: 1 1 30%; padding: 0 6px; min-height: 44px; } .jt-rh { margin-right: 58px; } }
