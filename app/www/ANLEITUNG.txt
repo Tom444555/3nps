@@ -1867,6 +1867,7 @@ Gut zu wissen
    - Im Looper Musik auf Spur 1 laden, Solo auf Spur 2 aufnehmen, dann „Jammen“ › „Solo-Check“ › „Auswerten“.
    - Grün passt, Gelb zu früh/zu spät, Rot reibt, blauer Rahmen = Vorschlag. Ton antippen: Grund und Alternativen auf dem Griffbrett.
    - „So hast du gespielt“ / „So klingt es besser“ im direkten Wechsel, „Nur diese Stelle“ in Schleife, 70 / 85 / 100 %.
+   - Bewertet wird immer nur Spur 2, gemessen an Akkorden, Tonart und Schlägen von Spur 1 (fest seit v176).
    - „Das war gewollt“ nimmt einen Ton aus der Wertung. „Zeit bewerten“: locker, normal, streng.
    - Seit v175 auf verzerrten, singenden Ton abgestimmt (Bendings, Vibrato, gebundene Töne). Ein ganzer Mix auf der Solo-Spur wird abgelehnt.
    - Solo direkt aufnehmen: Als Datei geladen kann es um Schläge versetzt liegen.
