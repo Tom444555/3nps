@@ -315,9 +315,7 @@ Sprache
    - Licks: 16 Licks (Pentatonik, Blues, Dur-Pentatonik, Dorisch, Mixolydisch, Äolisch, Harmonisch Moll,
      Arpeggios) als Tabulatur und im Griffbild, in jede Tonart versetzt, abspielbar (auch halbes Tempo).
      „Eigenen Lick aufnehmen“: Töne ins Griffbild tippen, benennen, speichern – er wird ebenfalls versetzt.
-   - Solo-Auswertung: Akkorde auf einer Spur, Solo auf einer anderen einspielen, dann „Auswerten“: Töne,
-     Anteil Akkordtöne/Reibung, Phrasenenden auf Akkordton, Zieltöne bei den Wechseln, Timing (früh/spät in ms,
-     Anteil innerhalb ±20 ms) und Tonumfang – mit Verlauf und Tipps.
+   - Solo-Auswertung: seit v174 „Jammen“ › „Solo-Check“ (Abschnitt 157).
 
 27. „Was passt“ im Looper
    - Läuft ein Loop mit erkannten Akkorden, erscheint oben in der Looper-Karte (zwischen „Looper“ und der
@@ -1864,3 +1862,11 @@ Gut zu wissen
    - Übungen: „Zielton“, „Lagen verbinden“, „Licks“, „Nach Gehör“, „Griffwechsel“ – je vier Stufen, gleicher Countdown.
    - „Rhythmus“: gleichmäßig, lange Töne oder mit Pausen. Die Leiste unter dem Griffbrett zeigt Längen und Pausen.
    - „Mithören“: prüft den Zielton beim Wechsel (früh / genau / spät) und die Trefferquote. Nur mit Kopfhörer oder Interface sinnvoll.
+
+157. Solo-Check: dein Solo auswerten (v174)
+   - Im Looper Musik auf Spur 1 laden, Solo auf Spur 2 aufnehmen, dann „Jammen“ › „Solo-Check“ › „Auswerten“.
+   - Grün passt, Gelb zu früh/zu spät, Rot reibt, blauer Rahmen = Vorschlag. Ton antippen: Grund und Alternativen auf dem Griffbrett.
+   - „So hast du gespielt“ / „So klingt es besser“ im direkten Wechsel, „Nur diese Stelle“ in Schleife, 70 / 85 / 100 %.
+   - „Das war gewollt“ nimmt einen Ton aus der Wertung. „Zeit bewerten“: locker, normal, streng.
+   - Solo direkt aufnehmen: Als Datei geladen kann es um Schläge versetzt liegen.
+   - Nur einzelne Töne, nur Gitarre auf Spur 2 (Kopfhörer oder Interface). Die Akkorde im Looper müssen stimmen.

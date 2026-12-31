@@ -469,7 +469,8 @@ window.JamTraining = (() => {
     let lp = null; try { lp = Looper.chordInfo(SoloFinder.state().track); } catch (e) {}
     if (lp && lp.playing && lp.segs) { if (S.q !== 'loop') setQ('loop'); } else if (Jam.active()) setQ('jam'); else if (S.q === 'loop' && !loopCi()) { S.q = 'jam'; pct = 100; } else if (S.q === 'jam' && !jamCi() && loopCi()) setQ('loop');
     if (S.q === 'loop') pct = Math.round(Looper.practice() * 100);
-    if (w && w.v) { S.m = 'ziel'; S.v = w.v; S.f = w.f; save(); }
+    if (w && w.q === 'loop' && loopCi() && S.q !== 'loop') setQ('loop');
+    if (w && w.v) { S.m = w.m || 'ziel'; S.v = w.v; S.f = w.f; save(); }
     refresh(true); kick(); if (w && w.today && !Y) dayStart();
   }
   function close() { if (!built) return; if (raf) cancelAnimationFrame(raf); raf = 0; lkT.forEach(clearTimeout); mic(false); if (Y) dayEnd(false); if (only != null) setOnly(null); tempoBack(); msg(''); sigM = ''; }

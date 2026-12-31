@@ -21,7 +21,7 @@ async def main():
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(900)
         tabs = await pg.evaluate("[document.getElementById('tab-looper')].concat([...document.querySelectorAll('#subNav [data-tab]')]).map(t => t.textContent)")  # v136: Unterpunkte der neuen Navigation
-        check('Reiter in heutiger Reihenfolge', tabs == ['Looper', 'Übersicht', 'Powerchords-Kurs', 'CAGED', 'Quintenzirkel', 'Technik', 'Training', 'Hör-Training', 'Spickzettel', 'Backing Track', 'Improvisation', 'Songwriting', 'Mitsingen'], tabs)
+        check('Reiter in heutiger Reihenfolge', tabs == ['Looper', 'Übersicht', 'Powerchords-Kurs', 'CAGED', 'Quintenzirkel', 'Technik', 'Training', 'Hör-Training', 'Spickzettel', 'Songbook', 'Mitsingen lernen', 'Übezeit', 'Tonleiter-Trainer', 'Backing Track', 'Improvisation', 'Jam-Training', 'Solo-Check', 'Songwriting', 'Mitsingen'], tabs)
         await open_tab(pg, 'ueben'); await pg.wait_for_timeout(300)
         # Tagesübung
         n = await pg.evaluate("document.querySelectorAll('.ub-block').length"); k1 = await pg.inner_text('#ubDayKey')
@@ -85,41 +85,12 @@ async def main():
         await open_tab(pg, 'ueben'); await pg.click('#ubNav [data-s="lick"]'); await pg.select_option('#ubLickSel', await pg.evaluate("Ueben.own()[0].id"))
         await pg.click('#ubDel'); await pg.wait_for_timeout(100)
         check('Eigenen Lick löschen', await pg.evaluate("Ueben.own().length") == 0)
-        # Solo-Auswertung
-        # automatischen Abgleich aus, damit der eingebaute Versatz von +20 ms erhalten bleibt
-        await pg.evaluate("localStorage.setItem('3nps-autoalign', '0')"); await pg.reload(); await pg.wait_for_timeout(900)
-        await pg.click('#tab-looper'); await pg.select_option('#loopCountIn', '0')
-        await load(pg, 0, T + 'chords/c_pop_strum.wav')
-        for _ in range(60):
-            await pg.wait_for_timeout(250)
-            if await pg.evaluate("!!Looper._chords(0)"): break
-        # Solo direkt als Aufnahme in Spur 2 legen (beim Datei-Import passt der Looper Länge/Tempo an)
-        import numpy as np, json
-        sr = await pg.evaluate("audioCtx.sampleRate"); y = np.zeros(int(10.0 * sr)); E = 0.3125
-        for m, t0, d in [(64,0,1),(67,E,1),(69,2*E,1),(67,3*E,1),(72,4*E,2),(71,2.5,1),(74,2.5+E,1),(66,2.5+2*E,1),(67,2.5+3*E,2),(65,5.0,1),(64,5+E,1),(62,5+2*E,1.0),(69,6.25,1),(72,6.25+E,1.6),(69,7.5,1),(65,7.5+E,1),(67,7.5+2*E,1),(70,7.5+3*E,1),(69,7.5+4*E,2.5)]:
-            f = 440 * 2 ** ((m - 69) / 12); nn = int(d * E * sr * 0.95); tt = np.arange(nn) / sr
-            x = sum(np.sin(2*np.pi*f*k*tt + k) / k**1.2 for k in range(1, 9)) * np.exp(-tt*2.0) * 0.22 * np.minimum(1, tt/0.002); x[-200:] *= np.linspace(1, 0, 200)
-            i0 = int((t0 + 0.020) * sr); y[i0:i0+nn] += x[:len(y)-i0]
-        y = y / np.abs(y).max() * 0.7
-        ok = await pg.evaluate("a => Looper._setTrack(1, Float32Array.from(a))", [round(float(v), 5) for v in y])
-        check('Solo in Spur 2 gelegt', ok)
-        await open_tab(pg, 'ueben'); await pg.click('#ubNav [data-s="solo"]'); await pg.select_option('#ubSoloTr', '1')
-        await pg.click('#ubAnalyse')
-        for _ in range(80):
-            await pg.wait_for_timeout(250)
-            if await pg.evaluate("!!window.__soloRes && !document.getElementById('ubAnalyse').disabled"): break
-        r = await pg.evaluate("(() => { const r = window.__soloRes; return r ? { N: r.N, ct: Math.round(r.ct * 100), out: Math.round(r.out * 100), pe: r.phrases, peOk: Math.round(r.phraseOk * 100), tg: r.targets + '/' + r.targetHit, tm: r.timing.median, sp: r.timing.spread, n: r.timing.n } : null; })()")
-        check('Solo: 19 Töne erkannt', r and 18 <= r['N'] <= 20, r)
-        check('Solo: Akkordtöne ≈ 68 %, Reibung ≈ 11 %', r and 60 <= r['ct'] <= 75 and 5 <= r['out'] <= 16, r)
-        check('Solo: 5 Phrasen, 80 % auf Akkordton', r and r['pe'] == 5 and r['peOk'] == 80, r)
-        check('Solo: Zieltöne 2 von 3', r and r['tg'] == '3/2', r)
-        check('Solo: Timing ≈ +20 ms (hinterher), geringe Streuung', r and 12 <= r['tm'] <= 28 and r['sp'] <= 10, r)
-        print(await pg.evaluate("window.__soloRes.notes.map(q => q.m + '@' + q.on.toFixed(4)).join(' ')"))
-        print(await pg.evaluate("Looper.soloData(0).beats.slice(0,8).map(x => (x/Looper.soloData(0).sr).toFixed(4)).join(' ')"))
-        tips = await pg.inner_text('#ubTips')
-        check('Tipps erscheinen', len(tips) > 20, tips[:100])
-        await pg.screenshot(path=O + 'v25_solo.png', full_page=True)
+        # v174: Solo-Auswertung → Solo-Check (eigener Test v174solocheck.py)
+        await open_tab(pg, 'ueben'); await pg.click('#ubNav [data-s="solo"]'); await pg.click('#ubSoloOpen'); await pg.wait_for_timeout(300)
+        check('Training führt zum Solo-Check', await pg.evaluate("AppNav.current()") == 'solocheck')
+        await pg.screenshot(path=O + 'v25_solo.png')
         await pg.set_viewport_size({'width': 390, 'height': 844}); await pg.wait_for_timeout(300)
+        await pg.evaluate("AppNav.show('ueben')"); await pg.wait_for_timeout(200)
         for s in ['tag', 'ohr', 'lick', 'solo']:
             await pg.click(f'#ubNav [data-s="{s}"]'); await pg.wait_for_timeout(150)
         check('Schmal: kein seitliches Scrollen', await pg.evaluate("document.documentElement.scrollWidth") <= 390)

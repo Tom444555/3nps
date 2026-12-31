@@ -35,7 +35,6 @@
     panel.querySelectorAll('.ub-sec').forEach(d => { d.hidden = d.dataset.s !== s; });
     if (s === 'tag') renderDay();
     if (s === 'lick') renderLick();
-    if (s === 'solo') soloHint();
   }
   $('ubNav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showSec(b.dataset.s); });
 
@@ -286,128 +285,9 @@
   });
   $('ubDel').addEventListener('click', () => { const c = current(); if (!c || !c.l.own) return; own = own.filter(o => o.id !== c.l.id); pset('3nps-licks', own); lickId = null; renderLick(); });
 
-  // ================= Solo-Auswertung =================
-  function soloHint() {
-    const t = $('ubSoloHint');
-    if (typeof Looper === 'undefined' || !Looper.soloData) return;
-    const s = Looper.soloData(+$('ubSoloTr').value);
-    t.textContent = s ? 'Bereit: ' + ($('ubSoloTr').selectedOptions[0].text) + ' (' + (s.L / s.sr).toFixed(1) + ' s). Tippe auf „Auswerten“.' : 'Nimm im Looper Akkorde auf einer Spur auf (oder lade einen Loop) und spiel dein Solo auf einer anderen Spur ein. Dann hier auswerten.';
-  }
-  $('ubSoloTr').addEventListener('change', soloHint);
-  let busy = false;
-  async function analyse() {
-    if (busy) return;
-    const si = +$('ubSoloTr').value, S = Looper.soloData(si);
-    if (!S) { soloHint(); $('ubSoloHint').textContent = 'Auf dieser Spur ist noch nichts aufgenommen.'; return; }
-    let ciIdx = $('ubChordTr').value === 'auto' ? null : +$('ubChordTr').value;
-    if (ciIdx == null) { const ci = Looper.chordInfo(null); ciIdx = ci && ci.track >= 0 && ci.track !== si ? ci.track : [0, 1, 2].find(i => i !== si && (Looper.chordInfo(i) || {}).track === i); }
-    const CI = ciIdx != null ? Looper.chordInfo(ciIdx) : null;
-    if (!CI || CI.track !== ciIdx || !CI.segs) { $('ubSoloHint').textContent = 'Keine Spur mit erkannten Akkorden gefunden – lade oder nimm erst die Begleitung auf.'; return; }
-    busy = true; $('ubAnalyse').disabled = true; $('ubSoloRes').hidden = true;
-    const sr = S.sr, n = S.L, x = new Float32Array(n);
-    for (let i = 0; i < n; i++) x[i] = S.r === S.l ? S.l[i] : (S.l[i] + S.r[i]) * 0.5;
-    const hop = Math.round(sr * 0.01), win = sr > 30000 ? 2048 : 1024, frames = Math.max(0, Math.floor((n - win) / hop));
-    const pm = new Int16Array(frames).fill(-1);
-    for (let f0 = 0; f0 < frames; f0 += 120) {
-      for (let f = f0; f < Math.min(frames, f0 + 120); f++) {
-        const r = Pitch.detect(x.subarray(f * hop, f * hop + win), sr, { gate: 0.01, fmin: 75 });
-        if (r && r.conf > 0.8 && r.midi >= 38 && r.midi <= 92) pm[f] = r.midi;
-      }
-      $('ubSoloHint').textContent = 'Werte aus … ' + Math.round(Math.min(1, (f0 + 120) / frames) * 100) + ' %';
-      await new Promise(r => setTimeout(r, 0));
-    }
-    // Lautstärke in 1-ms-Schritten für genaue Anschläge
-    const spm = sr / 1000, ne = Math.floor(n / spm) - 1, le = new Float32Array(ne);   // genau 1 ms je Wert (auch bei 44,1 kHz)
-    for (let i = 0; i < ne; i++) { const a = Math.round(i * spm), b = Math.round((i + 1) * spm); let s = 0; for (let j = a; j < b; j++) { const v = x[j]; s += v * v; } le[i] = 10 * Math.log10(s / (b - a) + 1e-10); }
-    // Töne: gleiche Tonhöhe über mindestens 4 Messungen (Lücken bis 2 erlaubt)
-    const notes = [];
-    for (let f = 0; f < frames;) {
-      if (pm[f] < 0) { f++; continue; }
-      const m = pm[f]; let e = f, gap = 0;
-      for (let g = f + 1; g < frames; g++) { if (pm[g] === m) { e = g; gap = 0; } else if (++gap > 2) break; }
-      if (e - f + 1 >= 4) {
-        const t0 = (f * hop + win * 0.5) / sr;
-        // Anschlag: stärkster Energieanstieg kurz vor der Tonhöhe
-        let best = -1, bi = -1; const a = Math.max(5, Math.round((t0 - 0.06) * 1000)), b = Math.min(ne - 1, Math.round((t0 + 0.02) * 1000));
-        for (let i = a; i <= b; i++) { const d = le[i] - le[i - 5]; if (d > best) { best = d; bi = i; } }
-        const on = best > 6 ? (bi - 3) / 1000 : (f * hop) / sr;
-        notes.push({ m, on, end: (e * hop + win * 0.5) / sr, attack: best > 6 });
-      }
-      f = e + 1;
-    }
-    const key = CI.key || boardKey(), kp = (key.major ? [0, 2, 4, 5, 7, 9, 11] : [0, 2, 3, 5, 7, 8, 10]).map(v => md(key.pc + v));
-    const chordAt = t => { const f = ((Math.round(t * sr) % CI.L) + CI.L) % CI.L; const s = CI.segs.find(q => f >= q.a && f < q.e); return s ? s.name : null; };
-    const parse = nm => { const mm = /^([A-G]#?)(.*)$/.exec(nm || ''); if (!mm) return null; const r = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'].indexOf(mm[1]); const iv = CH[mm[2]] || CH['']; return { r, iv, pcs: iv.map(v => md(r + v)) }; };
-    const cat = (m, t) => { const c = parse(chordAt(t + 0.03)), p = md(m); if (c && p === c.r) return 'root'; if (c && c.pcs.includes(p)) return 'ct'; return kp.includes(p) ? 'sc' : 'out'; };
-    notes.forEach((q, i) => { q.cat = cat(q.m, q.on); const nx = notes[i + 1]; q.phraseEnd = !nx || nx.on - q.end > 0.25; });
-    // Zieltöne beim Akkordwechsel
-    let tHit = 0, tN = 0;
-    const reps = Math.ceil(n / CI.L);
-    for (let r = 0; r < reps; r++) CI.segs.forEach((s, i) => {
-      if (i === 0 && r === 0) return;
-      const tc = (r * CI.L + s.a) / sr; if (tc >= n / sr) return;
-      const q = notes.find(z => z.on >= tc - 0.12 && z.on <= tc + 0.25); if (!q) return;
-      const c = parse(s.name); if (!c) return;
-      tN++; if (c.pcs.includes(md(q.m))) tHit++;
-    });
-    // Timing gegen das Raster der Spur
-    // Raster aus den Schlägen der Begleitung (Akkord-Spur), über die Länge des Solos wiederholt
-    const CB = Looper.soloData(ciIdx) || S, sub = +$('ubGrid').value, B = CB.beats.slice().sort((a, b) => a - b), grid = [];
-    for (let rp = -1; rp <= Math.ceil(n / CB.L); rp++) {
-      for (let i = 0; i + 1 < B.length; i++) for (let k = 0; k < sub; k++) grid.push((rp * CB.L + B[i] + (B[i + 1] - B[i]) * k / sub) / sr);
-      if (B.length) grid.push((rp * CB.L + B[B.length - 1]) / sr);
-    }
-    const devs = notes.filter(q => q.attack).map(q => { let best = 1e9; grid.forEach(g => { const d = (q.on - g) * 1000; if (Math.abs(d) < Math.abs(best)) best = d; }); return best; }).filter(d => Math.abs(d) < 200);
-    const med = a => { if (!a.length) return 0; const s = a.slice().sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
-    const mdv = med(devs), spread = med(devs.map(d => Math.abs(d - mdv))), tight = devs.length ? devs.filter(d => Math.abs(d) <= 20).length / devs.length : 0;
-    const cnt = c => notes.filter(q => q.cat === c).length, N = notes.length;
-    const pe = notes.filter(q => q.phraseEnd), peOk = pe.filter(q => q.cat === 'root' || q.cat === 'ct').length;
-    const lo = N ? Math.min(...notes.map(q => q.m)) : 0, hi = N ? Math.max(...notes.map(q => q.m)) : 0;
-    const res = { N, ct: N ? (cnt('root') + cnt('ct')) / N : 0, sc: N ? cnt('sc') / N : 0, out: N ? cnt('out') / N : 0, phrases: pe.length, phraseOk: pe.length ? peOk / pe.length : 0,
-      targets: tN, targetHit: tHit, timing: { median: Math.round(mdv), spread: Math.round(spread), tight, n: devs.length }, range: [lo, hi], notes, key };
-    renderSolo(res, CI, S);
-    busy = false; $('ubAnalyse').disabled = false;
-    $('ubSoloHint').textContent = 'Ausgewertet: ' + $('ubSoloTr').selectedOptions[0].text + ' gegen die Akkorde von Spur ' + (ciIdx + 1) + ' in ' + keyLabel(key) + '.';
-    window.__soloRes = res;
-    return res;
-  }
-  const pct = v => Math.round(v * 100) + ' %';
-  function renderSolo(r, CI, S) {
-    const k = r.key, t = r.timing, mn = m => nn(m, k) + (Math.floor(m / 12) - 1);
-    const tile = (v, l, cls) => '<div class="ub-tile ' + (cls || '') + '"><b>' + v + '</b><span>' + l + '</span></div>';
-    $('ubTiles').innerHTML = tile(r.N, 'Töne') + tile(pct(r.ct), 'Akkordtöne', 'ct') + tile(pct(r.out), 'Reibung', 'out')
-      + tile(r.phrases ? pct(r.phraseOk) : '–', 'Phrasenenden auf Akkordton (' + r.phrases + ')', 'ct')
-      + tile(r.targets ? r.targetHit + '/' + r.targets : '–', 'Zieltöne beim Wechsel')
-      + tile(t.n ? (t.median > 0 ? '+' : '') + t.median + ' ms' : '–', t.n ? (Math.abs(t.median) <= 8 ? 'Timing: genau' : t.median < 0 ? 'Timing: eher vorgezogen' : 'Timing: eher hinterher') : 'Timing')
-      + tile(t.n ? pct(t.tight) : '–', 'Anschläge ±20 ms') + tile(r.N ? mn(r.range[0]) + '–' + mn(r.range[1]) : '–', 'Tonumfang');
-    // Verlauf: Akkorde oben, Töne nach Tonhöhe
-    const dur = S.L / S.sr, W = Math.max(700, dur * 60), H = 170, top = 26, lo0 = r.N ? Math.min(...r.notes.map(q => q.m)) : 55, hi0 = r.N ? Math.max(...r.notes.map(q => q.m)) : 70, pad = Math.max(3, (12 - (hi0 - lo0)) / 2), lo = lo0 - pad, hi = hi0 + pad;
-    const X = s => 10 + s / dur * (W - 20), Y = m => top + 10 + (hi - m) / (hi - lo) * (H - top - 22);
-    let h = '';
-    const reps = Math.ceil(S.L / CI.L);
-    for (let rp = 0; rp < reps; rp++) CI.segs.forEach(s => { const a = (rp * CI.L + s.a) / S.sr, e = Math.min(dur, (rp * CI.L + s.e) / S.sr); if (a >= dur) return; h += '<rect x="' + X(a) + '" y="2" width="' + Math.max(1, X(e) - X(a) - 2) + '" height="20" rx="4" class="tl-ch"/><text x="' + (X(a) + 5) + '" y="16" class="tl-cn">' + (s.name === '–' ? '' : s.name.replace('#', '♯')) + '</text>'; });
-    r.notes.forEach(q => { h += '<rect x="' + X(q.on) + '" y="' + (Y(q.m) - 3) + '" width="' + Math.max(3, X(q.end) - X(q.on)) + '" height="6" rx="3" class="tl-n ' + q.cat + '"/>'; if (q.phraseEnd) h += '<circle cx="' + X(q.end) + '" cy="' + Y(q.m) + '" r="6" class="tl-pe ' + q.cat + '"/>'; });
-    const svg = $('ubSoloTl'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.minWidth = Math.min(W, 1400) + 'px'; svg.innerHTML = h;
-    // Tipps
-    const tips = [];
-    if (!r.N) tips.push('Keine klaren Töne gefunden – war die Spur sehr leise oder stark verzerrt? Etwas mehr Pegel hilft.');
-    else {
-      if (r.phraseOk < 0.5 && r.phrases >= 3) tips.push('Nur ' + pct(r.phraseOk) + ' deiner Phrasen enden auf einem Akkordton. Plane das Ende: Grundton oder Terz des klingenden Akkords.');
-      else if (r.phrases >= 3) tips.push('Stark: ' + pct(r.phraseOk) + ' der Phrasen landen auf Akkordtönen – genau so klingt ein Solo „zu Hause“.');
-      if (r.targets >= 2 && r.targetHit / r.targets < 0.5) tips.push('Bei den Akkordwechseln triffst du ' + r.targetHit + ' von ' + r.targets + ' Zieltönen. Übe, auf der Eins des neuen Akkords seine Terz zu spielen (Improvisation → „Nächster Wechsel“).');
-      if (r.out > 0.2) tips.push(pct(r.out) + ' Reibungstöne – bewusst eingesetzt gut, sonst hilft die Pentatonik der Tonart als sicherer Rahmen.');
-      if (t.n >= 6) {
-        if (Math.abs(t.median) > 15) tips.push('Du spielst im Schnitt ' + Math.abs(t.median) + ' ms ' + (t.median < 0 ? 'vor' : 'hinter') + ' dem Schlag. ' + (t.median < 0 ? 'Entspann dich in den Groove, lass den Ton kommen.' : 'Leicht hinter dem Schlag kann lässig klingen – wenn gewollt, prima.'));
-        if (t.spread > 18) tips.push('Die Anschläge streuen um ±' + t.spread + ' ms. Übe dieselbe Phrase mit dem Tempo-Trainer im Backing Track langsamer.');
-        if (t.tight >= 0.7) tips.push(pct(t.tight) + ' deiner Anschläge sitzen auf ±20 ms – sehr sauberes Timing.');
-      }
-      if (r.range[1] - r.range[0] < 10 && r.N >= 8) tips.push('Dein Tonumfang ist eng (' + (r.range[1] - r.range[0]) + ' Halbtöne). Probier, eine Phrase eine Oktave höher zu wiederholen.');
-    }
-    $('ubTips').innerHTML = tips.map(x => '<li>' + x + '</li>').join('');
-    $('ubSoloRes').hidden = false;
-  }
-  $('ubAnalyse').addEventListener('click', () => { analyse().catch(e => { busy = false; $('ubAnalyse').disabled = false; $('ubSoloHint').textContent = 'Auswertung fehlgeschlagen: ' + e.message; }); });
+  // v174: Die Solo-Auswertung ist jetzt der „Solo-Check“ (solocheck.js); hier nur noch der Weg dorthin
+  $('ubSoloOpen').addEventListener('click', () => { if (window.AppNav) AppNav.show('solocheck'); });
 
   document.addEventListener('tabchange', e => { if (e.detail === 'ueben') showSec(sec); else if (rec) { /* Aufnahme bleibt bestehen */ } });
-  window.Ueben = { plan, renderDay, showSec, analyse, earNew, ear: () => ear, earScore: () => earScore, current, own: () => own, finishBlock };
+  window.Ueben = { plan, renderDay, showSec, earNew, ear: () => ear, earScore: () => earScore, current, own: () => own, finishBlock };
 })();

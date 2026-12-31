@@ -12,7 +12,7 @@
     { t: 'caged', ic: '◈', n: 'CAGED', d: '5 Griffformen über das ganze Griffbrett' },
     { t: 'quinten', ic: '◎', n: 'Quintenzirkel', d: 'Tonarten, Vorzeichen, verwandte Akkorde' },
     { t: 'griffbrett', ic: '▦', n: 'Technik', d: 'Griffbrett, 3nps-Muster, Begleitung, Übungslog' },
-    { t: 'ueben', ic: '⏱', n: 'Training', d: 'Tagesübung, Gehörbildung, Licks, Solo-Auswertung' },
+    { t: 'ueben', ic: '⏱', n: 'Training', d: 'Tagesübung, Gehörbildung, Licks, Solo-Check' },
     { t: 'hoer', ic: '👂', n: 'Hör-Training', d: 'Intervalle, Akkorde, Tonleitern mit Ampel' },
     { t: 'spick', ic: '📋', n: 'Spickzettel', d: 'Intervalle, Griffformen, Quintenzirkel, Akkordsymbole' },
     { t: 'songbook', ic: '📖', n: 'Songbook', d: 'Deine Stücke: Tonart, Tempo, Akkorde & Text – „▶ Laden“ stellt alles ein' },
@@ -123,6 +123,21 @@
     document.head.appendChild(l);
   }
   document.addEventListener('tabchange', e => { if (e.detail === 'jamtraining') jtLoad(); });
+  // v174: Solo-Check (Jammen) – Code und Stil erst beim ersten Öffnen laden (solocheck.js)
+  let scL = false;
+  function scLoad() {
+    if (window.SoloCheck) { SoloCheck.open(); return; }
+    if (scL) return; scL = true;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'solocheck.css';
+    l.onload = l.onerror = () => {
+      const sc = document.createElement('script'); sc.src = 'solocheck.js';
+      sc.onload = () => { if (window.AppNav && AppNav.current() === 'solocheck') SoloCheck.open(); };
+      sc.onerror = () => { scL = false; sc.remove(); const r = $('scRoot'); if (r) r.innerHTML = '<p class="pattern-desc">' + TT('Der Solo-Check konnte nicht geladen werden – bitte einmal mit Internet öffnen.') + '</p>'; };
+      document.head.appendChild(sc);
+    };
+    document.head.appendChild(l);
+  }
+  document.addEventListener('tabchange', e => { if (e.detail === 'solocheck') scLoad(); });
   // v167: „Songtext schreiben“ ist jetzt Teil von Song & Gesang › Songwriting (songwriting.js lädt songtext.js)
   function tile(T0, lastT) {
     const g = prog(T0.t);
@@ -141,7 +156,7 @@
   }
   // ---- „Weiter, wo du warst“: Stelle merken (nur zuhören, fremde Module bleiben unverändert) ----
   const SECN = { theorie: 'Theorie', schritte: 'Schritt für Schritt', brett: 'Griffbrett', folgen: 'Akkordfolgen', uebungen: 'Übungen', kurs: 'Kurs' };
-  const UBN = { tag: 'Tagesübung', ohr: 'Gehörbildung', lick: 'Licks', solo: 'Solo-Auswertung' };
+  const UBN = { tag: 'Tagesübung', ohr: 'Gehörbildung', lick: 'Licks', solo: 'Solo-Check' };
   const HMN = { iv: 'Intervalle', ch: 'Akkorde', sc: 'Tonleitern' };
   function whereDetail() {
     const w = L.where; if (!w) return '';

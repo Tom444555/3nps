@@ -165,6 +165,7 @@ pv = pv.replace("let start = 'griffbrett';", "let start = 'looper';")
 pv += '<style>' + rd(A + 'uebezeit-ansicht.css') + '</style>\n<script>\n' + rd(A + 'uebezeit-ansicht.js') + '\n</script>\n'   # Vorschau bleibt eine Datei
 pv += '<style>' + rd(A + 'tonleiter.css') + '</style>\n<script>\n' + rd(A + 'tonleiter.js') + '\n</script>\n'   # v158: Tonleiter-Trainer
 pv += '<style>' + rd(A + 'jamtraining.css') + '</style>\n<script>\n' + rd(A + 'jamtraining.js') + '\n</script>\n'   # v172: Jam-Training
+pv += '<style>' + rd(A + 'solocheck.css') + '</style>\n<script>\n' + rd(A + 'solocheck.js') + '\n</script>\n'   # v174: Solo-Check
 pv += '<style>' + rd(A + 'songbook.css') + '</style>\n<script>\n' + rd(A + 'songbook.js') + '\n</script>\n'   # v161: Songbook
 pv += '<style>' + rd(A + 'mitsingen.css') + '</style>\n<script>\n' + rd(A + 'mitsingen.js') + '\n</script>\n'   # v163: Mitsingen lernen
 pv += '<style>' + rd(A + 'textwerk.css') + '</style>\n<script>\n' + rd(A + 'textwerk.js') + '\n</script>\n'   # v164: Text-Werkstatt
@@ -223,6 +224,7 @@ shutil.copy(A + 'songwriting.js', A + 'www/songwriting.js'); shutil.copy(A + 'so
 shutil.copy(A + 'songtext-beispiel.js', A + 'www/songtext-beispiel.js')   # v166: Beispiel „von Anfang bis Ende“ (erst bei Bedarf geladen)
 shutil.copy(A + 'tonleiter.js', A + 'www/tonleiter.js'); shutil.copy(A + 'tonleiter.css', A + 'www/tonleiter.css')   # v158: Tonleiter-Trainer (erst beim Öffnen geladen)
 shutil.copy(A + 'jamtraining.js', A + 'www/jamtraining.js'); shutil.copy(A + 'jamtraining.css', A + 'www/jamtraining.css')   # v172: Jam-Training (erst beim Öffnen geladen)
+shutil.copy(A + 'solocheck.js', A + 'www/solocheck.js'); shutil.copy(A + 'solocheck.css', A + 'www/solocheck.css')   # v174: Solo-Check (erst beim Öffnen geladen)
 shutil.copy(A + 'uebezeit-ansicht.js', A + 'www/uebezeit-ansicht.js'); shutil.copy(A + 'uebezeit-ansicht.css', A + 'www/uebezeit-ansicht.css')
 # Texterkennung (v64): Worker neben die Modelle legen (Modelle selbst kommen aus dem Branch „modelle“)
 import os, shutil
