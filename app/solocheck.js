@@ -215,19 +215,37 @@ window.SoloCheck = (() => {
     $('scRoot').innerHTML = '<div class="card"><div class="card-head"><h2>' + TT('Solo-Check') + '</h2></div><div class="sc-top" id="scTop"></div><p class="sc-hint" id="scHint" role="status"></p><div class="sc-tiles" id="scTiles"></div></div>'
       + '<div id="scRes" hidden><div class="card"><div class="sc-scroll" id="scScroll"><svg id="scTl" role="img" aria-label="' + TT('Verlauf des Solos') + '"></svg></div><div class="sc-leg"><span><i class="ok"></i>' + TT('passt') + '</span><span><i class="time"></i>' + TT('zu früh / zu spät') + '</span><span><i class="bad"></i>' + TT('reibt') + '</span><span><i class="sug"></i>' + TT('Vorschlag') + '</span><span><i class="unk"></i>' + TT('nicht sicher erkannt') + '</span></div><div class="sc-play" id="scPlay"></div></div>'
       + '<div class="card" id="scDet"></div><div class="card" id="scTop3"></div></div><div class="card" id="scHist" hidden></div>';
-    built = true; $('scRoot').addEventListener('click', click); $('scRoot').addEventListener('change', e => { const k = e.target.dataset.s; if (!k) return; S[k] = k === 'sub' ? +e.target.value : e.target.value; save(); stop(); if (R && (k === 'sub' || k === 'tol' || k === 'key')) rejudge(); else { R = null; paint(); } });
+    built = true; $('scRoot').addEventListener('click', click); $('scRoot').addEventListener('change', e => { const k = e.target.dataset.s; if (!k) return; if (k === 'key') S.kl = (Looper.soloData(0) || {}).L; S[k] = k === 'sub' ? +e.target.value : e.target.value; save(); stop(); if (R && (k === 'sub' || k === 'tol' || k === 'key')) rejudge(); else { R = null; paint(); } });
   }
+  /* ---------- Spur 1 prüfen (v177) ---------- */
+  let auf = true, pk = null, sg = '';   // auf: Karte offen, pk: Akkord in Bearbeitung (Nummer), sg: Stand der Anzeige
+  const TY = ['', 'm', '7', 'm7', 'maj7', 'sus4', 'sus2', '5', '6', 'dim'];
+  const bpmOf = md => { const b = md.beats; if (b.length < 2) return 0; const d = []; for (let i = 1; i < b.length; i++) if (b[i] - b[i - 1] > 1) d.push(b[i] - b[i - 1]); return d.length ? Math.round(60 * md.sr / med(d)) : 0; };
+  const sigOf = X => (X.ci ? X.ci.segs.map(s => s.name + '@' + Math.round(s.a / 500)).join() + (X.ci.key ? X.ci.key.pc + '' + X.ci.key.major : '') : '-') + '|' + (X.md ? X.md.L + ':' + X.md.beats.length : 0) + '|' + (X.sd ? X.sd.L : 0);
+  const keyNow = X => S.key === 'auto' ? X.ci.key || SoloFinder.keyOf(X.ci) : { pc: +S.key.split('|')[0], major: S.key.split('|')[1] === '1' };
+  function spur1(X, K) {
+    const k = keyNow(X), cn = n => { const c = n !== '–' && SoloFinder.parseChord(n); return c ? SoloFinder.quick(n, k).chord : '–'; }, sr = X.md.sr, T = bpmOf(X.md), L = X.ci.segs, zt = f => { const s = f / sr + 0.1; return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+    if (!auf) { const u = []; L.forEach(s => { const c = cn(s.name); if (c !== '–' && u[u.length - 1] !== c) u.push(c); }); return '<div class="sc-s1 zu"><span><b>' + TT('Spur 1') + ':</b> ' + esc(SoloFinder.keyLabel(k)) + ' · ' + T + ' BPM · ' + esc(u.slice(0, 8).join(' – ')) + (u.length > 8 ? ' …' : '') + '</span><button type="button" class="toggle-btn" id="scS1">' + TT('Ändern') + '</button></div>'; }
+    let h = '<div class="sc-s1"><h3>' + TT('Das habe ich auf Spur 1 erkannt') + '</h3><div class="sc-s1r"><div class="sc-tp"><span>' + TT('Tempo') + '</span><button type="button" class="toggle-btn" data-t="0.5"' + (T / 2 < 40 ? ' disabled' : '') + ' aria-label="' + TT('Tempo halbieren') + '">½</button><b>' + T + ' BPM</b><button type="button" class="toggle-btn" data-t="2"' + (T * 2 > 240 ? ' disabled' : '') + ' aria-label="' + TT('Tempo verdoppeln') + '">2×</button></div>'
+      + '<label class="field"><span>' + TT('Tonart') + '</span><select data-s="key">' + optn([['auto', TT('automatisch') + ' (' + SoloFinder.keyLabel(X.ci.key || SoloFinder.keyOf(X.ci)) + ')']].concat(K), S.key) + '</select></label></div><div class="sc-chs" id="scChs">'
+      + L.map((s, i) => '<button type="button" class="toggle-btn' + (i === pk ? ' active' : '') + (s.fixed ? ' fix' : '') + '" data-c="' + i + '"><b>' + esc(cn(s.name)) + '</b><small>' + zt(s.a) + '</small></button>').join('') + '</div>';
+    const s = pk != null && L[pk]; if (s) { const c = SoloFinder.parseChord(s.name), m = /^([A-G]#?)(.*)$/.exec(s.name) || ['', 'C', ''], n = L.filter(q => q.name === s.name).length;
+      h += '<div class="sc-pk"><span>' + esc(cn(s.name)) + ' ' + TT('bei') + ' ' + zt(s.a) + ' ' + TT('ändern in') + '</span><select id="scPr" aria-label="' + TT('Grundton') + '">' + optn(NAME.map(x => [x, SoloFinder.quick(x, k).chord]), m[1]) + '</select><select id="scPt" aria-label="' + TT('Akkordart') + '">' + optn((TY.includes(m[2]) ? TY : TY.concat(m[2])).map(x => [x, x === '' ? TT('Dur') : x === 'm' ? TT('Moll') : x]), m[2]) + '</select><button type="button" class="toggle-btn active" id="scP1">' + TT('Nur hier') + '</button>' + (n > 1 ? '<button type="button" class="toggle-btn" id="scPa">' + TT('Überall') + ' (' + n + '×)</button>' : '') + (s.fixed ? '<button type="button" class="toggle-btn" id="scP0">' + TT('Wieder erkannt') + '</button>' : '') + '</div>'; }
+    return h + '</div>';
+  }
+  function fixCh(all, name) { const X = tracksFor(), L = X.ci.segs, s = L[pk]; if (!s) return; const nm = name != null ? name : $('scPr').value + $('scPt').value; (all ? L.filter(q => q.name === s.name) : [s]).forEach(q => Looper.setChordFix(0, q.a, nm)); pk = null; stop(); if (R) { R = null; paint(); } else paintTop(); }
   function paintTop() {
-    const X = tracksFor(), tr = i => TT('Spur') + ' ' + (i + 1), K = NAME.flatMap((_, p) => [[p + '|0', p, false], [p + '|1', p, true]]).map(([v, p, M]) => [v, SoloFinder.keyLabel ? SoloFinder.keyLabel({ pc: p, major: M }) : NAME[p]]);
+    const X = tracksFor(); if (X.md && S.key !== 'auto' && S.kl !== X.md.L) { S.key = 'auto'; save(); }   // von Hand gewählte Tonart gilt nur für diese Musik
+    const tr = i => TT('Spur') + ' ' + (i + 1), K = NAME.flatMap((_, p) => [[p + '|0', p, false], [p + '|1', p, true]]).map(([v, p, M]) => [v, SoloFinder.keyLabel ? SoloFinder.keyLabel({ pc: p, major: M }) : NAME[p]]);
     $('scTop').innerHTML = '<p class="sc-fix"><b>' + TT('Bewertet wird nur Spur 2 (dein Solo)') + '</b> ' + TT('im Verhältnis zu Spur 1 (Musik)') + '</p>'
-      + '<label class="field"><span>' + TT('Tonart') + '</span><select data-s="key">' + optn([['auto', TT('automatisch') + (X.ci ? ' (' + SoloFinder.keyLabel(X.ci.key || SoloFinder.keyOf(X.ci)) + ')' : '')]].concat(K), S.key) + '</select></label>'
+      + (X.ci ? spur1(X, K) : '')
       + '<label class="field"><span>' + TT('Raster') + '</span><select data-s="sub">' + optn([[0, TT('automatisch')], [2, TT('Achtel')], [3, TT('Triolen')], [4, TT('Sechzehntel')]], S.sub) + '</select></label>'
       + '<label class="field"><span>' + TT('Zeit bewerten') + '</span><select data-s="tol">' + optn([['lock', TT('locker')], ['norm', TT('normal')], ['hart', TT('streng')]], S.tol) + '</select></label>'
-      + '<button type="button" class="toggle-btn active sc-go" id="scGo"' + (X.ci && X.sd && !busy ? '' : ' disabled') + '>' + TT(R ? 'Neu auswerten' : 'Auswerten') + '</button>';
-    if (!R && !busy) hint(X.md && !X.ci ? TT('Auf Spur 1 sind noch keine Akkorde erkannt. Lass sie im Looper erkennen oder trag sie dort ein.') : !X.ci ? TT('Lade zuerst im Looper eine Musikdatei auf Spur 1 (die Akkorde werden erkannt).') : !X.sd ? TT('Jetzt fehlt dein Solo: Im Looper auf Spur 2 „REC“ tippen und zur Musik spielen. Mit Kopfhörer oder Interface, damit nur die Gitarre auf der Spur ist.') : TT('Bereit') + ': ' + tr(X.solo) + ' · ' + (X.sd.L / X.sd.sr).toFixed(0) + ' s. ' + TT('Tippe auf „Auswerten“.'));
+      + '<button type="button" class="toggle-btn active sc-go" id="scGo"' + (X.ci && X.sd && !busy ? '' : ' disabled') + '>' + TT(R ? 'Neu auswerten' : X.ci ? 'Stimmt – auswerten' : 'Auswerten') + '</button>'; sg = sigOf(X);
+    if (!R && !busy) hint(X.md && !X.ci ? TT('Auf Spur 1 sind noch keine Akkorde erkannt. Lass sie im Looper erkennen oder trag sie dort ein.') : !X.ci ? TT('Lade zuerst im Looper eine Musikdatei auf Spur 1 (die Akkorde werden erkannt).') : !X.sd ? TT('Jetzt fehlt dein Solo: Im Looper auf Spur 2 „REC“ tippen und zur Musik spielen. Mit Kopfhörer oder Interface, damit nur die Gitarre auf der Spur ist.') : TT('Prüf kurz, ob Tempo, Tonart und Akkorde stimmen. Falsches antippen und berichtigen.') + ' ' + tr(X.solo) + ': ' + (X.sd.L / X.sd.sr).toFixed(0) + ' s.');
   }
   async function run() {
-    if (busy) return; const X = tracksFor(); if (!X.ci || !X.sd) { paintTop(); return; } busy = true; stop(); R = null; sel = -1; paint();
+    if (busy) return; const X = tracksFor(); if (!X.ci || !X.sd) { paintTop(); return; } busy = true; auf = false; pk = null; stop(); R = null; sel = -1; paint();
     try {
       const n = X.sd.L, x = new Float32Array(n), l = X.sd.l, r = X.sd.r; for (let i = 0; i < n; i++) x[i] = l === r ? l[i] : (l[i] + r[i]) * 0.5;
       const det = await detect(x, X.sd.sr, p => hint(TT('Höre dein Solo ab …') + ' ' + Math.round(p * 100) + ' %')); busy = false;
@@ -319,15 +337,19 @@ window.SoloCheck = (() => {
   function edited() { const l = $('scScroll').scrollLeft; paint(); $('scScroll').scrollLeft = l; if (P) play(); }
   function click(e) {
     const g = e.target.closest('.sc-n'); if (g) { pickNote(+g.dataset.i); return; } const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, q = R && R.notes[sel];
-    if (b.id === 'scGo') run(); else if (b.id === 'scMine' || b.id === 'scBetter') { const m = b.id === 'scMine' ? 'mine' : 'better'; if (P && mode === m) stop(); else if (P) { mode = m; mix(); paintPlay(); } else play(m); }
+    if (b.id === 'scGo') run(); else if (b.id === 'scS1') { auf = true; paintTop(); } else if (d.c != null) { pk = pk === +d.c ? null : +d.c; const l = $('scChs').scrollTop; paintTop(); $('scChs').scrollTop = l; } else if (b.id === 'scP1') fixCh(false); else if (b.id === 'scPa') fixCh(true); else if (b.id === 'scP0') fixCh(false, '');
+    else if (d.t) { stop(); if (Looper.tempoMal(0, +d.t)) { R = null; pk = null; paint(); hint(TT('Tempo geändert, Akkorde werden neu erkannt …')); } }
+    else if (b.id === 'scMine' || b.id === 'scBetter') { const m = b.id === 'scMine' ? 'mine' : 'better'; if (P && mode === m) stop(); else if (P) { mode = m; mix(); paintPlay(); } else play(m); }
     else if (b.id === 'scLoop') { loopSel = !loopSel; paintPlay(); if (P) play(); } else if (b.id === 'scSyn') { S.syn = S.syn ? 0 : 1; save(); mix(); paintPlay(); } else if (d.p) { pct = +d.p; paintPlay(); if (P) play(); }
     else if (b.id === 'scPrev' || b.id === 'scNext') { const s = b.id === 'scNext' ? 1 : -1, n = R.notes.length; let i = sel; for (let k = 0; k < n; k++) { i = (i + s + n) % n; const z = R.notes[i]; if (z.clash || z.time || z.weak) break; } if (!(R.notes[i].clash || R.notes[i].time || R.notes[i].weak)) i = (sel + s + n) % n; pickNote(i); show(i); }
     else if (d.o != null && q) { q.pick = +d.o; q.want = false; edited(); } else if (b.id === 'scWant' && q) { const v = !(q.want || q.wantT); if (q.clash) q.want = v; if (q.time) q.wantT = v; edited(); }
     else if (d.j != null) { const a = advice()[+d.j]; if (a) { stop(); window.__jtWant = Object.assign({ q: 'loop', track: R.X.mus }, a.j); AppNav.show('jamtraining'); } }
   }
   function show(i) { const sc = $('scScroll'), x = geo.X(R.notes[i].on); if (x < sc.scrollLeft + 60 || x > sc.scrollLeft + sc.clientWidth - 80) sc.scrollLeft = Math.max(0, x - sc.clientWidth * 0.35); }
-  function open() { if (!built) build(); const X = tracksFor(); if (R && (!X.sd || Looper.soloData(R.X.solo) == null || Looper.soloData(R.X.solo).L !== R.L)) { R = null; } paint(); }
+  function open() { if (!built) build(); const X = tracksFor(); if (R && (!X.sd || Looper.soloData(R.X.solo) == null || Looper.soloData(R.X.solo).L !== R.L)) { R = null; auf = true; } paint(); }
   document.addEventListener('tabchange', e => { if (e.detail !== 'solocheck' && built) stop(); });
+  // Akkorde und Tempo treffen erst nach dem Laden ein → Anzeige nachziehen (nur wenn sich etwas geändert hat)
+  setInterval(() => { if (!built || busy || P || document.hidden || AppNav.current() !== 'solocheck' || $('scTop').contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return; const X = tracksFor(); if (sigOf(X) !== sg) { pk = null; if (R) { R = null; auf = true; paint(); hint(TT('Die Spuren haben sich geändert – bitte neu auswerten.')); } else paintTop(); } }, 1000);
   let rw = 0; window.addEventListener('resize', () => { if (built && R && AppNav.current() === 'solocheck') { clearTimeout(rw); rw = setTimeout(paintTl, 200); } });
   return { open, run, _t: { detect, judge, better, synth, res: () => R, play: () => P, stats, advice, region, mode: () => mode, set: o => Object.assign(S, o), data: () => D } };
 })();

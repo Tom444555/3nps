@@ -1868,6 +1868,7 @@ Gut zu wissen
    - Grün passt, Gelb zu früh/zu spät, Rot reibt, blauer Rahmen = Vorschlag. Ton antippen: Grund und Alternativen auf dem Griffbrett.
    - „So hast du gespielt“ / „So klingt es besser“ im direkten Wechsel, „Nur diese Stelle“ in Schleife, 70 / 85 / 100 %.
    - Bewertet wird immer nur Spur 2, gemessen an Akkorden, Tonart und Schlägen von Spur 1 (fest seit v176).
+   - Vor dem Auswerten zeigt die Karte „Das habe ich auf Spur 1 erkannt“ Tempo, Tonart und Akkorde. Akkord antippen = ändern, „½“/„2×“ = Tempo (seit v177).
    - „Das war gewollt“ nimmt einen Ton aus der Wertung. „Zeit bewerten“: locker, normal, streng.
    - Seit v175 auf verzerrten, singenden Ton abgestimmt (Bendings, Vibrato, gebundene Töne). Ein ganzer Mix auf der Solo-Spur wird abgelehnt.
    - Solo direkt aufnehmen: Als Datei geladen kann es um Schläge versetzt liegen.

@@ -4234,8 +4234,13 @@ return true;}}registerProcessor('loadmeter',LoadMeter);`;
     // klingender Akkord der ersten laufenden Spur mit erkannten Akkorden (für den Quintenzirkel)
     // komplette Akkordfolge einer Spur für den Solo Finder (Frames, Taktanfänge, Abspielposition, Tonart)
     // v83: Akkord einer Spur von Hand ändern (nur bei geladenen Dateien); name leer = wieder erkannt
+    // v177: Tempo einer Spur halbieren/verdoppeln (wie „½ Tempo“ / „2× Tempo“ im Editor), Akkorde danach neu je Schlag erkennen
+    tempoMal: (i, f) => { const t = tracks[i], v = bpm() * f; if (!t || !t.L || rec || v < 40 || v > 240) return false; setTempo(v); regridOrig(t, f); scheduleChords(t, 0); edInfo(); kick(); return true; },
     setChordFix: (i, a, name) => {
-      const t = tracks[i]; if (!t || !t.orig || t.origPos == null) return false;
+      const t = tracks[i]; if (!t) return false;
+      if (!t.orig || t.origPos == null) {   // v177: selbst aufgenommene Spur – gilt, bis sie neu erkannt wird
+        const q = t.chords && t.chords.segs.find(z => Math.abs(z.a - a) < sr * 0.05); if (!q || !name) return false; q.name = name; showChords(t); return true;
+      }
       const key = fixKey(t), all = loadFixes(), k = Math.round((a + t.origPos) / (sr * 0.01)), m = all[key] || {};
       for (let d = -5; d <= 5; d++) delete m[k + d];
       if (name) m[k] = name; all[key] = m; if (!Object.keys(m).length) delete all[key];
