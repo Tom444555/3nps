@@ -13,19 +13,39 @@ window.SoloCheck = (() => {
   const med = a => { if (!a.length) return 0; const s = a.slice().sort((p, q) => p - q), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 
   /* ---------- Töne erkennen ----------
-     Tonhöhe alle 10 ms (YIN), Anschläge aus dem Energieanstieg (1 ms). Langsames Gleiten = Bending (gleicher Ton), schneller Sprung = neuer Ton ohne Anschlag. */
+     v175: Tonhöhe alle 10 ms mit mehreren Kandidaten (YIN) und dem wahrscheinlichsten durchgehenden Verlauf (Viterbi) – hält auch bei verzerrtem, singendem Ton.
+     Stetiges Gleiten = Bending (gleicher Ton), harter Sprung = neuer Ton (auch ohne Anschlag mit messbarer Zeit), Anschläge aus dem Energieanstieg (1 ms). */
+  const KN = 6;
+  function cands(x, at, win, sr, w, d, P, C, f, gate) {
+    const half = sr > 30000, r2 = half ? sr / 2 : sr, n = half ? win >> 1 : win; let mean = 0, e = 0;
+    for (let i = 0; i < n; i++) { w[i] = half ? (x[at + 2 * i] + x[at + 2 * i + 1]) * 0.5 : x[at + i]; mean += w[i]; } mean /= n; for (let i = 0; i < n; i++) { w[i] -= mean; e += w[i] * w[i]; }
+    const rms = Math.sqrt(e / n); if (rms < gate) return rms;
+    const lo = Math.max(2, Math.floor(r2 / 1500)), hi = Math.min(n >> 1, Math.ceil(r2 / 75)), W = n - hi; let run = 0; d[0] = 1;
+    for (let t = 1; t <= hi; t++) { let q = 0; for (let j = 0; j < W; j++) { const z = w[j] - w[j + t]; q += z * z; } run += q; d[t] = run > 0 ? q * t / run : 1; }
+    let k = 0; for (let t = lo; t < hi; t++) { const v = d[t]; if (v > 0.55 || v > d[t - 1] || v >= d[t + 1]) continue; const den = d[t - 1] + d[t + 1] - 2 * v, tt = den > 1e-12 ? t + 0.5 * (d[t - 1] - d[t + 1]) / den : t, c = v + 0.05 * Math.log2(t / lo), o = f * KN;
+      if (k < KN) { P[o + k] = 69 + 12 * Math.log2(r2 / tt / 440); C[o + k] = c; k++; } else { let m = 0; for (let i = 1; i < KN; i++) if (C[o + i] > C[o + m]) m = i; if (c < C[o + m]) { P[o + m] = 69 + 12 * Math.log2(r2 / tt / 440); C[o + m] = c; } } }
+    return rms;
+  }
+  function verlauf(P, C, F, K) {
+    const S1 = KN + 1, bk = new Uint8Array(F * S1), pf = new Float32Array(F).fill(-1); let a = new Float64Array(S1), b = new Float64Array(S1); const UN = 0.52;
+    for (let f = 0; f < F; f++) { for (let j = 0; j < S1; j++) {
+      const c = j < KN ? C[f * KN + j] : UN; if (c > 8) { b[j] = 1e9; continue; } let m = 1e18, mi = KN;
+      for (let i = 0; i < S1; i++) { if (a[i] >= 1e9) continue; let t; if (i === KN && j === KN) t = 0; else if (i === KN || j === KN) t = 0.14; else { const z = Math.abs(P[f * KN + j] - P[(f - 1) * KN + i]); t = z < 1 ? 0.12 * z : 0.22 + 0.012 * z + ([12, 19, 24].some(o => Math.abs(z - o) < 0.4) ? 0.25 : 0); } if (a[i] + t < m) { m = a[i] + t; mi = i; } }
+      b[j] = m + c; bk[f * S1 + j] = mi; }
+      let mn = 1e18; for (const v of b) if (v < mn) mn = v; for (let j = 0; j < S1; j++) if (b[j] < 1e9) b[j] -= mn; const t = a; a = b; b = t; if (!f) for (let j = 0; j < S1; j++) bk[j] = KN; }
+    let j = 0; for (let i = 1; i < S1; i++) if (a[i] < a[j]) j = i;
+    for (let f = F - 1; f >= 0; f--) { if (j < KN) { pf[f] = P[f * KN + j]; K[f] = C[f * KN + j]; } j = bk[f * S1 + j]; } return pf;
+  }
   async function detect(x, sr, tick) {
-    const hop = Math.round(sr * 0.01), win = sr > 30000 ? 2048 : 1024, F = Math.max(0, Math.floor((x.length - win) / hop) + 1), pf = new Float32Array(F).fill(-1), rm = new Float32Array(F);
+    const hop = Math.round(sr * 0.01), win = sr > 30000 ? 2048 : 1024, F = Math.max(0, Math.floor((x.length - win) / hop) + 1), rm = new Float32Array(F), P = new Float32Array(F * KN), C = new Float32Array(F * KN).fill(9), w = new Float32Array(1024), dd = new Float32Array(1024);
     let peak = 0; for (let i = 0; i < x.length; i += 7) { const v = Math.abs(x[i]); if (v > peak) peak = v; }
     const gate = Math.max(0.0025, peak * 0.018);
-    for (let f0 = 0; f0 < F; f0 += 100) {
-      for (let f = f0; f < Math.min(F, f0 + 100); f++) {
-        const s = x.subarray(f * hop, f * hop + win); let e = 0; for (let i = 0; i < win; i += 4) e += s[i] * s[i]; rm[f] = Math.sqrt(e / (win / 4));
-        if (rm[f] < gate) continue; const r = Pitch.detect(s, sr, { gate: gate * 0.7, fmin: 75 }); if (r && r.conf > 0.8 && r.midi >= 38 && r.midi <= 92) pf[f] = 69 + 12 * Math.log2(r.f / 440);
-      }
-      if (tick) tick(Math.min(1, (f0 + 100) / F)); await new Promise(r => setTimeout(r, 0));
+    for (let f0 = 0; f0 < F; f0 += 80) {
+      for (let f = f0; f < Math.min(F, f0 + 80); f++) rm[f] = cands(x, f * hop, win, sr, w, dd, P, C, f, gate);
+      if (tick) tick(Math.min(1, (f0 + 80) / F)); await new Promise(r => setTimeout(r, 0));
     }
-    // Energie je ms, Anschläge = Anstieg über 6 ms, örtliches Maximum, mindestens 60 ms Abstand
+    const K = new Float32Array(F).fill(1), pf = verlauf(P, C, F, K); for (let f = 0; f < F; f++) if (pf[f] >= 0 && (pf[f] < 38.4 || pf[f] > 92)) pf[f] = -1;
+    // Energie je ms, Anschläge = Anstieg über 12 ms, örtliches Maximum, mindestens 60 ms Abstand
     const spm = sr / 1000, ne = Math.max(0, Math.floor(x.length / spm) - 1), le = new Float32Array(ne), sm = new Float32Array(ne);
     for (let i = 0; i < ne; i++) { const a = Math.round(i * spm), b = Math.round((i + 1) * spm); let s = 0; for (let j = a; j < b; j++) s += x[j] * x[j]; le[i] = s / (b - a); }
     let ac = 0; for (let i = 0; i < ne; i++) { ac += le[i]; if (i >= 12) ac -= le[i - 12]; sm[i] = 10 * Math.log10(Math.max(ac, 0) / 12 + gate * gate * 0.05); }   // 12 ms geglättet: die Schwingung tiefer Töne zählt nicht als Anschlag
@@ -34,47 +54,50 @@ window.SoloCheck = (() => {
     // genauer Anfang: erster ms-Schritt, der 12 dB über dem Stand davor liegt bzw. steilste Stelle
     const ons = on.map(([i, d]) => { let b = i - 12, q = -1; for (let k = Math.max(3, i - 22); k <= i; k++) { const v = 10 * Math.log10((le[k] + 1e-12) / (le[k - 3] + 1e-12)); if (v > q && le[k] > le[i] * 0.02) { q = v; b = k; } } return { t: Math.max(0, b - 1) / 1000, d }; });
     const tf = f => (f * hop + win * 0.5) / sr, N = [];
-    // Bereiche mit Ton (Lücken bis 30 ms), dann an Anschlägen und schnellen Sprüngen teilen
+    // Bereiche mit Ton (Lücken bis 40 ms), dann an Anschlägen teilen
     let f = 0;
     while (f < F) {
       if (pf[f] < 0) { f++; continue; }
-      let e = f, g = 0; for (let k = f + 1; k < F; k++) { if (pf[k] >= 0) { e = k; g = 0; } else if (++g > 3) break; }
-      const t0 = tf(f) - 0.06, cuts = ons.filter(o => o.t > t0 && o.t < tf(e) - 0.02);
-      let st = f; const part = [];
-      cuts.forEach(o => { const c = Math.round((o.t * sr) / hop); if (c - st >= 4) { part.push([st, c - 1, N._o]); st = c; } N._o = o; });
-      part.push([st, e, N._o]); N._o = null;
-      part.forEach(([a, b, o]) => split(a, b, o && Math.abs(tf(a) - o.t) < 0.12 ? o : null));
-      f = e + 1;
+      let e = f, g = 0; for (let k = f + 1; k < F; k++) { if (pf[k] >= 0) { e = k; g = 0; } else if (++g > 4) break; }
+      const t0 = tf(f) - 0.06, cuts = ons.filter(o => o.t > t0 && o.t < tf(e) - 0.02); let st = f, cur = null;
+      cuts.forEach(o => { const c = Math.round((o.t * sr) / hop); if (c - st >= 4) { split(st, c - 1, cur); st = c; } cur = o; });
+      split(st, e, cur); f = e + 1;
     }
     function split(a, b, o) {
+      if (o && Math.abs(tf(a) - o.t) >= 0.12) o = null;
       const idx = []; for (let k = a; k <= b; k++) if (pf[k] >= 0) idx.push(k); if (idx.length < 4) return;
-      // erste Messungen nach einem Anschlag mischen noch den alten Ton (Fenster 43 ms) → weglassen
-      const v = idx.map((k, i) => med(idx.slice(Math.max(0, i - 2), i + 3).map(q => pf[q])));
-      let s = o && idx.length > 8 ? 2 : 0, ref = med(v.slice(s, s + 5)), i = s, plate = [[ref, 0]];
+      const v = idx.map((k, i) => med(idx.slice(Math.max(0, i - 2), i + 3).map(q => pf[q]))), n = v.length;
+      let s = o && n > 8 ? 2 : 0, ref = med(v.slice(s, s + 5)), i = s, plate = [[ref, 0]], jump = null;   // jump: Zeit eines harten Sprungs = Anfang ohne eigenen Anschlag
       const flush = to => { if (to - s < 3) return; const seg = v.slice(s, to + 1), pl = plate.slice().sort((p, q) => q[1] - p[1])[0][0], last = plate[plate.length - 1], bend = plate.length > 1;
-        const p = bend ? (last[1] >= 5 ? last[0] : pl) : med(seg), k0 = idx[s], k1 = idx[to]; let e = 0; for (let k = k0; k <= k1; k++) e = Math.max(e, rm[k]);
-        N.push({ on: s === 0 || o && s <= 2 ? (o ? o.t : k0 * hop / sr + win * 0.25 / sr) : tf(k0) - 0.01, end: tf(k1), p, m: Math.round(p), cents: Math.round((p - Math.round(p)) * 100), attack: !!o && s <= 2, bend: bend ? [plate[0][0], p] : null, v: e, cur: idx.slice(s, to + 1).map((k, z) => [tf(k), v[s + z]]) }); };
-      while (++i < v.length) {
+        const p = bend ? (last[1] >= 5 && last[0] > plate[plate.length - 2][0] ? last[0] : pl) : med(seg), k0 = idx[s], k1 = idx[to]; let e = 0; for (let k = k0; k <= k1; k++) e = Math.max(e, rm[k]);
+        N.push({ on: o ? o.t : jump != null ? jump : k0 * hop / sr + win * 0.25 / sr, end: tf(k1), p, m: Math.round(p), cents: Math.round((p - Math.round(p)) * 100), attack: !!o, timed: !!o || jump != null, bend: bend ? [plate[0][0], p] : null, v: e, cur: idx.slice(s, to + 1).map((k, z) => [tf(k), v[s + z]]) }); };
+      while (++i < n) {
         const d = v[i] - ref;
-        if (Math.abs(d) <= 0.65) { plate[plate.length - 1][1]++; const l = plate[plate.length - 1]; l[0] += (v[i] - l[0]) * 0.12; ref = l[0]; continue; }
-        if (i + 3 >= v.length) break;
-        // neuer Stand: erste Stelle, ab der 4 Messungen zusammenliegen
-        let j = i; while (j + 3 < v.length && Math.max(...v.slice(j, j + 4)) - Math.min(...v.slice(j, j + 4)) > 0.3) j++;
+        if (Math.abs(d) <= 0.65) { const l = plate[plate.length - 1]; l[1]++; l[0] += (v[i] - l[0]) * 0.12; ref = l[0]; continue; }
+        if (i + 3 >= n) break;
+        // neuer Stand: erste Stelle, ab der die Tonhöhe 50 ms steht (kein langsames Weitergleiten)
+        const flat = k => { const w = v.slice(k, k + 5); return Math.max(...w) - Math.min(...w) <= 0.22; };
+        let j = i; while (j + 4 < n && !flat(j)) j++;
         let q = i; while (q > s && Math.abs(v[q] - ref) > 0.25) q--;
-        const nr = med(v.slice(j, j + 4)), glide = j - q, step = Math.abs(nr - ref);
+        const nr = med(v.slice(j, j + 5)), step = Math.abs(nr - ref); let mx = 0, mk = i; for (let k = q + 1; k <= j; k++) { const z = Math.abs(v[k] - v[k - 1]) / Math.max(1, idx[k] - idx[k - 1]); if (z > mx) { mx = z; mk = k; } }
         if (step < 0.5) { i = j; ref = nr; plate[plate.length - 1][1]++; continue; }
-        if (glide >= 7 && step <= 3.4) { plate.push([nr, 1]); ref = nr; i = j; continue; }
-        flush(Math.max(s, i - 1)); s = Math.min(j, i + 2); i = s; ref = med(v.slice(s, s + 4)); plate = [[ref, 0]]; o = null;
+        const glide = j - q >= 4 && mx < Math.max(0.45, step * 0.4) && step <= 4.4, l = plate[plate.length - 1];
+        let z = j; while (z < n && Math.abs(v[z] - nr) <= 0.65) z++;
+        if (glide && !(l[1] >= (nr > ref ? 20 : 12) && z - j >= (nr > ref ? 14 : 10))) { plate.push([nr, 1]); ref = nr; i = j; continue; }   // Bending; steht der Ton davor und danach lange, sind es zwei Töne
+        if (glide) { flush(q); s = Math.min(j, q + 1 + ((j - q) >> 1)); jump = null; } else { flush(Math.max(s, mk - 1)); s = mk; const tj = tf(idx[mk]) - hop / sr * 0.5, h = ons.find(c => Math.abs(c.t - tj) < 0.035); jump = h ? h.t : tj; }
+        if (z - j < 3 && j + 4 >= n) j = Math.max(s, j); i = Math.max(s, j); ref = nr; plate = [[nr, 0]]; o = null;
       }
-      flush(v.length - 1);
+      flush(n - 1);
     }
     N.sort((a, b) => a.on - b.on);
     // Ausreißer: sehr kurze Oktav-/Obertonsprünge ohne Anschlag gehören zum Nachbarton
-    const out = []; N.forEach(n => { const l = out[out.length - 1], len = n.end - n.on; if (l && !n.attack && n.on - l.end < 0.06 && (len < 0.09 && [12, 19, 24].includes(Math.abs(n.m - l.m)) || n.m === l.m && !n.bend)) { l.end = Math.max(l.end, n.end); return; } if (len >= 0.035) out.push(n); });
+    const out = []; N.forEach(n => { const l = out[out.length - 1], len = n.end - n.on; if (l && !n.attack && n.on - l.end < 0.08 && (len < 0.09 && [12, 19, 24].includes(Math.abs(n.m - l.m)) || n.m === l.m && !n.bend)) { l.end = Math.max(l.end, n.end); return; } if (len >= 0.035) out.push(n); });
     out.forEach((n, i) => { const nx = out[i + 1]; if (nx && n.end > nx.on) n.end = nx.on; n.dur = n.end - n.on; });
+    out.forEach((n, i) => { const l = out[i - 1]; if (!n.attack && n.timed && (n.dur < 0.1 || l && n.on - l.on < 0.1)) n.timed = false; });   // Vorschläge, Triller: Zeit nicht bewerten
     // unsichere Stellen: laut genug, aber keine klare Tonhöhe (Doppelgriffe, Akkorde, starke Verzerrung)
     const bad = []; let b0 = -1; for (let k = 0; k <= F; k++) { const u = k < F && pf[k] < 0 && rm[k] > peak * 0.12; if (u && b0 < 0) b0 = k; if (!u && b0 >= 0) { if (k - b0 >= 12) bad.push([tf(b0), tf(k)]); b0 = -1; } }
-    return { notes: out.filter(n => n.dur >= 0.03), bad };
+    let loud = 0, pure = 0; for (let k = 0; k < F; k++) if (rm[k] > peak * 0.12) { loud++; if (K[k] < 0.3) pure++; }
+    return { notes: out.filter(n => n.dur >= 0.03), bad, pure: loud ? pure / loud : 1 };   // pure: Anteil der Zeit mit einem klaren Einzelton (Musik oder Mix auf der Spur: wenig)
   }
 
   /* ---------- Bewerten ---------- */
@@ -94,11 +117,12 @@ window.SoloCheck = (() => {
     for (let r = 0; r < Math.ceil(n / CI.L - 1e-6); r++) CI.segs.forEach(s => { const c = SoloFinder.parseChord(s.name); const a = (r * CI.L + s.a) / sr, e = Math.min(dur, (r * CI.L + s.e) / sr); if (a >= dur - 0.02) return; const l = segs[segs.length - 1], q = c ? SoloFinder.quick(s.name, key) : null; if (l && l.name === s.name) { l.e = e; return; } segs.push({ name: s.name, a, e, c, pcs: c ? c.iv.map(v => md(c.r + v)) : [], ch: q ? q.chord : s.name, nn: q ? q.nn : (p => NAME[md(p)]) }); });
     const segAt = t => segs.find(s => t >= s.a && t < s.e) || segs[segs.length - 1], nn = SoloFinder.quick(NAME[key.pc] + (key.major ? '' : 'm'), key).nn;
     const beats = X.md.beats.map(b => Math.round(b)).filter(b => b < X.md.L - sr * 0.05), bt = beats.length > 1 ? med(beats.slice(1).map((b, i) => (b - beats[i]) / sr)) : 0.5;
-    const N = det.notes.map((q, i) => Object.assign({ i }, q)), at = N.filter(q => q.attack);
+    const N = det.notes.map((q, i) => Object.assign({ i }, q)), at = N.filter(q => q.timed);
     let sub = S.sub, G;
     if (!sub) { const cost = [2, 3, 4].map(k => { const g = gridOf(beats, X.md.L, n, sr, k), d = at.map(q => q.on - nearest(g, q.on)), m = med(d); return [k, (med(d.map(v => Math.abs(v - m))) + 0.006) * [1, 1.35, 1.7][k - 2]]; }).sort((a, b) => a[1] - b[1]); sub = at.length >= 4 ? cost[0][0] : 2; }
     G = gridOf(beats, X.md.L, n, sr, sub);
-    const F = !S.sub && sub < 4 ? gridOf(beats, X.md.L, n, sr, sub * 2) : null;   // einzelne schnellere Töne (Sechzehntel im Achtel-Solo) sind kein Fehler
+    let fs = sub; if (!S.sub) { if (sub < 4) fs = sub * 2; while (bt / (fs * 2) >= 0.11) fs *= 2; }   // einzelne schnellere Töne sind kein Fehler; bei halb erkanntem Tempo (60 statt 120) noch feiner
+    const F = fs > sub ? gridOf(beats, X.md.L, n, sr, fs) : null;
     const dv = at.map(q => q.on - nearest(G, q.on)), off0 = med(dv), off = at.length >= 5 ? Math.max(-0.05, Math.min(0.05, off0)) : 0, tol = Math.min(TOL[S.tol] / 1000, bt / sub * 0.42);
     N.forEach((q, i) => {
       const nx = N[i + 1], pv = N[i - 1], mid = q.on + Math.min(q.dur * 0.5, 0.35); q.nx = nx;
@@ -109,7 +133,7 @@ window.SoloCheck = (() => {
       q.clash = null; if (q.cat === 'out') { if (short && res && !q.end2) q.pass = true; else q.clash = p === blue ? 'blue' : 'out'; }
       else if (q.cat === 'sc' && c && q.dur >= bt * 0.9 && s.pcs.some(v => md(p - v) === 1) && !(res && q.dur < bt * 1.2)) q.clash = 'tense';
       // Zeit: Abweichung vom Raster minus gemeinsamer Versatz; knapp vor dem Akkordwechsel zählt der Wechsel
-      if (q.attack) { let g = nearest(G, q.on - off), d = q.on - off - g; if (F && Math.abs(d) > tol) { const f = nearest(F, q.on - off), z = q.on - off - f; if (Math.abs(z) < Math.min(tol, bt / sub * 0.15)) { g = f; d = z; } } if (q.antic && s.a - q.on > 0.03 && s.a - q.on < 0.2 && Math.abs(d) > tol * 0.8 && s.pcs.includes(p)) { g = s.a; d = q.on - off - s.a; } q.g = g; q.d = d; q.time = Math.abs(d) > tol ? (d < 0 ? 'early' : 'late') : null; }
+      if (q.timed) { let g = nearest(G, q.on - off), d = q.on - off - g; if (F && Math.abs(d) > tol) { const f = nearest(F, q.on - off), z = q.on - off - f; if (Math.abs(z) < Math.min(tol, bt / fs * 0.27)) { g = f; d = z; } } if (q.antic && s.a - q.on > 0.03 && s.a - q.on < 0.2 && Math.abs(d) > tol * 0.8 && s.pcs.includes(p)) { g = s.a; d = q.on - off - s.a; } q.g = g; q.d = d; q.time = Math.abs(d) > tol ? (d < 0 ? 'early' : 'late') : null; }
       q.bct = q.bend && Math.abs(q.cents) > 30 ? q.cents : 0;
     });
     // Zieltöne: der Ton auf jedem Akkordwechsel
@@ -212,6 +236,7 @@ window.SoloCheck = (() => {
       const det = await detect(x, X.sd.sr, p => hint(TT('Höre dein Solo ab …') + ' ' + Math.round(p * 100) + ' %')); busy = false;
       if (det.notes.length < 3) { paint(); hint(TT('Keine klaren Töne gefunden. War die Spur sehr leise, stark verzerrt oder nur Akkorde?')); return; }
       // keine Verweise auf den Ton behalten (Speicher)
+      if (det.pure < 0.3) { paint(); hint(TT('Auf dieser Spur ist nicht nur die Gitarre, sondern auch Musik (oder nur Akkorde). So wäre das Ergebnis falsch, deshalb gibt es keine Prozentzahl. Nimm dein Solo allein auf Spur 2 auf, die Musik bleibt auf Spur 1.')); return; }
       run.det = det; run.X = { mus: X.mus, solo: X.solo, ci: X.ci, sd: { sr: X.sd.sr, L: X.sd.L }, md: { L: X.md.L, beats: X.md.beats } }; R = judge(det, run.X);
       const st = stats(R); D.d.push([Math.round(Date.now() / 1000), st.N, st.ok, st.tp, st.zp]); if (D.d.length > 60) D.d.shift(); save(); sel = firstBad(); paint(); hint(TT('Fertig. Tippe auf einen Ton für die Einzelheiten.'));
     } catch (e) { busy = false; R = null; paint(); hint(TT('Auswertung fehlgeschlagen: ') + e.message); }
@@ -219,7 +244,7 @@ window.SoloCheck = (() => {
   function rejudge() { if (!run.det) return; R = judge(run.det, Object.assign({}, run.X)); sel = firstBad(); paint(); hint(''); }
   const firstBad = () => { const i = R.notes.findIndex(q => isBad(q) || isTime(q)); return i < 0 ? 0 : i; };
   function stats(r) {
-    const N = r.notes.length, bad = r.notes.filter(isBad), tm = r.notes.filter(isTime), at = r.notes.filter(q => q.attack).length, by = {}; r.notes.forEach(q => { const k = q.s ? q.s.ch : '–'; by[k] = by[k] || [0, 0]; by[k][1]++; if (isBad(q) || q.weak) by[k][0]++; });
+    const N = r.notes.length, bad = r.notes.filter(isBad), tm = r.notes.filter(isTime), at = r.notes.filter(q => q.timed).length, by = {}; r.notes.forEach(q => { const k = q.s ? q.s.ch : '–'; by[k] = by[k] || [0, 0]; by[k][1]++; if (isBad(q) || q.weak) by[k][0]++; });
     const w = Object.entries(by).filter(x => x[1][0]).sort((a, b) => b[1][0] - a[1][0] || b[1][0] / b[1][1] - a[1][0] / a[1][1])[0];
     return { N, bad: bad.length, ok: Math.round((N - bad.length) / N * 100), early: tm.filter(q => q.time === 'early').length, late: tm.filter(q => q.time === 'late').length, tp: at ? Math.round((at - tm.length) / at * 100) : 100, zp: r.tN ? Math.round(r.tH / r.tN * 100) : null, worst: w ? w[0] : null };
   }
@@ -256,7 +281,7 @@ window.SoloCheck = (() => {
     const deg = q.s && q.s.c ? { 0: 'Grundton', 3: 'kleine Terz', 4: 'große Terz', 7: 'Quinte', 10: 'kleine Septime', 11: 'große Septime' }[md(q.pc - q.s.c.r)] : null;
     if (q.want) l.push(TT('Als gewollt markiert – zählt nicht als Fehler.')); else if (q.clash === 'out') l.push(n + ' ' + TT('gehört weder zu') + ' ' + kl + ' ' + TT('noch zum Akkord') + ' ' + c + '.'); else if (q.clash === 'blue') l.push(n + ' ' + TT('ist die Blue Note. Kurz gespielt oder aufgelöst klingt sie gut, hier steht sie zu lange.')); else if (q.clash === 'tense') l.push(n + ' ' + TT('passt zur Tonart, reibt aber lange gehalten über') + ' ' + c + '.');
     else if (q.pass) l.push(TT('Durchgangston: gehört nicht zur Tonart, löst sich aber sofort auf. Klingt gut.')); else if (q.weak) l.push(TT('Passt zur Tonart. Beim Akkordwechsel klingt ein Akkordton aber stärker.')); else l.push(q.cat === 'sc' ? TT('Passt: Ton der Tonleiter.') : TT('Passt') + ': ' + (deg ? TT(deg) + ' ' + TT('von') + ' ' : TT('Akkordton von') + ' ') + c + '.');
-    const o = l[0], ms = q.d != null ? Math.round(q.d * 1000) : 0; let z = !q.attack ? TT('Ohne eigenen Anschlag (Hammer-on, Pull-off oder Slide) – Zeit nicht bewertet.') : q.time ? Math.abs(ms) + ' ms ' + TT(ms < 0 ? 'zu früh' : 'zu spät') + (q.wantT ? ' – ' + TT('als gewollt markiert') : '') + '.' + (q.antic && ms < 0 ? ' ' + TT('Der Akkord wechselt erst danach.') : '') : TT('Sitzt') + ' (' + (ms > 0 ? '+' : '') + ms + ' ms).';
+    const o = l[0], ms = q.d != null ? Math.round(q.d * 1000) : 0; let z = !q.timed ? TT('Weich hineingezogen (Slide oder Bending) – Zeit nicht bewertet.') : q.time ? Math.abs(ms) + ' ms ' + TT(ms < 0 ? 'zu früh' : 'zu spät') + (q.wantT ? ' – ' + TT('als gewollt markiert') : '') + '.' + (q.antic && ms < 0 ? ' ' + TT('Der Akkord wechselt erst danach.') : '') : TT('Sitzt') + ' (' + (ms > 0 ? '+' : '') + ms + ' ms).';
     return '<p><b>' + TT('Ton') + ':</b> ' + o + '</p><p><b>' + TT('Zeit') + ':</b> ' + z + '</p>' + (q.bend ? '<p><b>' + TT('Bending') + ':</b> ' + esc(R.nn(md(Math.round(q.bend[0])))) + ' → ' + n + (q.bct ? ', ' + Math.abs(q.bct) + ' ' + TT(q.bct < 0 ? 'Cent zu tief' : 'Cent zu hoch') : ', ' + TT('sauber getroffen')) + '.</p>' : '');
   }
   function posOf(m, near) { const l = OPEN.map((o, s) => ({ s, f: m - o })).filter(q => q.f >= 0 && q.f <= 20); return l.sort((a, b) => (near ? Math.abs(a.f - near.f) + Math.abs(a.s - near.s) * 1.5 : Math.abs(a.f - 7)) - (near ? Math.abs(b.f - near.f) + Math.abs(b.s - near.s) * 1.5 : Math.abs(b.f - 7)))[0]; }
@@ -280,7 +305,7 @@ window.SoloCheck = (() => {
     const o = R.notes.filter(q => isBad(q) && q.clash !== 'tense').length, tn = R.notes.filter(q => isBad(q) && q.clash === 'tense').length;
     if (o) l.push({ w: o * 1.6, h: TT('Töne außerhalb der Tonart'), t: o + ' × – ' + TT('die Pentatonik der Tonart ist der sichere Rahmen.'), j: { m: 'ziel', v: 'pent', f: 0 } });
     if (tn) l.push({ w: tn * 1.2, h: TT('Lange Töne'), t: tn + ' × – ' + TT('halte lange Töne lieber auf Grundton, Terz oder Quinte.'), j: { m: 'ziel', v: 'arp', f: 1 } });
-    if (tm.length >= 2) { const e = tm.filter(q => q.time === 'early').length, z = tm.length - e, k = e >= z + 2 ? 0 : z >= e + 2 ? 1 : 2; l.push({ w: tm.length * 1.1, h: TT(['Du bist oft zu früh', 'Du bist oft zu spät', 'Timing schwankt'][k]), t: [e, z, tm.length][k] + ' ' + TT('von') + ' ' + R.notes.filter(q => q.attack).length + ' ' + TT('Tönen') + '. ' + TT(['Lass den Ton kommen, übe die Stelle mit 70 %.', 'Greif früher um, übe die Stelle mit 70 %.', 'Mal zu früh, mal zu spät: übe die Stelle mit 70 %.'][k]), j: { m: 'licks', v: 'fit', f: 1 } }); }
+    if (tm.length >= 2) { const e = tm.filter(q => q.time === 'early').length, z = tm.length - e, k = e >= z + 2 ? 0 : z >= e + 2 ? 1 : 2; l.push({ w: tm.length * 1.1, h: TT(['Du bist oft zu früh', 'Du bist oft zu spät', 'Timing schwankt'][k]), t: [e, z, tm.length][k] + ' ' + TT('von') + ' ' + R.notes.filter(q => q.timed).length + ' ' + TT('Tönen') + '. ' + TT(['Lass den Ton kommen, übe die Stelle mit 70 %.', 'Greif früher um, übe die Stelle mit 70 %.', 'Mal zu früh, mal zu spät: übe die Stelle mit 70 %.'][k]), j: { m: 'licks', v: 'fit', f: 1 } }); }
     const pe = R.notes.filter(q => q.end2), pk = pe.filter(q => q.cat === 'root' || q.cat === 'ct').length; if (pe.length >= 3 && pk / pe.length < 0.6) l.push({ w: pe.length - pk, h: TT('Phrasen-Enden'), t: TT('Nur') + ' ' + pk + ' ' + TT('von') + ' ' + pe.length + ' ' + TT('enden auf einem Akkordton.'), j: { m: 'ziel', v: 'arp', f: 1 } });
     return l.sort((a, b) => b.w - a.w).slice(0, 2);
   }
