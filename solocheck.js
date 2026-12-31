@@ -8,7 +8,7 @@ window.SoloCheck = (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const OPEN = [40, 45, 50, 55, 59, 64], TOL = { lock: 65, norm: 45, hart: 28 };
   let D = load(), S = D.s, built = false, R = null, sel = -1, busy = false, P = null;
-  function load() { let o = null; try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} o = o && typeof o === 'object' ? o : {}; o.v = 1; o.d = Array.isArray(o.d) ? o.d : []; o.s = Object.assign({ mus: 'auto', solo: 'auto', key: 'auto', sub: 0, tol: 'norm', syn: 0 }, o.s || {}); if (!TOL[o.s.tol]) o.s.tol = 'norm'; return o; }
+  function load() { let o = null; try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} o = o && typeof o === 'object' ? o : {}; o.v = 1; o.d = Array.isArray(o.d) ? o.d : []; o.s = Object.assign({ key: 'auto', sub: 0, tol: 'norm', syn: 0 }, o.s || {}); if (!TOL[o.s.tol]) o.s.tol = 'norm'; return o; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
   const med = a => { if (!a.length) return 0; const s = a.slice().sort((p, q) => p - q), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 
@@ -102,11 +102,9 @@ window.SoloCheck = (() => {
 
   /* ---------- Bewerten ---------- */
   const NAME = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  // v176: fest auf Toms Wunsch – bewertet wird nur Spur 2 (Solo), gemessen an Spur 1 (Musik: Akkorde, Tonart, Schläge)
   function tracksFor() {
-    const all = Looper.chordInfo(null), has = i => !!Looper.soloData(i), ch = i => { const c = Looper.chordInfo(i); return c && c.track === i && c.segs ? c : null; };
-    let mus = S.mus === 'auto' ? null : +S.mus, solo = S.solo === 'auto' ? null : +S.solo;
-    if (mus == null) mus = [0, 1, 2].find(i => i !== solo && ch(i) && (solo != null || [0, 1, 2].some(k => k !== i && has(k)))); if (mus == null) mus = all && all.track >= 0 ? all.track : null;
-    if (solo == null) solo = [1, 2, 0].find(i => i !== mus && has(i)); return { mus, solo: solo == null ? null : solo, ci: mus == null ? null : ch(mus), sd: solo == null || solo === mus ? null : Looper.soloData(solo), md: mus == null ? null : Looper.soloData(mus) };
+    const c = Looper.chordInfo(0), md = Looper.soloData(0); return { mus: 0, solo: 1, ci: md && c && c.track === 0 && c.segs ? c : null, sd: Looper.soloData(1), md };
   }
   // Notenwert von selbst: kleinster mittlerer Fehler, feinere Raster nur bei deutlichem Gewinn
   function gridOf(B, L, n, sr, sub) { const g = [], b = B.slice().sort((p, q) => p - q); for (let r = -1; r <= Math.ceil(n / L); r++) for (let i = 0; i < b.length; i++) { const nx = i + 1 < b.length ? b[i + 1] : b[0] + L; for (let k = 0; k < sub; k++) g.push((r * L + b[i] + (nx - b[i]) * k / sub) / sr); } return g.sort((p, q) => p - q); }
@@ -221,13 +219,12 @@ window.SoloCheck = (() => {
   }
   function paintTop() {
     const X = tracksFor(), tr = i => TT('Spur') + ' ' + (i + 1), K = NAME.flatMap((_, p) => [[p + '|0', p, false], [p + '|1', p, true]]).map(([v, p, M]) => [v, SoloFinder.keyLabel ? SoloFinder.keyLabel({ pc: p, major: M }) : NAME[p]]);
-    $('scTop').innerHTML = '<label class="field"><span>' + TT('Musik') + '</span><select data-s="mus">' + optn([['auto', TT('automatisch') + (X.mus != null ? ' (' + tr(X.mus) + ')' : '')], [0, tr(0)], [1, tr(1)], [2, tr(2)]], S.mus) + '</select></label>'
-      + '<label class="field"><span>' + TT('Solo') + '</span><select data-s="solo">' + optn([['auto', TT('automatisch') + (X.solo != null ? ' (' + tr(X.solo) + ')' : '')], [0, tr(0)], [1, tr(1)], [2, tr(2)]], S.solo) + '</select></label>'
+    $('scTop').innerHTML = '<p class="sc-fix"><b>' + TT('Bewertet wird nur Spur 2 (dein Solo)') + '</b> ' + TT('im Verhältnis zu Spur 1 (Musik)') + '</p>'
       + '<label class="field"><span>' + TT('Tonart') + '</span><select data-s="key">' + optn([['auto', TT('automatisch') + (X.ci ? ' (' + SoloFinder.keyLabel(X.ci.key || SoloFinder.keyOf(X.ci)) + ')' : '')]].concat(K), S.key) + '</select></label>'
       + '<label class="field"><span>' + TT('Raster') + '</span><select data-s="sub">' + optn([[0, TT('automatisch')], [2, TT('Achtel')], [3, TT('Triolen')], [4, TT('Sechzehntel')]], S.sub) + '</select></label>'
       + '<label class="field"><span>' + TT('Zeit bewerten') + '</span><select data-s="tol">' + optn([['lock', TT('locker')], ['norm', TT('normal')], ['hart', TT('streng')]], S.tol) + '</select></label>'
       + '<button type="button" class="toggle-btn active sc-go" id="scGo"' + (X.ci && X.sd && !busy ? '' : ' disabled') + '>' + TT(R ? 'Neu auswerten' : 'Auswerten') + '</button>';
-    if (!R && !busy) hint(!X.ci ? TT('Lade zuerst im Looper eine Musikdatei auf Spur 1 (die Akkorde werden erkannt).') : !X.sd ? TT('Jetzt fehlt dein Solo: Im Looper auf Spur 2 „REC“ tippen und zur Musik spielen. Mit Kopfhörer oder Interface, damit nur die Gitarre auf der Spur ist.') : TT('Bereit') + ': ' + tr(X.solo) + ' · ' + (X.sd.L / X.sd.sr).toFixed(0) + ' s. ' + TT('Tippe auf „Auswerten“.'));
+    if (!R && !busy) hint(X.md && !X.ci ? TT('Auf Spur 1 sind noch keine Akkorde erkannt. Lass sie im Looper erkennen oder trag sie dort ein.') : !X.ci ? TT('Lade zuerst im Looper eine Musikdatei auf Spur 1 (die Akkorde werden erkannt).') : !X.sd ? TT('Jetzt fehlt dein Solo: Im Looper auf Spur 2 „REC“ tippen und zur Musik spielen. Mit Kopfhörer oder Interface, damit nur die Gitarre auf der Spur ist.') : TT('Bereit') + ': ' + tr(X.solo) + ' · ' + (X.sd.L / X.sd.sr).toFixed(0) + ' s. ' + TT('Tippe auf „Auswerten“.'));
   }
   async function run() {
     if (busy) return; const X = tracksFor(); if (!X.ci || !X.sd) { paintTop(); return; } busy = true; stop(); R = null; sel = -1; paint();
@@ -236,7 +233,7 @@ window.SoloCheck = (() => {
       const det = await detect(x, X.sd.sr, p => hint(TT('Höre dein Solo ab …') + ' ' + Math.round(p * 100) + ' %')); busy = false;
       if (det.notes.length < 3) { paint(); hint(TT('Keine klaren Töne gefunden. War die Spur sehr leise, stark verzerrt oder nur Akkorde?')); return; }
       // keine Verweise auf den Ton behalten (Speicher)
-      if (det.pure < 0.3) { paint(); hint(TT('Auf dieser Spur ist nicht nur die Gitarre, sondern auch Musik (oder nur Akkorde). So wäre das Ergebnis falsch, deshalb gibt es keine Prozentzahl. Nimm dein Solo allein auf Spur 2 auf, die Musik bleibt auf Spur 1.')); return; }
+      if (det.pure < 0.3) { paint(); hint(TT('Auf Spur 2 ist nicht nur die Gitarre, sondern auch Musik (oder nur Akkorde). So wäre das Ergebnis falsch. Beim Aufnehmen Kopfhörer oder Interface benutzen, damit Spur 2 nur dein Solo enthält.')); return; }
       run.det = det; run.X = { mus: X.mus, solo: X.solo, ci: X.ci, sd: { sr: X.sd.sr, L: X.sd.L }, md: { L: X.md.L, beats: X.md.beats } }; R = judge(det, run.X);
       const st = stats(R); D.d.push([Math.round(Date.now() / 1000), st.N, st.ok, st.tp, st.zp]); if (D.d.length > 60) D.d.shift(); save(); sel = firstBad(); paint(); hint(TT('Fertig. Tippe auf einen Ton für die Einzelheiten.'));
     } catch (e) { busy = false; R = null; paint(); hint(TT('Auswertung fehlgeschlagen: ') + e.message); }
